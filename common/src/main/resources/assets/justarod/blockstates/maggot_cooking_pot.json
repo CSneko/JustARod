@@ -1,0 +1,324 @@
+{
+  "variants": {
+    "broth=0,facing=north,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 0
+    },
+    "broth=0,facing=north,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 0
+    },
+    "broth=0,facing=north,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 0
+    },
+    "broth=0,facing=north,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 0
+    },
+    "broth=1,facing=north,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 0
+    },
+    "broth=1,facing=north,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 0
+    },
+    "broth=1,facing=north,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 0
+    },
+    "broth=1,facing=north,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 0
+    },
+    "broth=2,facing=north,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 0
+    },
+    "broth=2,facing=north,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 0
+    },
+    "broth=2,facing=north,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 0
+    },
+    "broth=2,facing=north,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 0
+    },
+    "broth=3,facing=north,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 0
+    },
+    "broth=3,facing=north,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 0
+    },
+    "broth=3,facing=north,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 0
+    },
+    "broth=3,facing=north,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 0
+    },
+    "broth=4,facing=north,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 0
+    },
+    "broth=4,facing=north,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 0
+    },
+    "broth=4,facing=north,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 0
+    },
+    "broth=4,facing=north,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 0
+    },
+    "broth=0,facing=east,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 90
+    },
+    "broth=0,facing=east,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 90
+    },
+    "broth=0,facing=east,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 90
+    },
+    "broth=0,facing=east,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 90
+    },
+    "broth=1,facing=east,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 90
+    },
+    "broth=1,facing=east,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 90
+    },
+    "broth=1,facing=east,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 90
+    },
+    "broth=1,facing=east,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 90
+    },
+    "broth=2,facing=east,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 90
+    },
+    "broth=2,facing=east,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 90
+    },
+    "broth=2,facing=east,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 90
+    },
+    "broth=2,facing=east,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 90
+    },
+    "broth=3,facing=east,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 90
+    },
+    "broth=3,facing=east,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 90
+    },
+    "broth=3,facing=east,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 90
+    },
+    "broth=3,facing=east,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 90
+    },
+    "broth=4,facing=east,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 90
+    },
+    "broth=4,facing=east,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 90
+    },
+    "broth=4,facing=east,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 90
+    },
+    "broth=4,facing=east,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 90
+    },
+    "broth=0,facing=south,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 180
+    },
+    "broth=0,facing=south,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 180
+    },
+    "broth=0,facing=south,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 180
+    },
+    "broth=0,facing=south,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 180
+    },
+    "broth=1,facing=south,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 180
+    },
+    "broth=1,facing=south,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 180
+    },
+    "broth=1,facing=south,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 180
+    },
+    "broth=1,facing=south,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 180
+    },
+    "broth=2,facing=south,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 180
+    },
+    "broth=2,facing=south,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 180
+    },
+    "broth=2,facing=south,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 180
+    },
+    "broth=2,facing=south,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 180
+    },
+    "broth=3,facing=south,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 180
+    },
+    "broth=3,facing=south,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 180
+    },
+    "broth=3,facing=south,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 180
+    },
+    "broth=3,facing=south,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 180
+    },
+    "broth=4,facing=south,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 180
+    },
+    "broth=4,facing=south,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 180
+    },
+    "broth=4,facing=south,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 180
+    },
+    "broth=4,facing=south,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 180
+    },
+    "broth=0,facing=west,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 270
+    },
+    "broth=0,facing=west,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 270
+    },
+    "broth=0,facing=west,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 270
+    },
+    "broth=0,facing=west,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_clear",
+      "y": 270
+    },
+    "broth=1,facing=west,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 270
+    },
+    "broth=1,facing=west,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 270
+    },
+    "broth=1,facing=west,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 270
+    },
+    "broth=1,facing=west,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_milk",
+      "y": 270
+    },
+    "broth=2,facing=west,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 270
+    },
+    "broth=2,facing=west,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 270
+    },
+    "broth=2,facing=west,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 270
+    },
+    "broth=2,facing=west,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_honey",
+      "y": 270
+    },
+    "broth=3,facing=west,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 270
+    },
+    "broth=3,facing=west,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 270
+    },
+    "broth=3,facing=west,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 270
+    },
+    "broth=3,facing=west,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rot",
+      "y": 270
+    },
+    "broth=4,facing=west,has_dish=false,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 270
+    },
+    "broth=4,facing=west,has_dish=true,heated=false": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 270
+    },
+    "broth=4,facing=west,has_dish=false,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 270
+    },
+    "broth=4,facing=west,has_dish=true,heated=true": {
+      "model": "justarod:block/maggot_cooking_pot_rich",
+      "y": 270
+    }
+  }
+}

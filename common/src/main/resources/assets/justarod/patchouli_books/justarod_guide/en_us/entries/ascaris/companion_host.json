@@ -1,0 +1,38 @@
+{
+  "name": "Bonding, Yandere & Symbiosis",
+  "category": "justarod:ascaris",
+  "icon": "justarod:ascaris_bell",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Care, Flavors & Combat AI",
+      "text": "Empty-hand right-click to pet; $(thing)sneak + empty-hand right-click$() cycles poses (Normal → Sit → Prone → Tail-Wrap). If you shrink to $(#FF69B4)≤0.65 scale$(), empty-hand right-clicking seats you on her chest (Space hops, Shift dismounts)!$(br2)$(thing)Glow Berries$() grant a 90s night-light aura; $(thing)Honey/Golden Apple/Cake$() grants a shield & faster combat tail-bind (she binds mobs within 6.5 blocks, cancels Creeper fuses, and crawls 1-block gaps to fetch drops!)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Yandere & Tail-Wraps",
+      "text": "With $(thing)ascaris.yandere$() enabled, neglect, rivals, holding dewormers or struggling raises $(#FF69B4)Obsession$() (dark/heart eyes, bed-watching, jealousy!).$(li)$(thing)Affectionate wrap$(): heals & warms you; release via $(#FF69B4)X / R$() or right-click$(li)$(thing)Parasitic wrap$(): mash $(#FF69B4)Space / R$() to escape$(li)$(4)Yandere wrap$(): every 3rd struggle tightens her grip! Feed $(#FF69B4)1 sweet$() or $(#FF69B4)pet empty-handed twice$() to calm her gently."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_molt",
+      "text": "$(item)Pink-White Ascaris Molt$() — dropped via live ecdysis as she stays well-fed (grows up to L5 / 52 HP; tamed Ascaris-chan enters safe Dormant Downed instead of dying to normal lethal hits).$(br2)Right-clicking applies a cuticle coat: clears Poison/Hunger/Nausea/Wither and grants 3m $(thing)Warm Belly$(), Resistance I & Water Breathing; also heals internal anatomy or crafts the Golden Bell!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_bell",
+      "text": "$(item)Ascaris Golden Bell$():$(li)Right-click air: calls tamed Ascaris-chan within 64 blocks (or summons hosted one)$(li)Right-click her: toggle wrap / wake dormant$(li)$(#FF69B4)Sneak + right-click her$(): store her inside your body for $(thing)Host Symbiosis$() (sneak + air to summon out)!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Host Symbiosis Perks",
+      "text": "Each host can house $(#FF69B4)1$() Ascaris-chan (she heals and calms down inside) while granting cozy buffs:$(li)Regeneration when injured (Affection ≥35)$(li)Underwater hemoglobin oxygen support (Affection ≥25)$(li)Auto-detoxes rotten flesh, spider eyes & toxic food$(li)Defends your body against wild eggs and intruders!"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:ascaris_bell",
+      "text": "Crafted from Pink Dye, Gold Ingots and Pink-White Ascaris Molt."
+    }
+  ]
+}

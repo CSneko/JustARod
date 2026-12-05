@@ -1,0 +1,23 @@
+{
+  "name": "驯服与史莱姆铃铛",
+  "category": "justarod:slime",
+  "icon": "justarod:slime_bell",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:slime_bell",
+      "text": "想要一只听话的活体背包与坐骑？你可以驯服野生史莱姆！$(br2)$(li)先找到一只$(#FF69B4)最小体型（1 级）$()的野生史莱姆（大史莱姆需先打裂）$(li)手持$(item)粘液球$()右键喂食 $(#FF69B4)10 次$() 将信任度拉满$(li)再用 $(item)史莱姆铃铛$() 右键确认驯服（消耗 1 个铃铛），它会变成你的 Lv.0 驯服史莱姆！"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "召回与小提示",
+      "text": "手持 $(item)史莱姆铃铛$() 右键你的驯服史莱姆即可完成绑定，之后$(#FF69B4)随时右键空气$()就能跨维度远程召回它（30 秒冷却，Lv.5 失控态不可召回；未绑定时右键空气会自动寻找并绑定你的史莱姆）。$(br2)别忘了 $(item)粘液末地烛$() 每次使用也有 $(#FF69B4)1/500$() 概率生成野生史莱姆；史莱姆背包里存有粘液球时受伤会每 5 秒自动吃 1 颗回血！"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:slime_bell",
+      "text": "用金锭、粘液块与钟合成史莱姆铃铛。"
+    }
+  ]
+}

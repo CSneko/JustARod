@@ -1,0 +1,43 @@
+{
+  "name": "蛆团温差反应堆",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_thermo_reactor",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_thermo_reactor",
+      "text": "$(item)蛆团温差反应堆核心$() 利用活体蛆团的代谢产热与外部冷端形成塞贝克温差发电（输出标准 FE/E，内置 200k FE 缓存、16k FE/t 出电）！$(br2)本方块$(#FF69B4)仅限多方块形态发电$()，未成型时对核心空手右键可投射 3×3×3 蓝图粒子辅助搭建。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "自由尺寸多方块结构",
+      "text": "$(li)$(thing)自由尺寸$()：底座 3×3 至 11×11，墙高 2–8 格（总高 3–9，内腔 ≤324 格），可容纳 $(#FF69B4)12–64 只$() 活体蛆娘！$(li)$(thing)底座$()：全导热金属块（铜/铁/金/下界合金块、铜格栅或端口）+ 任意位置放 1 个核心$(li)$(thing)外壁$()：玻璃、铜格栅或端口（四角可用金属柱），内部留空放蛆。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "投喂加成与安全防过热",
+      "text": "用碗/收纳罐/蛆卵把活蛆娘放入腔体后，通过右键核心/端口、漏斗管道或直接丢进腔体投喂基质（凝胶 1400 / 蜂蜜 800 / 发光浆果 650 并染色 / 腐肉生肉 500 / 甜食 420）：$(li)野生蛆+腐肉享 $(#FF69B4)+35%$() 发酵产热；粉白蛆+甜食享 +14% 产热与 -25% 耗料；发光风味每只额外 +3% 发电（上限 +45%）$(br2)$4过热警告$()：内温超过 $(4)48°C$()（野生占半以上为 51°C）时每 1.5 秒会烫伤腔内蛆娘！比较器可读取温差 ΔT 信号（每 4°C = 1 格红石强度）。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_reactor_port",
+      "text": "$(item)蛆团反应堆端口$() —— 匠魂风格多方块接口，可嵌入底座边缘或外壁任意处（成型后亮起 9 级微光）。$(br2)每个端口都支持$(#FF69B4)六面自动输出 FE/E 电力$()，也可直接接漏斗/物流管道自动注入食物基质，还支持收纳罐一键装卸蛆娘与比较器读数！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_cryo_cooler",
+      "text": "在反应堆$(#FF69B4)底座下方或四面外壁紧贴$()放置冷端方块即可拉开温差并散走废热：$(li)普通冰/浮冰/蓝冰（最低 -28°C，散热上限 18°C）适合 12–16 只小型堆$(li)$(item)极寒超导散热块$()：单块 -55°C，多块夹套低至 $(#FF69B4)-85°C$() 并压制高达 90°C 过剩废热——32–64 只大型满载反应堆不烫伤蛆娘的终极冷端！（切忌把岩浆/火放在外壁旁）"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_thermo_reactor",
+      "recipe2": "justarod:maggot_reactor_port"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_cryo_cooler",
+      "text": "由蓝冰、铜锭与钻石合成 2 块极寒超导散热块。"
+    }
+  ]
+}

@@ -2,12 +2,15 @@ package org.cneko.justarod.mixin;
 
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import org.cneko.justarod.body.BodyWorld;
 import org.cneko.justarod.config.JRConfig;
 import org.cneko.justarod.effect.JREffects;
 import org.cneko.justarod.entity.Pregnant;
@@ -87,5 +90,8 @@ public class ItemStackMixin {
             return;
         }
         org.cneko.justarod.ascaris.AscarisInfectionController.onFinishConsuming(player, stack);
+        if (player instanceof ServerPlayer host && stack.has(DataComponents.FOOD) && stack.has(DataComponents.CONSUMABLE)) {
+            BodyWorld.onPlayerFinishedEating(host);
+        }
     }
 }

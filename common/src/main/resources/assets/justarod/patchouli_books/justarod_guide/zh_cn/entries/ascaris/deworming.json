@@ -1,0 +1,28 @@
+{
+  "name": "双药驱虫与初次驯服",
+  "category": "justarod:ascaris",
+  "icon": "justarod:pagoda_candy",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:pagoda_candy",
+      "text": "$(item)宝塔糖（枸橼酸哌嗪）$() —— 温和的弛缓性麻痹驱虫药（可自服或右键给他人喂服）。$(br2)I–II 期可直接根治；$(#FF69B4)III–IV 期$()会在 3 秒螺旋铃音演出后，将活生生的$(#FF69B4)粉白蛔虫娘$()温和驱出体外（仅软弱倒地 16 血）——$(#FF69B4)最推荐的驯服路线！$()"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:albendazole",
+      "text": "$(item)阿苯达唑片$() —— 强效广谱杀虫药！III–IV 期驱出的蛔虫娘会陷入 $(4)4 血垂死剧毒$()（持续扣血），必须立刻喂甜食急救才能救活，否则会死亡并掉落$(item)粉白虫蜕$()（及 45% 概率掉落小金铃）。$(br2)另外，多次直接对蛔虫娘用宝塔糖会累积$(thing)哌嗪耐药性$()，达到 70% 后她会完全免疫宝塔糖，届时只有阿苯达唑有效！"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "用甜食驯服她",
+      "text": "蛔虫娘最爱的甜食包括：糖、甜浆果、曲奇、蜂蜜瓶、蛋糕、南瓜派、苹果、金苹果、发光浆果、西瓜片。$(br2)刚被驱出的虚弱蛔虫娘：喂 $(#FF69B4)第 1 份甜食$() 恢复精神害羞蜷缩，喂 $(#FF69B4)第 2 份甜食$() 即可成功驯服！$(br2)小彩蛋：若好友潜入 II 期以上感染者的体内世界，在体内驯服或喂药也能当场治愈宿主~"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:pagoda_candy",
+      "recipe2": "justarod:albendazole"
+    }
+  ]
+}

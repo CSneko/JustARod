@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "justarod:maggot_simmer_soup",
+    "justarod:maggot_skillet_roast",
+    "minecraft:bowl",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "justarod:maggot_feast_platter",
+    "count": 1
+  }
+}

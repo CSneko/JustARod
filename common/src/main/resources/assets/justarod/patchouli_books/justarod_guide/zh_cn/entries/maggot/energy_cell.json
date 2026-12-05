@@ -1,0 +1,23 @@
+{
+  "name": "生物凝胶蓄电舱与生物电网",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_energy_cell",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_energy_cell",
+      "text": "$(item)生物凝胶蓄电舱$() 储能 $(#FF69B4)1M FE$()（20k FE/t 充放，5 档发光液面 + 比较器信号）：$(li)$(thing)极速快充$()：右键打开充电槽，快速充满电动末地烛（10M 工业级约 10 秒满！）与科技模组物品$(li)$(thing)便携充电宝$()：挖下完整保留电量！（≥20% 时潜行空手点有静电彩蛋~）"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "生物电网与跨模组兼容",
+      "text": "蓄电舱与反应堆可构建一套完整的$(#FF69B4)生物能源网络$()：$(li)相邻蓄电舱自动均衡电量，也可直接为紧邻的$(item)蛆娘培养箱$()提供 3 倍速供电$(li)$(thing)蛔虫神经索生物导线$()：将 $(item)蛔虫神经索$() 串联在蓄电舱/反应堆与其他机器之间，可沿神经索闪烁金光传电长达 $(#FF69B4)16 格$()！$(li)$(thing)跨模组标准能源（1 E = 1 FE）$()：Fabric 端原生兼容 TeamReborn Energy，NeoForge 端原生兼容 FE（可直连机械动力、通用机械、AE2 等线缆与机器）！"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_energy_cell",
+      "text": "由铜锭、玻璃、粉白营养凝胶与红石块合成。"
+    }
+  ]
+}

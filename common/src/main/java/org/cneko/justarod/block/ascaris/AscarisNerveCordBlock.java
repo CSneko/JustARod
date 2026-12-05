@@ -163,7 +163,7 @@ public class AscarisNerveCordBlock extends RotatedPillarBlock {
         return super.playerWillDestroy(level, pos, state, player);
     }
 
-    private void excite(Level level, BlockPos pos, BlockState state) {
+    public void excite(Level level, BlockPos pos, BlockState state) {
         if (!state.getValue(EXCITED)) {
             level.setBlock(pos, state.setValue(EXCITED, true), Block.UPDATE_ALL);
             level.updateNeighborsAt(pos, this, null);

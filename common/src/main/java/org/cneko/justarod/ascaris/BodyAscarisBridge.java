@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.cneko.justarod.body.BodyRegionData;
 import org.cneko.justarod.body.BodyWorld;
 import org.cneko.justarod.entity.JREntities;
@@ -32,7 +33,7 @@ public final class BodyAscarisBridge {
     }
 
     /** 访客成功进入宿主体内维度后调用：优先现身宿主体内共生寄宿的真·粉白蛔虫娘并触发领地护卫！ */
-    public static void onVisitorEntered(ServerLevel bodyLevel, long slot, ServerPlayer host, ServerPlayer visitor) {
+    public static void onVisitorEntered(ServerLevel bodyLevel, long slot, ServerPlayer host, ServerPlayer visitor, Vec3 residentPosition) {
         net.minecraft.nbt.CompoundTag hosted = AscarisHostController.getHostedTag(host);
         int ticks = ((Pregnant) (Object) host).getAscaris();
         int stage = AscarisInfectionController.stageOf(ticks);
@@ -68,13 +69,10 @@ public final class BodyAscarisBridge {
             return;
         }
 
-        int cx = BodyRegionData.centerX(slot);
-        int cz = BodyRegionData.centerZ(slot);
         AscarisEntity resident = JREntities.ASCARIS.create(bodyLevel, EntitySpawnReason.EVENT);
         if (resident == null) return;
 
-        // 刷在肠道/肛门落点偏内侧，便于访客一眼发现
-        resident.setPos(cx + 10.5, FLOOR_Y + 1.0, cz + 0.5);
+        resident.setPos(residentPosition.x, residentPosition.y, residentPosition.z);
         resident.setBodyHostUuid(host.getUUID());
         if (hosted != null) {
             AscarisHostController.applySerializedState(resident, hosted, host);
@@ -196,6 +194,6 @@ public final class BodyAscarisBridge {
     private static AABB regionBox(long slot) {
         int cx = BodyRegionData.centerX(slot);
         int cz = BodyRegionData.centerZ(slot);
-        return new AABB(cx - 48, FLOOR_Y - 4, cz - 48, cx + 48, FLOOR_Y + 24, cz + 48);
+        return new AABB(cx - 72, FLOOR_Y - 8, cz - 60, cx + 48, FLOOR_Y + 26, cz + 48);
     }
 }

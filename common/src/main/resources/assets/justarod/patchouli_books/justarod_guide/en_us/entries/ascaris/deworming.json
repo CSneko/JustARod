@@ -1,0 +1,28 @@
+{
+  "name": "Deworming & Taming",
+  "category": "justarod:ascaris",
+  "icon": "justarod:pagoda_candy",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:pagoda_candy",
+      "text": "$(item)Pagoda Candy (Piperazine)$() — a gentle flaccid-paralysis dewormer (use on self or right-click another player).$(br2)Cures Stages I–II cleanly; at $(#FF69B4)Stages III–IV$(), plays a 3s chime sequence and gently expels a live $(#FF69B4)Ascaris-chan$() weak at 16 HP — $(#FF69B4)the safest route for taming!$()"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:albendazole",
+      "text": "$(item)Albendazole Tablet$() — harsh broad-spectrum dewormer! At Stages III–IV, Ascaris-chan emerges critically poisoned at $(4)4 HP$(); feed sweets immediately to save her, or she dies dropping $(item)Ascaris Molt$() (45% bell chance).$(br2)Repeatedly using Pagoda Candy directly on Ascaris-chan builds $(thing)piperazine resistance$() — at ≥70% she shrugs it off completely and only Albendazole works!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Taming with Sweets",
+      "text": "Favorite sweets: sugar, sweet berries, cookies, honey bottles, cake, pumpkin pie, apples, golden apples, glow berries, melon slices.$(br2)On a freshly expelled Ascaris-chan, feed $(#FF69B4)1 sweet$() to help her recover and curl shyly, then a $(#FF69B4)2nd sweet$() to tame her!$(br2)Bonus: entering a Stage II+ player's body world and taming/deworming the resident Ascaris inside also cures the host!"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:pagoda_candy",
+      "recipe2": "justarod:albendazole"
+    }
+  ]
+}

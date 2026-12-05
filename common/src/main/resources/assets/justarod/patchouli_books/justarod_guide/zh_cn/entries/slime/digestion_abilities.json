@@ -1,0 +1,23 @@
+{
+  "name": "催化消化与吸收能力",
+  "category": "justarod:slime",
+  "icon": "justarod:decompose_catalyst",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:decompose_catalyst",
+      "text": "$(item)分解催化物$() 用于启动史莱姆的消化队列（每步 4 秒，溢出回血转成长，回收掉落与经验，低血自动暂停）：$(li)$(thing)催化消化$()：喂催化物分批消化物品与生物$(li)$(thing)自动消化$()：自动消化活体猎物，物品仍需催化物"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "三大吸收能力（V 键发动）",
+      "text": "成功消化特定怪物后，史莱姆会永久继承其专属能力（新能力覆盖旧能力；驾驶时按 $(#FF69B4)V$() 发动，非驾驶且非停留时自动施放，30 秒冷却）：$(li)$(thing)苦力怕 → 爆裂胶体$()：蓄力 2 秒引爆冲击波，不伤自己、乘客与主人（默认不炸方块）$(li)$(thing)末影人 → 瞬移狩猎$()：瞬移到 16 格内猎物旁立刻吞噬$(li)$(thing)潜影贝 → 漂浮冲击$()：将 6 格内敌人浮空聚拢到头顶后一口吞下！"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:decompose_catalyst",
+      "text": "由岩浆膏、任意药水与金苹果无序合成。"
+    }
+  ]
+}

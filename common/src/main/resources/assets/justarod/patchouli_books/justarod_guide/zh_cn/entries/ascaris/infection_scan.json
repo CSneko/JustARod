@@ -1,0 +1,28 @@
+{
+  "name": "蛔虫感染与超声检查",
+  "category": "justarod:ascaris",
+  "icon": "justarod:abdomen_scanner",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_egg_capsule",
+      "text": "吃下不洁食物可能触发 $(#FF69B4)蛔虫感染$()：大便（50%）、腐肉/蜘蛛眼（30%）、生肉/生鱼（14%）、迷之炖菜（12%），排泄积压过久还会使概率 ×1.8；也可直接服下 $(item)蛔虫卵胶囊$() 进入或推进感染阶段。$(br2)（拥有「暖腹余温」效果时完全免疫生食感染；IV 期卫生不佳者近距离也会传染他人。）"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "感染四阶段（重度疲劳/艾滋会加倍恶化）",
+      "text": "$(li)$(thing)I 期 · 虫卵潜伏（0–10 分）$()：轻微加速饥饿消耗$(li)$(thing)II 期 · 肺部移行（10–20 分）$()：阵发咳嗽、扣氧气、打断疾跑$(li)$(thing)III 期 · 肠道成虫（20–40 分）$()：吃食物会被偷走 $(#FF69B4)40%$() 饱食度，腰脚偶现粉白尾影——$(#FF69B4)此时即可活体驱出蛔虫娘！$()$(li)$(4)IV 期 · 肠梗阻危机（40 分+）$()：偷食 55%，周期性缓慢、反胃并扣 1.5 点致命伤害！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:abdomen_scanner",
+      "text": "$(item)腹部超声探头$() —— 右键自己或他人打开可缩放拖拽（0.5×–5.0×）的实时超声画面！$(br2)可直观观察当前处于 0–IV 哪一阶段，以及成虫卷曲抖尾、偶尔抬头偷瞄探头的可爱剪影；若体内寄宿着已驯服的蛔虫娘，画面里还会飘满爱心~"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:abdomen_scanner",
+      "recipe2": "justarod:ascaris_egg_capsule"
+    }
+  ]
+}

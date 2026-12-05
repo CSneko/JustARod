@@ -12,7 +12,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:sperm_retrieval_device",
-      "text": "$(item)Sperm Retrieval Device$() and $(item)Frozen Sperm Retrieval Device$() — collect and store samples for later artificial insemination. The frozen model keeps for a long time~"
+      "text": "$(item)Sperm Retrieval Device$() (5 min shelf life) and $(item)Frozen Sperm Retrieval Device$() ($(#FF69B4)30 min$() shelf life) — collect and preserve samples for artificial insemination. The frozen model chills targets with 10s of Slowness II & Mining Fatigue I~"
     },
     {
       "type": "patchouli:spotlight",
@@ -22,7 +22,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:cloner_device",
-      "text": "$(item)Cloner Device$() and $(item)Parthenogenesis Catalyst$() — high tech for having offspring without a partner: one clones, the other catalyzes parthenogenesis.$(br2)$5The miracle of life, powered by science!$()"
+      "text": "$(item)Cloner Device$() and $(item)Parthenogenesis Catalyst$() — have offspring without a partner! Enchant the Cloner with $(l:medical/enchantments)Precision$() (+20%/lvl up to 100%) and the Catalyst with $(l:medical/enchantments)Meiosis$() (up to 30% trait variance)!"
     }
   ]
 }

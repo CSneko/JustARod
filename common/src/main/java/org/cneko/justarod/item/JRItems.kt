@@ -52,7 +52,18 @@ class JRItems {
         /** 分解催化物：岩浆膏 + 虚弱药水 + 金苹果合成，喂给驯服史莱姆开启分解队列 */
         val DECOMPOSE_CATALYST = DecomposeCatalystItem(JRIds.itemProps("decompose_catalyst").stacksTo(16))
         val DRIED_FISH = Item(JRIds.itemProps("dried_fish").food(FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).build()))
-        val BODY_INFILTRATOR = Item(JRIds.itemProps("body_infiltrator").stacksTo(1))
+        val BODY_INFILTRATOR = object : Item(JRIds.itemProps("body_infiltrator").stacksTo(1)) {
+            override fun appendHoverText(
+                stack: ItemStack,
+                context: TooltipContext,
+                display: net.minecraft.world.item.component.TooltipDisplay,
+                adder: java.util.function.Consumer<Component>,
+                type: net.minecraft.world.item.TooltipFlag
+            ) {
+                adder.accept(Component.translatable("item.justarod.body_infiltrator.hint").withStyle(net.minecraft.ChatFormatting.GRAY))
+                super.appendHoverText(stack, context, display, adder, type)
+            }
+        }
         val GIANT_ROD = GiantRodItem()
         val LUBRICATING_BOOK = LubricatingBookItem()
         val REDSTONE_ROD = RedstoneEndRod()
@@ -148,6 +159,44 @@ class JRItems {
         val ASCARIS_MOLT = org.cneko.justarod.item.medical.AscarisMoltItem(JRIds.itemProps("ascaris_molt"))
         val ASCARIS_BELL = AscarisBellItem(JRIds.itemProps("ascaris_bell").stacksTo(1))
         val ABDOMEN_SCANNER = AbdomenScannerItem(JRIds.itemProps("abdomen_scanner").stacksTo(1))
+        // ===== 粉白/野生蛆娘双形态系统 =====
+        val MAGGOT_EGG = org.cneko.justarod.maggot.MaggotEggItem(JRIds.itemProps("maggot_egg").stacksTo(16))
+        val MAGGOT_NUTRIENT_GEL = org.cneko.justarod.maggot.MaggotNutrientGelItem(JRIds.itemProps("maggot_nutrient_gel").stacksTo(32)
+            .food(FoodProperties.Builder().nutrition(6).saturationModifier(0.8f).alwaysEdible().build())
+            .component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.1f).build()))
+        val MAGGOT_SILK = Item(JRIds.itemProps("maggot_silk").stacksTo(64))
+        val MAGGOT_BEAUTY_BOW = Item(JRIds.itemProps("maggot_beauty_bow").stacksTo(16))
+        // ===== 活体蛆娘田园烹饪 & 农夫乐事软联动料理 =====
+        val LIVE_MAGGOT_BOWL = org.cneko.justarod.maggot.LiveMaggotBowlItem(JRIds.itemProps("live_maggot_bowl").stacksTo(1))
+        val MAGGOT_SWARM_JAR = org.cneko.justarod.maggot.MaggotSwarmJarItem(JRIds.itemProps("maggot_swarm_jar").stacksTo(1))
+        val MAGGOT_SIMMER_SOUP = org.cneko.justarod.maggot.MaggotDishItem(
+            JRIds.itemProps("maggot_simmer_soup").stacksTo(16)
+                .food(FoodProperties.Builder().nutrition(10).saturationModifier(0.9f).alwaysEdible().build())
+                .component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.4f).build()),
+            org.cneko.justarod.maggot.MaggotDishItem.METHOD_SIMMER,
+            true
+        )
+        val MAGGOT_SKILLET_ROAST = org.cneko.justarod.maggot.MaggotDishItem(
+            JRIds.itemProps("maggot_skillet_roast").stacksTo(16)
+                .food(FoodProperties.Builder().nutrition(11).saturationModifier(0.95f).alwaysEdible().build())
+                .component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.3f).build()),
+            org.cneko.justarod.maggot.MaggotDishItem.METHOD_SKILLET,
+            false
+        )
+        val MAGGOT_LIVE_SASHIMI = org.cneko.justarod.maggot.MaggotDishItem(
+            JRIds.itemProps("maggot_live_sashimi").stacksTo(16)
+                .food(FoodProperties.Builder().nutrition(8).saturationModifier(0.85f).alwaysEdible().build())
+                .component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.1f).build()),
+            org.cneko.justarod.maggot.MaggotDishItem.METHOD_SASHIMI,
+            true
+        )
+        val MAGGOT_ONSEN_PUDDING = org.cneko.justarod.maggot.MaggotDishItem(
+            JRIds.itemProps("maggot_onsen_pudding").stacksTo(16)
+                .food(FoodProperties.Builder().nutrition(12).saturationModifier(1.1f).alwaysEdible().build())
+                .component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.2f).build()),
+            org.cneko.justarod.maggot.MaggotDishItem.METHOD_ONSEN,
+            true
+        )
 
         var JR_ITEM_GROUP_KEY: ResourceKey<CreativeModeTab>? = null
         var JR_ITEM_GROUP: CreativeModeTab? = null
@@ -235,6 +284,16 @@ class JRItems {
             Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "ascaris_molt"), ASCARIS_MOLT)
             Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "ascaris_bell"), ASCARIS_BELL)
             Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "abdomen_scanner"), ABDOMEN_SCANNER)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_egg"), MAGGOT_EGG)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_nutrient_gel"), MAGGOT_NUTRIENT_GEL)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_silk"), MAGGOT_SILK)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_beauty_bow"), MAGGOT_BEAUTY_BOW)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "live_maggot_bowl"), LIVE_MAGGOT_BOWL)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_swarm_jar"), MAGGOT_SWARM_JAR)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_simmer_soup"), MAGGOT_SIMMER_SOUP)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_skillet_roast"), MAGGOT_SKILLET_ROAST)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_live_sashimi"), MAGGOT_LIVE_SASHIMI)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_onsen_pudding"), MAGGOT_ONSEN_PUDDING)
             // 注册物品组
             JR_ITEM_GROUP_KEY = ResourceKey.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MODID, "item_group"))
             JR_ITEM_GROUP = FabricCreativeModeTab.builder()
@@ -344,6 +403,24 @@ class JRItems {
                 entries.accept(org.cneko.justarod.block.JRBlocks.ASCARIS_CHYME_BLOCK.asItem())
                 entries.accept(org.cneko.justarod.block.JRBlocks.ASCARIS_MICROVILLI.asItem())
                 entries.accept(org.cneko.justarod.block.JRBlocks.ASCARIS_WARM_CUSHION.asItem())
+                // 粉白/野生蛆娘双形态系统
+                entries.accept(MAGGOT_EGG)
+                entries.accept(MAGGOT_NUTRIENT_GEL)
+                entries.accept(MAGGOT_SILK)
+                entries.accept(MAGGOT_BEAUTY_BOW)
+                entries.accept(org.cneko.justarod.block.JRBlocks.MAGGOT_INCUBATOR.asItem())
+                entries.accept(org.cneko.justarod.block.JRBlocks.MAGGOT_COOKING_POT.asItem())
+                entries.accept(org.cneko.justarod.block.JRBlocks.MAGGOT_FEAST_PLATTER.asItem())
+                entries.accept(org.cneko.justarod.block.JRBlocks.MAGGOT_THERMO_REACTOR.asItem())
+                entries.accept(org.cneko.justarod.block.JRBlocks.MAGGOT_REACTOR_PORT.asItem())
+                entries.accept(org.cneko.justarod.block.JRBlocks.MAGGOT_CRYO_COOLER.asItem())
+                entries.accept(org.cneko.justarod.block.JRBlocks.MAGGOT_ENERGY_CELL.asItem())
+                entries.accept(MAGGOT_SWARM_JAR)
+                entries.accept(LIVE_MAGGOT_BOWL)
+                entries.accept(MAGGOT_SIMMER_SOUP)
+                entries.accept(MAGGOT_SKILLET_ROAST)
+                entries.accept(MAGGOT_LIVE_SASHIMI)
+                entries.accept(MAGGOT_ONSEN_PUDDING)
             }
         }
     }

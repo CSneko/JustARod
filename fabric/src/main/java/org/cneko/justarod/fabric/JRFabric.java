@@ -9,6 +9,7 @@ public class JRFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         Justarod.init();
+        org.cneko.justarod.fabric.energy.FabricEnergyBridge.init();
 
         // 26.1.2：主动绑定模组物品的默认组件（配方解析需要，见 ComponentBinding 注释）
         ComponentBinding.bindAll();

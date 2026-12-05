@@ -1,0 +1,18 @@
+{
+  "name": "Remote, Pocket & Dual View",
+  "category": "justarod:body",
+  "icon": "justarod:detached_left_eye",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Remote & Pocket View",
+      "text": "As long as your detached $(thing)Head or Eye$() is within $(#FF69B4)64 blocks$() in the same dimension, click View in the H menu (or empty-hand right-click a placed head/eye) to see through it! Exit with $(#FF69B4)Shift$() or $(#FF69B4)X$().$(br2)$(thing)Pocket View$(): if your head or eye is sitting inside $(#FF69B4)someone else's inventory$(), viewing it displays a live read-only snapshot of their inventory (5 refreshes/sec)!$(br2)Tip: run $(thing)/jarbody say <text>$() to make your placed head talk~"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mounted Eyes & Dual View",
+      "text": "Hold your detached $(thing)Left or Right Eye$() and $(#FF69B4)right-click another player$() to mount it onto their chest (max 2 per host) and immediately enter $(thing)Split-Screen Dual View$()!$(br2)$(li)Left half shows your own view; right half streams your mounted eye's camera$(li)Unlike single remote view, $(#FF69B4)you can move and play normally$() in Dual View!$(li)Sneak + empty-hand right-click the host, click Remove Eyes in H menu, or run $(thing)/jarbody unmount$() to detach."
+    }
+  ]
+}

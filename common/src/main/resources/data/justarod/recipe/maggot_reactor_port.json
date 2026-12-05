@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CRC",
+    "CHC",
+    "CRC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "H": "minecraft:hopper"
+  },
+  "result": {
+    "id": "justarod:maggot_reactor_port",
+    "count": 2
+  }
+}

@@ -1,16 +1,20 @@
 package org.cneko.justarod.item.electric
 import org.cneko.justarod.JRIds
 
-import net.minecraft.world.entity.player.Player
+import net.minecraft.ChatFormatting
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.SlotAccess
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.ClickAction
+import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
-import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.world.inventory.Slot
-import net.minecraft.network.chat.Component
-import net.minecraft.world.InteractionHand
-import net.minecraft.world.InteractionResult
 import net.minecraft.world.level.Level
 import org.cneko.toneko.common.mod.misc.ToNekoComponents
 
@@ -18,61 +22,126 @@ import org.cneko.toneko.common.mod.misc.ToNekoComponents
 被别人远控会怎么样呢... 虽然咱没有过...
  */
 class RemoteControlItem(properties: Properties): Item(JRIds.itemProps("remote_control").stacksTo(1)) {
-    override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResult {
-        if (user?.isShiftKeyDown() == true){
-            val stack = user.getItemInHand(hand)
-            val id = stack?.get(ToNekoComponents.ITEM_ID_COMPONENT)
-            if (id != null) {
-                val item = BuiltInRegistries.ITEM.getValue(id)
-                if (item is MultiModeSelfUsedElectricRodItem){
-                    item.switchMode(stack)
-                }
-            }
-        }else if (user?.isShiftKeyDown() == false){
-            val stack = user.getItemInHand(hand)
-            val id = stack?.get(ToNekoComponents.ITEM_ID_COMPONENT)
-            if (id != null) {
-                val item = BuiltInRegistries.ITEM.getValue(id)
-                if (item is MultiModeSelfUsedElectricRodItem) {
-                    // 寻找附近10格的玩家
-                    val players = world?.players()?.filter {
-                        val distance = user.distanceTo(it)
-                        distance.let {
-                            distance < 10
-                        }
-                    }
-                    // 如果玩家副手没有装备该末地烛
-                    players?.forEach { players ->
-                        if (players.getItemInHand(InteractionHand.OFF_HAND).item == item) {
-                            // 找到玩家，设置末地烛模式
-                            item.switchMode(players.getItemInHand(InteractionHand.OFF_HAND))
-                        }
-                    }
-                }
-            }
+
+    private fun bindRod(remote: ItemStack, rodStack: ItemStack, player: Player): Boolean {
+        val rodItem = rodStack.item as? MultiModeSelfUsedElectricRodItem ?: return false
+        val id = BuiltInRegistries.ITEM.getKey(rodItem)
+        remote.set(ToNekoComponents.ITEM_ID_COMPONENT, id)
+        player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.7f, 1.3f)
+        if (player is ServerPlayer) {
+            player.sendOverlayMessage(Component.translatable(
+                "item.justarod.remote_control.bound",
+                Component.translatable(rodItem.descriptionId)
+            ).withStyle(ChatFormatting.GREEN))
         }
-        return super.use(world, user, hand)
+        return true
     }
 
-        override fun appendHoverText(
+    /** 背包里右键：拿着多模式电动末地烛点击遥控器完成绑定 */
+    override fun overrideOtherStackedOnMe(
+        stack: ItemStack,
+        other: ItemStack,
+        slot: Slot,
+        action: ClickAction,
+        player: Player,
+        access: SlotAccess
+    ): Boolean {
+        if (action != ClickAction.SECONDARY) return false
+        return bindRod(stack, other, player)
+    }
+
+    /** 背包里右键：拿着遥控器点击多模式电动末地烛完成绑定 */
+    override fun overrideStackedOnOther(
+        stack: ItemStack,
+        slot: Slot,
+        action: ClickAction,
+        player: Player
+    ): Boolean {
+        if (action != ClickAction.SECONDARY) return false
+        return bindRod(stack, slot.item, player)
+    }
+
+    override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResult {
+        val stack = user.getItemInHand(hand)
+        // 主手持遥控器、副手持多模式电动末地烛且潜行右键：快捷绑定
+        if (hand == InteractionHand.MAIN_HAND && user.isShiftKeyDown) {
+            val offhand = user.getItemInHand(InteractionHand.OFF_HAND)
+            if (offhand.item is MultiModeSelfUsedElectricRodItem) {
+                if (!world.isClientSide) {
+                    bindRod(stack, offhand, user)
+                }
+                return InteractionResult.SUCCESS
+            }
+        }
+
+        val id = stack.get(ToNekoComponents.ITEM_ID_COMPONENT)
+        val item = id?.let { BuiltInRegistries.ITEM.getValue(it) } as? MultiModeSelfUsedElectricRodItem
+        if (item == null) {
+            if (!world.isClientSide && user is ServerPlayer) {
+                user.sendOverlayMessage(Component.translatable("item.justarod.remote_control.unbound_hint")
+                    .withStyle(ChatFormatting.YELLOW))
+            }
+            return InteractionResult.FAIL
+        }
+
+        if (user.isShiftKeyDown) {
+            if (!world.isClientSide) {
+                item.switchMode(stack)
+                if (user is ServerPlayer) {
+                    user.sendOverlayMessage(Component.translatable(
+                        "item.justarod.multi_mode_rods.current_mode",
+                        item.getTranslatableMode(item.getMode(stack))
+                    ).withStyle(ChatFormatting.LIGHT_PURPLE))
+                }
+            }
+            return InteractionResult.SUCCESS
+        } else {
+            if (!world.isClientSide) {
+                val players = world.players().filter { user.distanceTo(it) < 10f }
+                var switched = 0
+                players.forEach { target ->
+                    val offhand = target.getItemInHand(InteractionHand.OFF_HAND)
+                    if (offhand.item == item) {
+                        item.switchMode(offhand)
+                        switched++
+                    }
+                }
+                if (user is ServerPlayer) {
+                    if (switched > 0) {
+                        user.sendOverlayMessage(Component.translatable("item.justarod.remote_control.triggered", switched)
+                            .withStyle(ChatFormatting.LIGHT_PURPLE))
+                    } else {
+                        user.sendOverlayMessage(Component.translatable("item.justarod.remote_control.no_target")
+                            .withStyle(ChatFormatting.GRAY))
+                    }
+                }
+            }
+            return InteractionResult.SUCCESS
+        }
+    }
+
+    override fun appendHoverText(
         stack: ItemStack,
         context: net.minecraft.world.item.Item.TooltipContext,
         display: net.minecraft.world.item.component.TooltipDisplay,
         adder: java.util.function.Consumer<Component>,
         type: TooltipFlag
     ) {
-        val item = stack?.get(ToNekoComponents.ITEM_ID_COMPONENT)?.let {
+        val item = stack.get(ToNekoComponents.ITEM_ID_COMPONENT)?.let {
             BuiltInRegistries.ITEM.getValue(it)
         }
         if (item is MultiModeSelfUsedElectricRodItem){
+            adder.accept(Component.translatable("item.justarod.remote_control.bound",
+                Component.translatable(item.descriptionId)).withStyle(ChatFormatting.AQUA))
             val mode = item.getTranslatableMode(item.getMode(stack)).string
             adder.accept(Component.translatable("item.justarod.multi_mode_rods.current_mode", mode))
-            adder.accept(Component.translatable("item.justarod.multi_mode_rods.switch_mode"))
+            adder.accept(Component.translatable("item.justarod.remote_control.use_hint").withStyle(ChatFormatting.GRAY))
             adder.accept(Component.translatable("item.justarod.multi_mode_rods.all_modes"))
             item.getModes(stack).forEach {
                 adder.accept(item.getTranslatableMode(it))
             }
-
+        } else {
+            adder.accept(Component.translatable("item.justarod.remote_control.unbound_hint").withStyle(ChatFormatting.GRAY))
         }
         super.appendHoverText(stack, context, display, adder, type)
     }

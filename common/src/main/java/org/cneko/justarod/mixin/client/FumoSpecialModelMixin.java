@@ -22,5 +22,7 @@ public abstract class FumoSpecialModelMixin {
         ID_MAPPER.put(FumoDollSpecialRenderer.ID, FumoDollSpecialRenderer.Unbaked.CODEC);
         ID_MAPPER.put(org.cneko.justarod.client.disassembly.DetachedPartSpecialRenderer.ID,
                 org.cneko.justarod.client.disassembly.DetachedPartSpecialRenderer.Unbaked.CODEC);
+        ID_MAPPER.put(org.cneko.justarod.client.maggot.MaggotDishSpecialRenderer.ID,
+                org.cneko.justarod.client.maggot.MaggotDishSpecialRenderer.Unbaked.CODEC);
     }
 }

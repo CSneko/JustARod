@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Use an item on the placed doll:$(li)Empty hand: relaxing strokes$(li)Feather: shaking and a small hop$(li)Ice: shivers, mist and snowflakes$(li)Cactus: a sudden flinch and 0.5 damage$(li)End rod: a stunned pause and the Orgasm effect, which emits hearts$(br2)Attack with an empty hand to squish both doll and player with a squeak. The player must be online in the same dimension. Tools are not consumed; dolls share a short cooldown per linked player."
+      "text": "Use an item on the placed doll:$(li)Empty hand: relaxing strokes$(li)Feather: shaking and a small hop$(li)Ice / Packed Ice / Blue Ice: shivers and snowflakes$(li)Cactus: a sudden flinch and 0.5 damage$(li)End rod: a stunned pause and 3s of Orgasm$(br2)Attack empty-handed to squish both doll and player (repeated squishes interrupt cooldown!). Target must be online in the same dimension; tools are not consumed."
     },
     {
       "type": "patchouli:crafting",

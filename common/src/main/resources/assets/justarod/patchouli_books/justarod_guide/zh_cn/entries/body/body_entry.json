@@ -1,0 +1,23 @@
+{
+  "name": "潜入他人体内",
+  "category": "justarod:body",
+  "icon": "justarod:body_infiltrator",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:body_infiltrator",
+      "text": "每位玩家都拥有一座独立的 $(#FF69B4)体内世界$()（无法进入自己的体内，需与目标处于同维度 5 格内）：$(li)$(thing)空手潜行右键玩家$()：打开入口菜单，选择从$(thing)口腔$()、$(thing)阴道$()（仅限女性宿主，直达胃室）或$(thing)肛门$()（直达直肠）潜入$(li)$(item)体内穿入器$()：手持直接右键其他玩家（或粉白蛔虫娘），免潜行直接穿入体内！"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "离开体内与安全机制",
+      "text": "想离开玩家体内时，共有三种方式：$(li)按下快捷键 $(#FF69B4)J$()$(li)输入指令 $(thing)/body exit$()$(li)走到直肠尽头，空手右键发光的$(thing)直肠出口括约肌$()$(br2)若宿主下线或死亡，体内的访客都会被安全送回原位（宿主死亡会重置体内区域）。进入体内时玩家体型会临时限制在 1.0–1.1 倍。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:body_infiltrator",
+      "text": "用末影珍珠、粘液球、指南针与烈焰棒合成体内穿入器。"
+    }
+  ]
+}

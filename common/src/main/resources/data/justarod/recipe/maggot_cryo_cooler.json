@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BCB",
+    "CDC",
+    "BCB"
+  ],
+  "key": {
+    "B": "minecraft:blue_ice",
+    "C": "minecraft:copper_ingot",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "justarod:maggot_cryo_cooler",
+    "count": 2
+  }
+}

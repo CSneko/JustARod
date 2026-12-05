@@ -25,6 +25,10 @@ public record AscarisVisualEventPayload(int eventType, int entityId, int param, 
     public static final int EVENT_BODY_WARMTH = 10;
     /** 粉白蛔虫娘体内硬核生理体征同步：entityId=打包生命体征(静水压/糖原/代谢废物/体温)，param=器官状态与药理，value=生殖/食糜/破口与警戒位；entityId=-1清除 */
     public static final int EVENT_PHYSIOLOGY_SYNC = 11;
+    /** 玩家 3D 进入动画宿主双臂动作同步：entityId=宿主实体ID，param=模式(0主动钻入/1抓举塞入/-1结束)，value=打包(duration | seated<<12) */
+    public static final int EVENT_ENTRY_ANIM_SYNC = 12;
+    /** 玩家 3D 进入动画访客平滑轨迹同步：entityId=访客实体ID，param=宿主实体ID(-1结束)，value=打包(duration | mode<<12 | seated<<14) */
+    public static final int EVENT_ENTRY_VISITOR_SYNC = 13;
 
     public static final Type<AscarisVisualEventPayload> ID =
             new Type<>(Identifier.fromNamespaceAndPath(Justarod.MODID, "ascaris_visual_event"));

@@ -17,7 +17,16 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:growth_agent",
-      "text": "$(item)Growth Agent$() / $(item)Reverse Growth Agent$() — injections that grow or shrink the target's body size (±0.1 per dose). Where lolicons and giant-lovers meet~"
+      "text": "$(item)Growth Agent$() / $(item)Reverse Growth Agent$() — changes scale by $(#FF69B4)±0.1$() per dose (players: $(#FF69B4)0.25–4.0$()).$(br2)Players get smooth cute-scale physics: speed, jump, step height, fall resistance and camera distance all adapt! Shrinking to $(#FF69B4)≤0.65$() even lets you ride on Ascaris-chan's chest~"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:rod_agent",
+      "text": "$(item)End Rod Potion$() — injecting a normal creature grants $(#FF69B4)3 minutes$() of Estrus; injecting a $(#FF69B4)Neko$() transforms her directly into a living End Rod entity! (Can also be fired as Bazooka ammo.)"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:rod_agent"
     },
     {
       "type": "patchouli:spotlight",
@@ -27,7 +36,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:mole",
-      "text": "$(item)Strange Fleshy Lump$() and $(item)Feces$() — technically edible... causes nausea though. WHO exactly is eating this?!"
+      "text": "$(item)Strange Fleshy Lump$() and $(item)Feces$() — Feces works as $(thing)bone meal$() on crops. Both are technically edible with nausea, and eating Feces carries a $(#FF69B4)50%$() chance of Ascaris infection!"
     }
   ]
 }

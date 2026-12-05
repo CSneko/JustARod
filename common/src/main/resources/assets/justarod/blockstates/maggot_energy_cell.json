@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "fill_level=0": {
+      "model": "justarod:block/maggot_energy_cell_0"
+    },
+    "fill_level=1": {
+      "model": "justarod:block/maggot_energy_cell_1"
+    },
+    "fill_level=2": {
+      "model": "justarod:block/maggot_energy_cell_2"
+    },
+    "fill_level=3": {
+      "model": "justarod:block/maggot_energy_cell_3"
+    },
+    "fill_level=4": {
+      "model": "justarod:block/maggot_energy_cell_4"
+    }
+  }
+}

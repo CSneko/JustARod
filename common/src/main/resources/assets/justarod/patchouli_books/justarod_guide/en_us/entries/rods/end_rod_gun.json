@@ -1,0 +1,18 @@
+{
+  "name": "End Rod Gun",
+  "category": "justarod:rods",
+  "icon": "justarod:end_rod_gun",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:end_rod_gun",
+      "text": "$(item)End Rod Gun$() is a Creative-only (no crafting recipe) weapon with unlimited ammo and no durability!$(br2)Its gravity-free projectiles deal $(#FF69B4)0.2 damage bypassing invulnerability frames$() and spawn heart particles. Hold right-click to fire, $(thing)Sneak + Right Click$() to switch modes, or dual-wield two guns at once!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Three Firing Modes",
+      "text": "$(li)$(thing)Normal$(): fires straight ahead every 4 ticks$(li)$(thing)Big Brother$(): $(#FF69B4)requires dual-wielding$()! Spins both arms 360° continuously while firing every single tick$(li)$(thing)Focus$(): locks onto a creature within 48 blocks, floats a ring of $(#FF69B4)20 rods$() above its head, then launches a rapid homing salvo!"
+    }
+  ]
+}

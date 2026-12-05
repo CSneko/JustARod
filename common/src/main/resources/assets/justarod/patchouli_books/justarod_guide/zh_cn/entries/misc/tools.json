@@ -12,12 +12,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:retriever",
-      "text": "$(item)取物器$() —— «取出来，再插回去»。对体内有末地烛的生物使用，可以把那根烛取出来。"
+      "text": "$(item)取物器$() —— «取出来，再插回去»。对体内有末地烛的生物右键可取出（$(#FF69B4)潜行右键空气$()可从自己体内取出）。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "justarod:insertion_pedestal",
-      "text": "$(item)插入底座$() —— 趁着别人不注意，偷偷把末地烛装进底座再塞给TA……对可插入目标右键即可安装，再次互动可以取回。«进不去，怎么想也进不去吧»（已经有了的话）"
+      "text": "$(item)插入底座$() —— 在背包里与自用型末地烛$(#FF69B4)右键叠放$()（或副手持烛右键）即可装入，对生物右键插入，潜行右键空气可取出。«进不去，怎么想也进不去吧»"
     },
     {
       "type": "patchouli:spotlight",

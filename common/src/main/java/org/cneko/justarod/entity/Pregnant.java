@@ -154,6 +154,9 @@ public interface Pregnant{
         makeBaby(false);
     }
     default void makeBaby(boolean pretermBirth) {
+        if (this instanceof net.minecraft.server.level.ServerPlayer hostPlayer) {
+            org.cneko.justarod.body.BodyWorld.onHostChildbirth(hostPlayer);
+        }
         for (int i = 0; i < getBabyCount(); i++) {
             Entity baby = createBaby();
             if (baby != null) {

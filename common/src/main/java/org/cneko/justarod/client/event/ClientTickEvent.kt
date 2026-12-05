@@ -48,11 +48,7 @@ class ClientTickEvent {
                     }
                 }
 
-                // 在史莱姆体内按背包键：请求服务端打开它的背包。
-                //
-                // 这里**刻意不做 isOwner 自查**：权限边界必须在服务端
-                // （JRSlimeNetworking 里按 UUID 校验），客户端多一道只会帮倒忙——
-                // 归属 UUID 从不参与实体同步，拿它做门禁会让按键静默失效。
+                // 按背包键（B）：骑着史莱姆时打开史莱姆背包；否则若身上贴着蛆娘，打开蛆娘贴贴/背包管理面板
                 while (org.cneko.justarod.client.JRKeyBindings.SLIME_BAG_KEY.consumeClick()) {
                     if (vehicle is org.cneko.justarod.entity.slime.TamedSlimeEntity) {
                         net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(
@@ -62,6 +58,8 @@ class ClientTickEvent {
                                 0, 0
                             )
                         )
+                    } else if (noScreen && org.cneko.justarod.client.maggot.MaggotClientState.countLocalClinging(player) > 0) {
+                        it.setScreen(org.cneko.justarod.client.maggot.MaggotClingScreen(-1))
                     }
                 }
 

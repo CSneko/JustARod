@@ -1,5 +1,6 @@
 package org.cneko.justarod.item.medical
 
+import net.minecraft.ChatFormatting
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
@@ -10,7 +11,10 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.level.Level
+import java.util.function.Consumer
 import org.cneko.justarod.ascaris.AscarisEntity
 import org.cneko.justarod.ascaris.AscarisHostController
 import org.cneko.justarod.ascaris.AscarisPoseState
@@ -85,5 +89,17 @@ class AscarisBellItem(properties: Properties) : Item(properties) {
             user.cooldowns.addCooldown(user.getItemInHand(hand), 20)
         }
         return InteractionResult.SUCCESS
+    }
+
+    override fun appendHoverText(
+        stack: ItemStack,
+        context: TooltipContext,
+        display: TooltipDisplay,
+        adder: Consumer<Component>,
+        type: TooltipFlag
+    ) {
+        adder.accept(Component.translatable("item.justarod.ascaris_bell.hint_air").withStyle(ChatFormatting.GRAY))
+        adder.accept(Component.translatable("item.justarod.ascaris_bell.hint_entity").withStyle(ChatFormatting.DARK_GRAY))
+        super.appendHoverText(stack, context, display, adder, type)
     }
 }

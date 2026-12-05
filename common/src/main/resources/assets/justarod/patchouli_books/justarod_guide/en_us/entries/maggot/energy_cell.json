@@ -1,0 +1,23 @@
+{
+  "name": "Bio-Gel Cell & Bio-Grid",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_energy_cell",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_energy_cell",
+      "text": "$(item)Bio-Gel Energy Cell$() stores $(#FF69B4)1M FE$() (20k FE/t I/O, 5 glowing levels + comparator):$(li)$(thing)Fast-Charge Dock$(): right-click to charge Electric Rods (10M Industrial fills in ~10s!) & modded tools$(li)$(thing)Portable Power Bank$(): keeps exact charge when mined! (Sneak-click at ≥20% for a cute static zap~)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bio-Grid & Cross-Mod Energy",
+      "text": "Build a living $(#FF69B4)bio-energy network$():$(li)Adjacent cells equalize charge automatically and power adjacent $(item)Maggot Incubators$() at up to 3× hatch speed$(li)$(thing)Nerve Cord Bio-Wires$(): chain $(item)Ascaris Nerve Cords$() up to $(#FF69B4)16 blocks$() to pulse golden bio-electricity to remote cells, incubators, or external machines!$(li)$(thing)Cross-Mod Compatible (1 E = 1 FE)$(): supports Fabric TeamReborn Energy and NeoForge native FE (Mekanism, AE2, Create, etc.)!"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_energy_cell",
+      "text": "Crafted from Copper Ingots, Glass, Maggot Nutrient Gel and a Redstone Block."
+    }
+  ]
+}

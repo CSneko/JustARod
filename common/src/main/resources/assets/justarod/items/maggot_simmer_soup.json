@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "justarod:item/maggot_simmer_soup",
+    "model": {
+      "type": "justarod:maggot_dish"
+    }
+  }
+}

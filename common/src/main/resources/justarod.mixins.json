@@ -46,6 +46,7 @@
     "client.SlimePassengerRenderMixin",
     "client.EntitySquashRenderMixin",
     "client.SlimeDigestionBlurMixin",
+    "client.MaggotCompoundEyeCameraMixin",
     "client.SoundManagerMixin",
     "client.SlimeFloatingPlayerModelMixin",
     "client.FumoSpecialModelMixin",
@@ -65,6 +66,10 @@
     "client.DisassemblyCrosshairMixin",
     "client.AscarisCameraMixin",
     "client.AscarisInputMixin",
-    "client.CuteScaleBobMixin"
+    "client.CuteScaleBobMixin",
+    "client.ZombieRenderStateMixin",
+    "client.ZombieErosionRenderMixin",
+    "client.ZombieShakingMixin",
+    "client.ZombieErosionModelMixin"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GLG",
+    "PHP"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "L": "minecraft:glowstone_dust",
+    "P": "minecraft:pink_dye",
+    "H": "minecraft:hay_block"
+  },
+  "result": {
+    "id": "justarod:maggot_incubator",
+    "count": 1
+  }
+}

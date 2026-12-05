@@ -1,0 +1,43 @@
+{
+  "name": "Maggot Thermo-Reactor",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_thermo_reactor",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_thermo_reactor",
+      "text": "$(item)Maggot Mass Thermo-Reactor Core$() generates standard FE/E via Seebeck ΔT between living maggot warmth and an outer cold jacket (200k FE buffer, 16k FE/t max output)!$(br2)$(#FF69B4)Multiblock-only$(): empty-hand right-click an unformed core to project a 3×3×3 blueprint guide."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Freeform Multiblock",
+      "text": "$(li)$(thing)Size$(): 3×3 to 11×11 base, walls 2–8 high (inner vol ≤324), holds $(#FF69B4)12–64$() live maggots!$(li)$(thing)Floor$(): conductive metal blocks (copper/iron/gold/netherite, grates or ports) + 1 Core anywhere on the floor$(li)$(thing)Walls$(): glass, copper grates or ports (metal corner pillars ok); leave interior hollow for maggots."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Substrates & Overheat Safety",
+      "text": "Drop live maggots inside and feed substrates via core/ports, hoppers or dropping food (Gel 1400, Honey 800, Glow Berries 650 + glows 1 maggot, Rot/Raw Meat 500, Sweets 420):$(li)Wild + Rot: $(#FF69B4)+35%$() heat; Artificial + Sweets: +14% heat & -25% usage; Glow maggots: +3% FE/t each (up to +45%)$(br2)$4Overheat warning$(): above $(4)48°C$() (51°C if ≥50% wild), hot floor burns 1–3 maggots every 1.5s! Comparators output ΔT / 4 (0–15)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_reactor_port",
+      "text": "$(item)Maggot Reactor Port$() — Tinkers'-style multiblock port embedded anywhere in the floor edge or outer walls (glows when linked).$(br2)Automatically pushes $(#FF69B4)FE/E from all 6 sides$(), accepts hoppers/pipes to auto-feed substrates, works with Swarm Jars, and outputs comparator ΔT!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_cryo_cooler",
+      "text": "Place cold blocks directly $(#FF69B4)under the floor or against the outer walls$() to maximize ΔT and dump excess heat:$(li)Ice / Packed Ice / Blue Ice (down to -28°C, 18°C heat relief) suits small 12–16 maggot reactors$(li)$(item)Cryo Superconducting Cooler$(): -55°C single, down to $(#FF69B4)-85°C$() jacket & 90°C heat relief — essential for full-load 32–64 maggot reactors! (Keep lava/fire away from walls.)"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_thermo_reactor",
+      "recipe2": "justarod:maggot_reactor_port"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_cryo_cooler",
+      "text": "Crafts 2 Cryo Superconducting Coolers from Blue Ice, Copper Ingots and a Diamond."
+    }
+  ]
+}

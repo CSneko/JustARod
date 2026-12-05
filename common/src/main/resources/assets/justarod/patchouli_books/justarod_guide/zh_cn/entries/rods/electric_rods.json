@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(#FF69B4)电动的就不需要自己动手啦$()……不那么费力的说。$(br2)电动末地烛使用 $(item)TeamReborn Energy$() 能量驱动，充电后即可使用，越振动越快就越爽呢~$(br2)手持时可以看到剩余电量（1k / 1M 自动换算）。"
+      "text": "$(#FF69B4)电动的就不需要自己动手啦$()……不那么费力的说。$(br2)电动末地烛兼容 $(item)Fabric TeamReborn Energy$() 与 $(item)NeoForge FE$()，也可以直接放入本模组的$(l:maggot/energy_cell)生物凝胶蓄电舱$()极速快充！$(br2)手持时可以看到剩余电量（1k / 1M 自动换算），放在副手即可开始振动~"
     },
     {
       "type": "patchouli:spotlight",
@@ -16,12 +16,21 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:advanced_electric_rod",
-      "text": "$(item)高级电动末地烛$() 支持多种模式：$(li)$(thing)普通$() —— 循规蹈矩$(li)$(thing)杂鱼$() —— 杂鱼杂鱼~♡$(li)$(thing)快速$() —— 振动频率拉满$(li)$(thing)起飞$() —— 直冲云霄$(br2)$(item)工业级电动末地烛$() 则是火力全开的完全体！"
+      "text": "$(item)高级电动末地烛$() 支持多种模式：$(li)$(thing)普通$() —— 循规蹈矩$(li)$(thing)杂鱼$() —— 杂鱼杂鱼~♡$(li)$(thing)快速$() —— 振动频率拉满$(li)$(thing)起飞$() —— 直冲云霄"
     },
     {
-      "type": "patchouli:text",
-      "title": "模式切换与遥控",
-      "text": "$(item)潜行 + 右键$() 即可循环切换电动末地烛的模式，当前模式会显示在物品提示中。$(br2)配合 $(item)遥控器$()，可以在远处遥控多模式末地烛……被遥控的人可要小心了喵~"
+      "type": "patchouli:spotlight",
+      "item": "justarod:industrial_electric_rod",
+      "text": "$(item)工业级电动末地烛$() —— 火力全开的完全体！拥有高达 $(#FF69B4)10M FE$() 电量上限，支持普通（30/t）、快速（60/t）与起飞（100/t）三挡超高频输出。$(br2)记得先做好润滑，不然 100/t 真的会把人顶飞喵！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:remote_control",
+      "text": "$(item)潜行 + 右键$() 可循环切换电动末地烛模式。$(br2)配合 $(item)遥控器$()：在背包里与多模式电动末地烛$(#FF69B4)右键叠放$()（或副手持烛潜行右键）绑定；右键可远程切换 10 格内玩家副手中对应末地烛的挡位，潜行右键切换预设挡位。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:remote_control"
     }
   ]
 }

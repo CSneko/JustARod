@@ -1,0 +1,68 @@
+{
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "justarod:post/maggot_compound_eye_360",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "minecraft:main",
+                    "bilinear": true
+                },
+                {
+                    "sampler_name": "Left",
+                    "target": "justarod:aux_left",
+                    "bilinear": true
+                },
+                {
+                    "sampler_name": "Right",
+                    "target": "justarod:aux_right",
+                    "bilinear": true
+                },
+                {
+                    "sampler_name": "Back",
+                    "target": "justarod:aux_back",
+                    "bilinear": true
+                }
+            ],
+            "output": "swap",
+            "uniforms": {
+                "PanoramaConfig": [
+                    {
+                        "name": "CellDensity",
+                        "type": "float",
+                        "value": 74.0
+                    },
+                    {
+                        "name": "SeptaStrength",
+                        "type": "float",
+                        "value": 0.28
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "swap"
+                }
+            ],
+            "uniforms": {
+                "BlitConfig": [
+                    {
+                        "name": "ColorModulate",
+                        "type": "vec4",
+                        "value": [ 1.0, 1.0, 1.0, 1.0 ]
+                    }
+                ]
+            },
+            "output": "minecraft:main"
+        }
+    ]
+}

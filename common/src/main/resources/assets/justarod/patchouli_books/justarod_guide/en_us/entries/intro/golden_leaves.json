@@ -1,0 +1,18 @@
+{
+  "name": "Golden Leaves",
+  "category": "justarod:intro",
+  "icon": "justarod:golden_leaves",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:golden_leaves",
+      "text": "$(item)Golden Leaves$() is the core crafting material for this mod's syringes and medical items!$(br2)Almost every syringe (Growth Agent, End Rod Potion, Bremelanotide), vaccine, pill, gender potion, sperm device and penicillin uses it.$(br2)When placed, it's a pass-through decorative leaf block with falling petals (stepping in grants an advancement), and it also tempts and heals tamed Rod entities~"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:golden_leaves",
+      "text": "Surround any leaves with 8 gold nuggets. Stock up early, meow!"
+    }
+  ]
+}

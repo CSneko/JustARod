@@ -1139,31 +1139,36 @@ public final class AscarisPhysiologyEngine {
         ServerLevel bodyLevel = (ServerLevel) visitor.level();
         Pregnant p = (Pregnant) (Object) host;
         int ticks = visitor.tickCount;
+        boolean inReproductive = PlayerBodyReproductive.isInReproductiveRegion(visit.slot(), visitor.getX(), visitor.getZ());
 
-        // 1. 每秒更新宿主实时生理监护 ActionBar
+        // 1. 每秒更新宿主实时生理监护 ActionBar（生殖道区域使用专属盆腔分区监护条）
         if (ticks % 20 == 0) {
-            StringBuilder sb = new StringBuilder("§d[").append(host.getName().getString()).append(" 体内生理] ");
-            if (p.isPregnant()) {
-                int daysLeft = Math.max(0, p.getPregnant() / (20 * 60 * 20));
-                sb.append("§e孕期(余").append(daysLeft).append("天/").append(Math.max(1, p.getBabyCount())).append("胎) §7| ");
-            } else if (p.hasUterus()) {
-                sb.append("§d").append(p.getCurrentCycle().text).append(" §7| ");
+            if (inReproductive) {
+                visitor.sendOverlayMessage(PlayerBodyUterusTick.buildActionBar(visitor, host, visit.slot()));
+            } else {
+                StringBuilder sb = new StringBuilder("§d[").append(host.getName().getString()).append(" 体内生理] ");
+                if (p.isPregnant()) {
+                    int daysLeft = Math.max(0, p.getPregnant() / (20 * 60 * 20));
+                    sb.append("§e孕期(余").append(daysLeft).append("天/").append(Math.max(1, p.getBabyCount())).append("胎) §7| ");
+                } else if (p.hasUterus()) {
+                    sb.append("§d").append(p.getCurrentCycle().text).append(" §7| ");
+                }
+                if (p.isUterineCold()) {
+                    sb.append("§b宫寒偏冷 §7| ");
+                }
+                int excPct = Mth.clamp(p.getExcretion() / 240, 0, 100);
+                int uriPct = Mth.clamp(p.getUrination() / 240, 0, 100);
+                sb.append("§6肠压 ").append(excPct).append("% §7| §b膀胱 ").append(uriPct).append("%");
+                int ascStage = AscarisInfectionController.stageOf(p.getAscaris());
+                if (ascStage > 0) {
+                    sb.append(" §7| §c蛔虫").append(ascStage).append("期");
+                }
+                visitor.sendOverlayMessage(Component.literal(sb.toString()));
             }
-            if (p.isUterineCold()) {
-                sb.append("§b宫寒偏冷 §7| ");
-            }
-            int excPct = Mth.clamp(p.getExcretion() / 240, 0, 100);
-            int uriPct = Mth.clamp(p.getUrination() / 240, 0, 100);
-            sb.append("§6肠压 ").append(excPct).append("% §7| §b膀胱 ").append(uriPct).append("%");
-            int ascStage = AscarisInfectionController.stageOf(p.getAscaris());
-            if (ascStage > 0) {
-                sb.append(" §7| §c蛔虫").append(ascStage).append("期");
-            }
-            visitor.sendOverlayMessage(Component.literal(sb.toString()));
         }
 
-        // 2. 宿主生理体征的环境物理反应（心跳 / 经期宫缩 / 胎动 / 宫寒寒雾 / 肠道排泄蠕动）
-        if (ticks % 70 == 0) {
+        // 2. 宿主生理体征的环境物理反应（生殖道内由 PlayerBodyUterusTick 播放专属 ASMR 声景，不再叠加监守者心跳）
+        if (!inReproductive && ticks % 70 == 0) {
             bodyLevel.playSound(null, visitor.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT,
                     p.getFatigue() > 12000 ? 0.5f : 0.3f, p.isPregnant() ? 1.08f : 0.96f);
         }

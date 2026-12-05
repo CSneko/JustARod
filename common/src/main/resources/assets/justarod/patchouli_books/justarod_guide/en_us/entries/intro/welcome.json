@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)JustARod$() is a toNeko add-on themed around $(#FF69B4)end rods$().$(br2)Here, you can:$(li)Collect $(#FF69B4)all kinds of end rods$(li)Experience the $(#FF69B4)medical system$() — vaccines, drugs and surgery$(li)Use toys to $(#FF69B4)bond with your neko$(li)Breed babies and explore the mysteries of $(#FF69B4)genetics$(br2)$(#FFB6C1)Just a rod. Really, just a rod, meow~$()"
+      "text": "$(thing)JustARod$() is a toNeko add-on themed around $(#FF69B4)end rods$().$(br2)Here, you can:$(li)Collect $(#FF69B4)all kinds of end rods, traps and guns$()$(li)Experience the $(#FF69B4)medical system$() and surgical enchantments$(li)Play with dungeon toys, empathy dolls and $(#FF69B4)pet mode$()$(li)Raise $(#FF69B4)tamed slimes, Ascaris-chan and Maggot-chan$() (even build bio-reactors!)$(li)Try $(#FF69B4)body disassembly$() and explore the $(#FF69B4)inside-body dimension$()$(br2)$(#FFB6C1)Just a rod. Really, just a rod, meow~$()"
     },
     {
       "type": "patchouli:crafting",

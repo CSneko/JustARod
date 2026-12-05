@@ -21,6 +21,7 @@ public class JRNeoForge {
         // 执行通用初始化（common 里 Fabric 风格的直接注册此时全部合法）。
         // 客户端初始化依赖通用注册的产物（JREntities 等），一并放在此处之后执行。
         modEventBus.addListener(this::onRegister);
+        modEventBus.addListener(org.cneko.justarod.neoforge.energy.NeoForgeEnergyBridge::onRegisterCapabilities);
 
         // 26.1.2：主动绑定模组物品的默认组件（配方解析需要，见 ComponentBinding 注释）
         modEventBus.addListener(FMLCommonSetupEvent.class,
@@ -38,6 +39,7 @@ public class JRNeoForge {
         initialized = true;
 
         Justarod.init();
+        org.cneko.justarod.neoforge.energy.NeoForgeEnergyBridge.initPlatformBridge();
         if (FMLEnvironment.getDist().isClient()) {
             JustarodClient.init();
         }

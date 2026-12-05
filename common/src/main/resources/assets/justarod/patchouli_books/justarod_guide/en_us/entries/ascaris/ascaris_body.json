@@ -1,0 +1,28 @@
+{
+  "name": "Inside Ascaris-chan's Body",
+  "category": "justarod:ascaris",
+  "icon": "justarod:ascaris_nerve_cord",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Reverse Parasitism & Anatomy",
+      "text": "Right-click Ascaris-chan with a $(item)Body Infiltrator$(), or sneak + empty-hand right-click (shrink to ≤0.65 for your own tamed one) to enter via $(thing)Mouth, Ventral Vagina, or Anus$()!$(br2)Her interior follows true female $(o)Ascaris$() anatomy: cuticle & longitudinal muscles, nerve ring & cords, H-shaped excretory canal, straight tube-in-tube gut, paired uteri & coiled ovaries, plus a cozy pseudocoelom nook."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Living Physiology & Coelomocytes",
+      "text": "Vitals run live: $(#FF69B4)hydrostatic pressure, glycogen, waste, core temp, peristalsis, ovulation & nerve pulses$()!$(li)Waste ≥70% causes Acidosis — right-click the H-shaped excretory membrane to flush it$(li)5 glowing $(thing)Coelomocytes$() heal you and auto-repair breaches, but breaking tissue alerts them (calm via nerve ring, cushion or sweets)$(li)Giving her dewormers from outside hilariously expels visitors inside!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Neural Link Control",
+      "text": "$(#FF69B4)Sneak + empty-hand right-click$() the $(item)Circumenteric Nerve Ring$() around the pharynx to enter $(thing)Neural Link$() and remotely pilot Ascaris-chan outside:$(li)$(thing)Mouse / WASD / Space$(): look, walk & hop$(li)$(#FF69B4)R key$(): toggle Sit / Stand$(li)$(#FF69B4)G key$(): toggle 1-block Crawl$(li)$(#FF69B4)X or Shift$(): disconnect back to the Nerve Ring"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Exiting & Warm Belly",
+      "text": "In Survival, hotkey J is disabled inside her — walk to the $(thing)Mouth, Anus, or Vagina$() and empty-hand right-click the mucosa/cuticle to slide out.$(br2)$4Yandere Exit Lock$(): if yandere is on and obsession ≥50%, exit sphincters clamp shut! Soothe below 50% (nerve ring, warm cushion, sweets) or dose $(item)Pagoda Candy$() inside to relax them.$(br2)Cleanly exiting grants 3m $(#FF69B4)Warm Belly Afterglow$() (clears fatigue/cold, restores food, blocks wild infection)!"
+    }
+  ]
+}

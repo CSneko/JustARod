@@ -1,0 +1,23 @@
+{
+  "name": "Growth, Storage & Driving",
+  "category": "justarod:slime",
+  "icon": "justarod:slime_rod",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Six Growth Tiers",
+      "text": "Digesting items and prey grows your slime from Lv.0 to Lv.5 (items & entities share its space pool):$(li)$(thing)Lv.0$(): 1.0m | Space 1 | 4 stacks | 20 HP$(li)$(thing)Lv.1$(): 1.45m | Space 3 | 11 stacks | 30 HP$(li)$(thing)Lv.2$(): 2.0m | Space 8 | 32 stacks | 40 HP$(li)$(thing)Lv.3$(): 2.85m | Space 27 | $(#FF69B4)Unlocks devour & driving$()$(li)$(thing)Lv.4$(): 4.0m | Space 64 | 256 stacks | 60 HP$(li)$(4)Lv.5$(): 5.5m | Space 166 | $(4)Uncontrolled rampage!$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "GUI & AI Commands",
+      "text": "Below Lv.5, the owner can interact freely:$(li)$(thing)Right-click with stackable item$(): stores the stack$(li)$(thing)Sneak + Right-click$(): opens the Slime GUI (items, contained entities with release buttons, digestion mode & AI toggle)$(br2)AI cycles through $(thing)Follow$() (auto-hunts mobs), $(thing)Stay$() (idle), and $(thing)Devour$() (also swallows players when captivity config is enabled)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Driving & Manual Devour",
+      "text": "At $(#FF69B4)Lv.3–Lv.4$() with free space, $(thing)empty-hand right-click$() to hop inside and drive!$(li)$(thing)WASD / Space$(): steer and hop$(li)$(thing)Sneak$(): climb back out$(li)$(#FF69B4)B key$(): open slime inventory from inside$(li)$(#FF69B4)G key$(): $(thing)Manual Devour$() in a 6-block, 120° forward cone (30s cooldown, up to tier-level targets)"
+    }
+  ]
+}

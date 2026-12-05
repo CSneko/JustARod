@@ -17,7 +17,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:insertion_pedestal",
-      "text": "$(item)Insertion Pedestal$() — load a rod into the pedestal and sneakily give someone a surprise. Right-click an insertable target to install; interact again to retrieve. «It won't fit, no matter what» (if there's already one)."
+      "text": "$(item)Retriever$() — «Pull it out, then put it back in.» Right-click a creature with a rod inside to retrieve it ($(#FF69B4)sneak-use in air$() to retrieve from yourself)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:insertion_pedestal",
+      "text": "$(item)Insertion Pedestal$() — $(#FF69B4)right-click with a self-use rod in inventory$() (or offhand) to load, right-click an insertable target to install, and sneak-use in air to unload."
     },
     {
       "type": "patchouli:spotlight",

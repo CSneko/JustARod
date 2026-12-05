@@ -5,8 +5,10 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 import org.cneko.justarod.ascaris.AscarisEntity;
 import org.cneko.justarod.client.ascaris.AscarisClientState;
+import org.cneko.justarod.client.event.BodyEntryClientAnimation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,6 +23,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(Camera.class)
 public abstract class AscarisCameraMixin {
+
+    @Shadow
+    protected abstract void setPosition(Vec3 position);
 
     @Shadow
     protected abstract void setRotation(float yaw, float pitch);
@@ -46,6 +51,17 @@ public abstract class AscarisCameraMixin {
         if (camEntity != mc.player) return;
 
         float pt = self.getCameraEntityPartialTicks(tracker);
+
+        // 玩家被宿主捧到半空 / 慢慢塞入体内期间：按渲染帧 partialTick 精确锁定平滑相机位置，彻底杜绝抖动与偏低
+        if (BodyEntryClientAnimation.isLocalVisitor(camEntity)) {
+            if (!self.isDetached()) {
+                Vec3 smoothEye = BodyEntryClientAnimation.computeSmoothCameraPos(camEntity, pt);
+                if (smoothEye != null) {
+                    setPosition(smoothEye);
+                }
+            }
+            return;
+        }
 
         // 缩小玩家坐在粉白蛔虫娘胸口上时：相机实时跟随她的胸部弹簧上下轻颤与左右微晃
         if (camEntity.getVehicle() instanceof AscarisEntity carrier) {

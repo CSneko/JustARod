@@ -1,0 +1,23 @@
+{
+  "name": "注入式末地烛",
+  "category": "justarod:rods",
+  "icon": "justarod:injectable_end_rod",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:injectable_end_rod",
+      "text": "$(item)注入式末地烛$() 是可以灌入流体的自用型末地烛，且不消耗耐久！$(br2)$(thing)灌装方法$()：在$(#FF69B4)背包里直接拿水/牛奶/岩浆桶右键点击末地烛$()（或主手拿烛 + 副手拿桶右键）即可灌入 1000 mB（上限 $(#FF69B4)3000 mB$()，仅限单一流体，不可混装）。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "15 秒倒计时与喷入效果",
+      "text": "装有至少 1 桶流体时，放在$(#FF69B4)副手$()或插入体内持续 $(#FF69B4)15 秒$() 便会消耗 1000 mB 喷入体内并触发 15 秒全屏色彩滤镜（空烛保持静默）：$(li)$(thing)水 / 牛奶$()：获得 3 分钟「喷... 喷进来了...」与缓慢 I，身后不断溅出水花$(li)$(4)岩浆$()：获得 6 秒「好烫...」持续灼烧，$(thing)跳进水中$()可立刻扑灭并解除效果！"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:injectable_end_rod",
+      "text": "用末地烛与三个铁桶即可合成。"
+    }
+  ]
+}

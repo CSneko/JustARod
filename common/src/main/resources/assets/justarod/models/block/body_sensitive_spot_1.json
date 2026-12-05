@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "justarod:block/body_sensitive_spot_1"
+  }
+}

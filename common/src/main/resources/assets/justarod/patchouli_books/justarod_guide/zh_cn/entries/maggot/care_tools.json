@@ -1,0 +1,33 @@
+{
+  "name": "贴贴养成与收纳工具",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_swarm_jar",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_nutrient_gel",
+      "text": "喂食腐肉/生肉/蜘蛛眼或甜食攒满 100% 信任即可驯服！给已驯服蛆娘喂腐肉/垃圾食材，每消化 2–3 份就会在她的 $(#FF69B4)18 格背包$() 中产出 $(item)粉白营养凝胶$()（可食用回血解毒）与 $(item)软糯蛆娘丝$()！$(br2)喂$(thing)发光浆果$()、$(thing)蜂蜜瓶$()或$(thing)紫颂果$()还能腌制出对应活体风味（发光/蜂蜜/紫颂），影响料理与反应堆发电；超饱胀（啃完僵尸、整块蛋糕或泡完温泉）结束后会产下 $(item)无菌粉白蛆卵$()！"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "四部位贴贴与无菌清创",
+      "text": "对已驯服蛆娘$(#FF69B4)潜行空手右键$()打开$(thing)贴贴与小背包管理面板$()，可直接选槽位上身、一键换位或开 18 格背包！身上贴着蛆娘时随时按 $(#FF69B4)B 键$() 打开面板、按 $(#FF69B4)X 键$() 一键全部放下：$(li)$(thing)头顶$()：18 格亡灵雷达 + 发光夜视；$(#FF69B4)拆下自己脑袋$()时还能提供复眼视觉！$(li)$(thing)后背$()：自动吞食背包腐肉产凝胶与丝$(li)$(thing)左右大腿 / 坐腿$()：驱离 3.5 格内亡灵$(li)$(thing)无菌清创$()：粉白或洁净 ≥75% 自动解毒回血！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:live_maggot_bowl",
+      "text": "$(item)活体碗装粉白蛆娘$() —— 拿着空$(item)木碗$()对活体蛆娘$(#FF69B4)潜行右键$()即可无损打包（背包物品会安全掉出）。$(br2)右键加热的锅具直接开始活体烹饪，右键反应堆投进腔体，右键地面即可安全放生！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_swarm_jar",
+      "text": "$(item)蛆娘群收纳罐$() —— 一次可无损收纳多达 $(#FF69B4)32 只$() 活体蛆娘，搬运反应堆燃料大军的必备神器！$(li)右键单只蛆娘收入罐中；空罐右键空气/方块/反应堆可一键吸入 $(#FF69B4)6 格内$() 所有自由蛆娘$(li)满罐右键方块/反应堆倾倒全部；$(thing)潜行右键$()则只放出来 1 只。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_swarm_jar",
+      "text": "由铜锭、玻璃、软糯蛆娘丝与粉白营养凝胶合成。"
+    }
+  ]
+}

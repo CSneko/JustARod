@@ -75,6 +75,17 @@ abstract class EndRodItem(properties: Properties) : Item(properties), EndRodItem
 }
 
 abstract class OtherUsedItem(properties: Properties):EndRodItem(properties), OtherUsedItemInterface {
+    override fun appendHoverText(
+        stack: ItemStack,
+        context: net.minecraft.world.item.Item.TooltipContext,
+        display: net.minecraft.world.item.component.TooltipDisplay,
+        adder: java.util.function.Consumer<Component>,
+        type: TooltipFlag
+    ) {
+        super.appendHoverText(stack, context, display, adder, type)
+        adder.accept(Component.translatable("item.justarod.end_rod.hint_other").withStyle(ChatFormatting.DARK_GRAY))
+    }
+
     override fun useOnOther(stack: ItemStack, world: Level?, user: Player, target: LivingEntity):InteractionResult{
         // 插入其它实体
         if (getInstruction() == EndRodInstructions.USE_ON_OTHER_INSERT){
@@ -118,6 +129,7 @@ open class SelfUsedItem(properties: Properties) : EndRodItem(properties), SelfUs
         super.appendHoverText(stack, context, display, adder, type)
         val speed = this.getRodSpeed(stack)
         adder.accept(Component.translatable("item.justarod.end_rod.speed", speed).withStyle(ChatFormatting.LIGHT_PURPLE))
+        adder.accept(Component.translatable("item.justarod.end_rod.hint_offhand").withStyle(ChatFormatting.DARK_GRAY))
     }
     override fun inventoryTick(
         stack: ItemStack,
@@ -171,6 +183,7 @@ abstract class BothUsedItem(properties: Properties) : EndRodItem(properties),Sel
         super.appendHoverText(stack, context, display, adder, type)
         val speed = this.getRodSpeed(stack)
         adder.accept(Component.translatable("item.justarod.end_rod.speed", speed).withStyle(ChatFormatting.LIGHT_PURPLE))
+        adder.accept(Component.translatable("item.justarod.end_rod.hint_both").withStyle(ChatFormatting.DARK_GRAY))
     }
     override fun useOnOther(stack: ItemStack, world: Level?, user: Player, target: LivingEntity):InteractionResult{
         // 插入其它实体

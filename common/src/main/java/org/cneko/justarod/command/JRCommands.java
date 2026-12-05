@@ -11,6 +11,7 @@ public class JRCommands {
                     org.cneko.justarod.command.SlimeDebugCommand.register(dispatcher);
                     BodyCommand.register(dispatcher);
                     AscarisCommand.register(dispatcher);
+                    MaggotCommand.register(dispatcher);
                     PetCommand.register(dispatcher);
                     DisassemblyCommand.register(dispatcher);
                     // TEMPORARY: remove this registration and the director package after filming.

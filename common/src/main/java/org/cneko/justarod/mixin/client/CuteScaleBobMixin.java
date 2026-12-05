@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import org.cneko.justarod.ascaris.AscarisEntity;
+import org.cneko.justarod.client.event.BodyEntryClientAnimation;
 import org.cneko.justarod.scale.CuteScaleController;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,8 +30,8 @@ public abstract class CuteScaleBobMixin {
         Player player = mc.player;
         if (player == null || !state.entityRenderState.isPlayer) return;
 
-        // 坐在蛔虫娘胸口时，由 AscarisCameraMixin 同步胸部弹簧微动，避免叠加生硬步行晃动
-        if (player.getVehicle() instanceof AscarisEntity) {
+        // 坐在蛔虫娘胸口或正在被宿主捧起/塞入体内时，静音原版步行晃动，杜绝画面抖动
+        if (player.getVehicle() instanceof AscarisEntity || BodyEntryClientAnimation.isLocalVisitor(player)) {
             ci.cancel();
             return;
         }

@@ -67,6 +67,50 @@ public final class JRSounds {
     public static final SoundEvent ASCARIS_VOICE_JEALOUS =
             SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "ascaris_voice_jealous"));
 
+    // ===== 蛆娘专属听觉反差音效（湿润口钩刮擦 / 群聚蠕动 / 围蛹液化 / 温热反刍 / 纯真微铃） =====
+    public static final SoundEvent MAGGOT_HOOK_SCRAPE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "maggot_hook_scrape"));
+    public static final SoundEvent MAGGOT_SWARM_WRIGGLE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "maggot_swarm_wriggle"));
+    public static final SoundEvent MAGGOT_PUPATION_LIQUEFY =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "maggot_pupation_liquefy"));
+    public static final SoundEvent MAGGOT_REGURGITATE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "maggot_regurgitate"));
+    public static final SoundEvent MAGGOT_PURE_CHIME =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "maggot_pure_chime"));
+
+    public enum MaggotVoice {
+        CURIOUS("curious"),
+        FEED("feed"),
+        CLIMB_HEAD("climb_head"),
+        FALL("fall"),
+        GET_UP("get_up");
+
+        private final SoundEvent pink;
+        private final SoundEvent gray;
+
+        MaggotVoice(String action) {
+            pink = SoundEvent.createVariableRangeEvent(
+                    Identifier.fromNamespaceAndPath(Justarod.MODID, "maggot_voice_pink_" + action));
+            gray = SoundEvent.createVariableRangeEvent(
+                    Identifier.fromNamespaceAndPath(Justarod.MODID, "maggot_voice_gray_" + action));
+        }
+
+        public SoundEvent sound(boolean wild) {
+            return wild ? gray : pink;
+        }
+    }
+
+    // ===== 玩家体内生殖道 / 子宫 ASMR 氛围音效 =====
+    public static final SoundEvent BODY_WOMB_AMBIENCE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_womb_ambience"));
+    public static final SoundEvent BODY_WOMB_HEARTBEAT =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_womb_heartbeat"));
+    public static final SoundEvent BODY_WOMB_CONTRACTION =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_womb_contraction"));
+    public static final SoundEvent BODY_CERVIX_DILATE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_cervix_dilate"));
+
     private JRSounds() {
     }
 }

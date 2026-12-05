@@ -19,9 +19,16 @@ public class JRMenus {
             (containerId, inventory) -> new SlimeMenu(containerId, inventory),
             FeatureFlags.VANILLA_SET);
 
+    public static final MenuType<org.cneko.justarod.maggot.MaggotEnergyCellMenu> MAGGOT_ENERGY_CELL_MENU = new MenuType<>(
+            org.cneko.justarod.maggot.MaggotEnergyCellMenu::new,
+            FeatureFlags.VANILLA_SET);
+
     public static void init() {
         Registry.register(BuiltInRegistries.MENU,
                 Identifier.fromNamespaceAndPath(Justarod.MODID, "slime_menu"),
                 SLIME_MENU);
+        Registry.register(BuiltInRegistries.MENU,
+                Identifier.fromNamespaceAndPath(Justarod.MODID, "maggot_energy_cell"),
+                MAGGOT_ENERGY_CELL_MENU);
     }
 }

@@ -7,7 +7,7 @@
     {
       "type": "patchouli:text",
       "title": "How to Use Rods",
-      "text": "Most rods have two ways of use:$(li)$(thing)On yourself$() — hold it and right-click$(li)$(thing)On others$() — right-click while sneaking towards your target$(br2)A rod used on someone stays inside them, and can be pulled back out with the $(item)Retriever$().$(br2)Each use is counted on the item itself. Don't ask why. It's just precise."
+      "text": "Most rods work in two ways:$(li)$(thing)On yourself$() — hold it in your $(#FF69B4)offhand$() to activate automatically (spare rods in your main hand or inventory stay silent)$(li)$(thing)On others$() — right-click a living target, or use an $(item)Insertion Pedestal$() to insert it$(br2)An inserted rod stays inside the creature until pulled out with a $(item)Retriever$().$(br2)Each use is counted on the item itself. Don't ask why. It's just precise."
     },
     {
       "type": "patchouli:text",

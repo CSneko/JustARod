@@ -7,10 +7,14 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.Entity
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.SlotAccess
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.ClickAction
+import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.TooltipFlag
@@ -118,6 +122,72 @@ class InjectableEndRodItem : SelfUsedItem(
         useOnSelf(stack, world, entity, -1, true)
     }
 
+    private fun tryFillFromFluid(stack: ItemStack, fluid: String, player: Player): Boolean {
+        val current = fluidOf(stack)
+        val amount = amountOf(stack)
+        if (current != null && current != fluid) {
+            if (player is ServerPlayer) {
+                player.sendOverlayMessage(Component.translatable("message.justarod.injectable_end_rod.wrong_fluid", fluidName(current))
+                    .withStyle(ChatFormatting.RED))
+            }
+            return false
+        }
+        if (amount + BUCKET_VOLUME > MAX_FLUID) {
+            if (player is ServerPlayer) {
+                player.sendOverlayMessage(Component.translatable("message.justarod.injectable_end_rod.full")
+                    .withStyle(ChatFormatting.YELLOW))
+            }
+            return false
+        }
+        stack.set(JRComponents.Companion.INJECTABLE_FLUID, fluid)
+        stack.set(JRComponents.Companion.INJECTABLE_FLUID_AMOUNT, amount + BUCKET_VOLUME)
+        player.playSound(
+            if (fluid == LAVA) SoundEvents.BUCKET_EMPTY_LAVA else SoundEvents.BUCKET_EMPTY,
+            0.8f, 1.1f
+        )
+        if (player is ServerPlayer) {
+            player.sendOverlayMessage(Component.translatable("message.justarod.injectable_end_rod.filled",
+                fluidName(fluid), amount + BUCKET_VOLUME, MAX_FLUID).withStyle(ChatFormatting.AQUA))
+        }
+        return true
+    }
+
+    /** 背包里直接拿水/奶/岩浆桶右键点击注入式末地烛灌液（比副手拿桶顺手得多）。 */
+    override fun overrideOtherStackedOnMe(
+        stack: ItemStack,
+        other: ItemStack,
+        slot: Slot,
+        action: ClickAction,
+        player: Player,
+        access: SlotAccess
+    ): Boolean {
+        if (action != ClickAction.SECONDARY) return false
+        val fluid = bucketFluid(other) ?: return false
+        if (!tryFillFromFluid(stack, fluid, player)) return true
+        if (!player.hasInfiniteMaterials()) {
+            access.set(ItemStack(Items.BUCKET))
+        }
+        return true
+    }
+
+    /** 背包里拿着注入式末地烛右键点击水/奶/岩浆桶也能直接吸水/奶/岩浆。 */
+    override fun overrideStackedOnOther(
+        stack: ItemStack,
+        slot: Slot,
+        action: ClickAction,
+        player: Player
+    ): Boolean {
+        if (action != ClickAction.SECONDARY) return false
+        val target = slot.item
+        val fluid = bucketFluid(target) ?: return false
+        if (!slot.mayPickup(player)) return false
+        if (!tryFillFromFluid(stack, fluid, player)) return true
+        if (!player.hasInfiniteMaterials()) {
+            slot.set(ItemStack(Items.BUCKET))
+        }
+        return true
+    }
+
     /**
      * 主手右键：从副手桶灌入流体。其它情况交还给默认逻辑（副手插入由 inventoryTick 处理）。
      */
@@ -208,11 +278,13 @@ class InjectableEndRodItem : SelfUsedItem(
         val fluid = fluidOf(stack)
         if (fluid == null || amountOf(stack) <= 0) {
             adder.accept(Component.translatable("item.justarod.injectable_end_rod.empty").withStyle(ChatFormatting.GRAY))
+            adder.accept(Component.translatable("item.justarod.injectable_end_rod.fill_hint").withStyle(ChatFormatting.DARK_GRAY))
             return
         }
         adder.accept(Component.translatable("item.justarod.injectable_end_rod.fluid",
             fluidName(fluid), amountOf(stack), MAX_FLUID).withStyle(ChatFormatting.AQUA))
         adder.accept(Component.translatable("item.justarod.injectable_end_rod.progress",
             progressOf(stack) * 100 / INJECT_TICKS).withStyle(ChatFormatting.DARK_AQUA))
+        adder.accept(Component.translatable("item.justarod.injectable_end_rod.fill_hint").withStyle(ChatFormatting.DARK_GRAY))
     }
 }

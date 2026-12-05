@@ -1,0 +1,28 @@
+{
+  "name": "体内功能性组织方块",
+  "category": "justarod:ascaris",
+  "icon": "justarod:ascaris_warm_cushion",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_warm_cushion",
+      "text": "$(item)柔暖体腔软垫$() —— 摔落减伤 85% + 轻弹。右键依偎回血、清疲劳与宫寒（体内还能安抚小细胞、降 15% 执念）。$(br2)在体内$(#FF69B4)潜行 + 右键$()可惬意小憩/跳过黑夜与雷雨，醒来满血并获 2–3 分钟暖腹余温！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_nerve_cord",
+      "text": "$(item)蛔虫神经索$() —— 发光并能输出生物电红石脉冲；还是$(l:maggot/energy_cell)生物电网导线$()（最长传电 16 格）！$(br2)在体内空手右键可安抚执念，潜行右键围咽神经环接入神经链接，手持$(item)粉白虫蜕$()右键神经环可一键自愈最多 256 格破损解剖组织。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_excretory_membrane",
+      "text": "$(item)蛔虫排泄管膜$() —— 右键瞬间净化一切负面药水效果（体内 5 秒冷却，同时清除代谢废物、降温、解阿苯达唑危机；带出体外 20 秒冷却）。$(br2)$(item)假体腔液透膜$() —— 水床缓冲免 80% 摔落伤，在体内踩踏会根据静水压赋予跳跃提升！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_egg_sac",
+      "text": "$(item)蛔虫卵囊块$() —— 空手右键可收获 1 枚$(item)蛔虫卵胶囊$()（25% 附带粉白虫蜕）；挖下可当发光装饰块。$(br2)$(item)甜味食糜团$() —— 分粉蜜、发光浆果（夜视）、蜂蜜金苹（伤害吸收）三种风味，每块可咬 4 口！另有可促进排卵的$(item)丝状卵巢组织$()与加速营养吸收的$(item)柔粉肠绒毛$()。"
+    }
+  ]
+}

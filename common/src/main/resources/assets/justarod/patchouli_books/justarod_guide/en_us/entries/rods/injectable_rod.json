@@ -1,0 +1,23 @@
+{
+  "name": "Injectable End Rod",
+  "category": "justarod:rods",
+  "icon": "justarod:injectable_end_rod",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:injectable_end_rod",
+      "text": "$(item)Injectable End Rod$() is a self-use rod with an internal fluid tank and no durability loss!$(br2)$(thing)Loading$(): $(#FF69B4)right-click a Water, Milk, or Lava Bucket onto the rod in your inventory$() (or hold rod in main hand + bucket in offhand and right-click) to load 1000 mB (up to $(#FF69B4)3000 mB$() of a single fluid)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "15-Second Injection",
+      "text": "With at least 1000 mB loaded, holding it in your $(#FF69B4)offhand$() or inserted for $(#FF69B4)15 seconds$() consumes 1000 mB and triggers a 15s fullscreen tint (empty rods stay completely silent):$(li)$(thing)Water / Milk$(): 3 min \"Splashed inside...\" + Slowness I with splash particles$(li)$(4)Lava$(): 6s \"So hot...\" burning — $(thing)entering water$() immediately extinguishes and clears it!"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:injectable_end_rod",
+      "text": "Crafted with an End Rod and three Iron Buckets."
+    }
+  ]
+}

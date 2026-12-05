@@ -16,5 +16,10 @@ public abstract class EmpathyPlayerModelMixin {
         if (!(state instanceof AvatarRenderState avatar)) return;
         var reaction = EmpathyAnimation.reaction(avatar);
         if (reaction != null) EmpathyAnimation.pose((HumanoidModel<?>) (Object) this, reaction);
+        var entryAnim = org.cneko.justarod.client.event.BodyEntryClientAnimation.stateFor(avatar);
+        if (entryAnim != null) {
+            org.cneko.justarod.client.event.BodyEntryClientAnimation.applyHumanoidPose(
+                    (HumanoidModel<?>) (Object) this, entryAnim, EmpathyAnimation.partialTick());
+        }
     }
 }

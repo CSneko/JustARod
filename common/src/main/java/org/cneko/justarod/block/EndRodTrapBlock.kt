@@ -1,6 +1,8 @@
 package org.cneko.justarod.block
 
+import net.minecraft.ChatFormatting
 import net.minecraft.core.BlockPos
+import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -68,22 +70,36 @@ class EndRodTrapBlock : Block(
         if (player.isSecondaryUseActive()) return InteractionResult.PASS
         val be = level.getBlockEntity(pos) as? EndRodTrapBlockEntity ?: return InteractionResult.PASS
 
-        // 1. 装填末地烛
+        // 1. 巨型末地烛太大，明确提示无法装入
+        if (stack.item is GiantRodItem) {
+            if (!level.isClientSide && player is ServerPlayer) {
+                player.sendOverlayMessage(Component.translatable("block.justarod.end_rod_trap.giant_rejected")
+                    .withStyle(ChatFormatting.RED))
+            }
+            return InteractionResult.FAIL
+        }
+
+        // 2. 装填末地烛
         if (isAllowedRod(stack)) {
             if (level.isClientSide) return InteractionResult.SUCCESS
             // 已经有一根：旧的掉在方块位置（不吞东西）
             if (!be.rod.isEmpty) {
                 Block.popResource(level, pos, be.rod.copy())
             }
-            be.setRod(stack.copyWithCount(1))
+            val loaded = stack.copyWithCount(1)
+            be.setRod(loaded)
             // 陷阱是个容器：装填永远从手上扣一根，创造模式也一样。
             // 否则「空手取出 → 右键装回（不扣）」就能无限刷烛。
             stack.shrink(1)
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8f, 1.2f)
+            if (player is ServerPlayer) {
+                player.sendOverlayMessage(Component.translatable("block.justarod.end_rod_trap.loaded", loaded.hoverName)
+                    .withStyle(ChatFormatting.LIGHT_PURPLE))
+            }
             return InteractionResult.SUCCESS
         }
 
-        // 2. 伪装成手上的完整方块
+        // 3. 伪装成手上的完整方块
         val blockItem = stack.item as? BlockItem
         if (blockItem != null) {
             val disguise = blockItem.block.defaultBlockState()
@@ -93,6 +109,10 @@ class EndRodTrapBlock : Block(
             // 同理：伪装用的方块也算存进容器，创造模式一样扣
             stack.shrink(1)
             level.playSound(null, pos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.9f, 1.1f)
+            if (player is ServerPlayer) {
+                player.sendOverlayMessage(Component.translatable("block.justarod.end_rod_trap.disguised", disguise.block.name)
+                    .withStyle(ChatFormatting.GREEN))
+            }
             return InteractionResult.SUCCESS
         }
 
@@ -118,6 +138,10 @@ class EndRodTrapBlock : Block(
                 player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack(item))
             }
             level.playSound(null, pos, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.7f, 1.3f)
+            if (player is ServerPlayer) {
+                player.sendOverlayMessage(Component.translatable("block.justarod.end_rod_trap.removed_disguise")
+                    .withStyle(ChatFormatting.GRAY))
+            }
             return InteractionResult.SUCCESS
         }
 
@@ -127,6 +151,10 @@ class EndRodTrapBlock : Block(
             val rod = be.takeRod()
             player.setItemInHand(InteractionHand.MAIN_HAND, rod)
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.9f, 1.0f)
+            if (player is ServerPlayer) {
+                player.sendOverlayMessage(Component.translatable("block.justarod.end_rod_trap.retrieved_rod", rod.hoverName)
+                    .withStyle(ChatFormatting.AQUA))
+            }
             return InteractionResult.SUCCESS
         }
 

@@ -1,0 +1,23 @@
+{
+  "name": "Digestive Tract & Physiology",
+  "category": "justarod:body",
+  "icon": "justarod:body_luminous_tissue",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Full Digestive Tract",
+      "text": "Journey from $(thing)Mouth$() → $(thing)Esophagus$() → $(thing)Stomach$() → $(thing)Pylorus$() → $(thing)Small Intestine$() → $(thing)Colon (with Cecum & Appendix)$() → $(thing)Rectum$()!$(br2)$(li)$(thing)Saliva$(): harmless$(li)$(4)Gastric Juice$(): deals 1.0 magic damage every 1.5s — stick to the dry luminous rim!$(li)$(thing)Pyloric Sphincter$(): 5s cycle (open 1.8s / closed 3.2s); right-click empty-handed to check its timer. Never crushes players in the doorway."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Peristalsis & Live Digestion",
+      "text": "Every $(#FF69B4)7.5s$(), a $(thing)peristaltic wave$() sweeps the small intestine (bubbling fluids warn you first!). Wading in intestinal fluid during a wave deals 1.0 cramming damage; $(thing)step onto dry ledges or hold Sneak$() to brace against the push.$(br2)When the host eats outside, a visible $(#FF69B4)food bolus$() drops into the stomach, churns, passes the pylorus in 3 portions, and travels all the way to the rectum!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Live Vitals & Residents",
+      "text": "Your ActionBar reports the host's pregnancy/cycle, uterine cold, bowel pressure, bladder and Ascaris stage, complete with heartbeats, chill particles and fetal kicks.$(br2)Stage II+ Ascaris, hosted Ascaris-chan, or clinging maggots can even appear inside! Tissue blocks (enamel, mucosa, villi, luminous tissue, etc.) can all be mined as decorative blocks."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Captivity, Struggle & Lv.5",
+  "category": "justarod:slime",
+  "icon": "justarod:slime_bell",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Captivity & Struggling",
+      "text": "Swallowed creatures cannot attack or sneak out, and mob AI is paused inside.$(br2)Captive players can mash the $(#FF69B4)R key$() to build struggle progress and break free (thresholds: Lv.3 = 250, Lv.4 = 300, Lv.5 = 350).$(br2)Below $(#FF69B4)Lv.5$(), swallowed players are imprisoned safely without being digested and gain slow passive struggle. (Fun fact: Ascaris-chan is immune to slime digestion and escapes in seconds!)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "$4Warning: Lv.5 Uncontrolled!$()",
+      "text": "Reaching max tier $(4)Lv.5$() sends the slime into an $(4)uncontrolled rampage$()!$(li)Ignores orders; locks out the GUI and Slime Bell recall$(li)Ejects driver control — $(4)trapping even its owner inside$()!$(li)Hunts any prey (including players) within 16 blocks with devour & ability cooldowns slashed to $(#FF69B4)10s$()$(br2)Inside a Lv.5 slime you float freely (WASD/Space/Sneak), but passive struggle is 0 — mash $(#FF69B4)R$() fast!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lv.5 Slow Digestion",
+      "text": "Captives inside a Lv.5 slime have a $(#FF69B4)3-minute$() grace period before slow digestion starts:$(li)Deals 1.0 magic damage every 5s and $(4)disables natural regeneration$()$(li)Vision blurs green over 60s while your body visibly shrinks!$(br2)Breaking free grants 5s of recapture immunity. Watch that growth bar if you don't want to get eaten by your own pet, meow!"
+    }
+  ]
+}

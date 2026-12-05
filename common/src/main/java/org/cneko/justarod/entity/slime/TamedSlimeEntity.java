@@ -2455,12 +2455,19 @@ public class TamedSlimeEntity extends Slime implements VisualSized {
             return this.useCatalyst(player, stack);
         }
 
-        // (2) 手持史莱姆铃铛：召回 / 显示信息
+        // (2) 手持史莱姆铃铛：绑定铃铛（并召回）
         if (stack.is(JRItems.Companion.getSLIME_BELL())) {
             if (this.isOwner(player)) {
-                if (recallCooldown > 0) {
+                org.cneko.justarod.item.slime.SlimeBellItem.bindSlime(stack, this);
+                if (this.distanceToSqr(player) <= 36.0) {
+                    if (this.level() instanceof ServerLevel sl) {
+                        sl.playSound(null, this.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.7F, 1.3F);
+                    }
+                    player.sendOverlayMessage(Component.translatable("justarod.slime.bell.bound", this.getDisplayName())
+                            .withStyle(ChatFormatting.GREEN));
+                } else if (recallCooldown > 0) {
                     player.sendOverlayMessage(Component.translatable("justarod.slime.recall.cooldown",
-                            recallCooldown / 20).withStyle(ChatFormatting.RED));
+                            Math.max(1, recallCooldown / 20)).withStyle(ChatFormatting.RED));
                 } else {
                     this.recallTo(player);
                 }

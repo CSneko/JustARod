@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=z,open=false": {
+      "model": "justarod:block/body_cervix"
+    },
+    "axis=z,open=true": {
+      "model": "justarod:block/body_cervix_open"
+    },
+    "axis=x,open=false": {
+      "model": "justarod:block/body_cervix",
+      "y": 90
+    },
+    "axis=x,open=true": {
+      "model": "justarod:block/body_cervix_open",
+      "y": 90
+    }
+  }
+}

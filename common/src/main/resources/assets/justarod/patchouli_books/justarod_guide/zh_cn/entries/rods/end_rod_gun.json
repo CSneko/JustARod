@@ -1,0 +1,18 @@
+{
+  "name": "末地烛发射枪",
+  "category": "justarod:rods",
+  "icon": "justarod:end_rod_gun",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:end_rod_gun",
+      "text": "$(item)末地烛发射枪$() 是一把创造专属（无合成配方）的无限弹药玩具枪！$(br2)射出的飞行末地烛无重力且命中造成 $(#FF69B4)0.2 点无视无敌帧$() 伤害并冒出爱心粒子。长按右键连射，$(thing)潜行 + 右键$()切换三种射击模式；双手各持一把时可同时开火！"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "三种模式",
+      "text": "$(li)$(thing)普通模式$()：每 4 tick 直线发射一根飞行末地烛$(li)$(thing)大哥模式$()：$(#FF69B4)需要双持两把$()！双臂 360° 狂转并每 1 tick 疯狂倾泻弹幕$(li)$(thing)集中模式$()：锁定 48 格内视野中的生物，在其头顶环绕聚齐 $(#FF69B4)20 根$() 浮游末地烛后依次高速齐射！"
+    }
+  ]
+}

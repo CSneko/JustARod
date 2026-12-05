@@ -1,0 +1,28 @@
+{
+  "name": "Reverse Taming: Pet Mode",
+  "category": "justarod:misc",
+  "icon": "justarod:dried_fish",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:dried_fish",
+      "text": "Tired of being the owner? Try getting $(#FF69B4)reverse-tamed$() by a Villager or Catgirl!$(br2)Once $(thing)pet.taming_enabled$() is enabled in server config, nearby adult $(thing)Villagers$() and $(thing)Nekos$() (including Catgirl Owners in Plains) hold out cod or $(item)Dried Fish$() to tempt you.$(br2)Sneak + empty-hand right-click them or press $(#FF69B4)K$() to accept; each bite has a $(#FF69B4)1/3$() chance to bind them as your owner!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Owner Menu & Orders",
+      "text": "Within 6 blocks of your owner, press $(#FF69B4)K$(), sneak-click empty-handed, or run $(thing)/jarpet menu$():$(li)Order $(thing)Sit / Stand / Follow$() (auto-recalls you if >12 blocks away)$(li)Ask for $(thing)Head Pats$() (purr sound & tilt animation) or $(thing)Fish$()$(li)Catgirl owners can also toggle following you instead$(li)Request $(thing)Transfer$() to another NPC or $(thing)Release$() permanently"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Safety & Absurdity Mode",
+      "text": "You always keep full control: any movement key, $(#FF69B4)X$(), $(thing)/jarpet cancel$(), or $(thing)/jarpet release$() (no OP needed) frees you immediately.$(br2)Enabling $(thing)fun.absurdity$() makes owners run a proactive routine and adds a theatrical \"3 Emeralds for your head\" skit when transferring from a Villager to a Catgirl~"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:dried_fish",
+      "text": "Craft Dried Fish from Cooked Cod — a tasty snack and a catgirl owner's favorite treat!"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "末地烛陷阱",
+  "category": "justarod:rods",
+  "icon": "justarod:end_rod_trap",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:end_rod_trap",
+      "text": "$(item)末地烛陷阱$() 是整蛊好友的绝佳机关方块！$(br2)$(li)$(thing)装填末地烛$()：主手持任意末地烛（$(4)巨型末地烛除外$()）右键装入，完整保留耐久与属性$(li)$(thing)外观伪装$()：主手持任意完整实心方块右键即可拟态伪装（潜行右键则正常堆叠方块）$(li)$(thing)取回$()：空手右键取回末地烛；潜行空手右键拆下伪装方块"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "触发机制",
+      "text": "当任意$(#FF69B4)玩家$()踩上已装填的陷阱时（有 1 秒防重复冷却），陷阱会「咔嚓」一声把里面的末地烛直接塞进该玩家的$(#FF69B4)副手$()！$(br2)原副手物品会自动移入空背包格或掉落在脚边。$(br2)$4注意：潜行踩上去也无法绕过触发哦！$()用镐挖掘后会完整掉落陷阱、内藏末地烛与伪装方块。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:end_rod_trap",
+      "text": "由铁锭、铁活板门与活塞合成。"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CGC",
+    "NRN",
+    "CGC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass",
+    "N": "justarod:maggot_nutrient_gel",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "justarod:maggot_energy_cell",
+    "count": 1
+  }
+}

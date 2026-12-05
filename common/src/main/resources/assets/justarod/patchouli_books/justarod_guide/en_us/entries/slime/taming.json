@@ -1,0 +1,23 @@
+{
+  "name": "Taming & Slime Bell",
+  "category": "justarod:slime",
+  "icon": "justarod:slime_bell",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:slime_bell",
+      "text": "Want a living backpack and mount? Tame a wild slime!$(br2)$(li)Find a $(#FF69B4)smallest-size (size 1)$() wild slime (split bigger ones first)$(li)Right-click it $(#FF69B4)10 times$() with $(item)Slimeballs$() to max out its trust$(li)Right-click it with a $(item)Slime Bell$() (consumes 1) to convert it into your Lv.0 Tamed Slime!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Recall & Tips",
+      "text": "Right-click your tamed slime with a $(item)Slime Bell$() to bind it, then $(#FF69B4)right-click in air anytime$() to recall it even across dimensions (30s cooldown, below Lv.5; an unbound bell auto-finds and binds your slime!).$(br2)Using a $(item)Slime Rod$() also has a $(#FF69B4)1/500$() chance to spawn a wild slime, and stored slimeballs heal your slime 1 HP every 5s!"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:slime_bell",
+      "text": "Crafted from Gold Ingots, a Slime Block and a Bell."
+    }
+  ]
+}

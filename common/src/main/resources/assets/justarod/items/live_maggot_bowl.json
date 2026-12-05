@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "justarod:item/live_maggot_bowl",
+    "model": {
+      "type": "justarod:maggot_dish"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "End Rod Trap",
+  "category": "justarod:rods",
+  "icon": "justarod:end_rod_trap",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:end_rod_trap",
+      "text": "$(item)End Rod Trap$() is the ultimate prank block!$(br2)$(li)$(thing)Load$(): right-click with any End Rod ($(4)except Giant Rod$()) to store it with all data intact$(li)$(thing)Disguise$(): right-click with any full solid block to mimic it (sneak-click to place blocks normally)$(li)$(thing)Retrieve$(): empty-hand right-click to retrieve the rod; sneak + empty-hand right-click to remove the disguise"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Trigger Mechanics",
+      "text": "When any $(#FF69B4)player$() steps on a loaded trap (1s cooldown), it snaps the stored rod directly into their $(#FF69B4)offhand$()!$(br2)Any previous offhand item moves into an empty inventory slot or drops at their feet.$(br2)$4Sneaking does NOT bypass the trap!$() Mining it with a pickaxe drops the trap, stored rod, and disguise block."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:end_rod_trap",
+      "text": "Crafted from Iron Ingots, an Iron Trapdoor and a Piston."
+    }
+  ]
+}

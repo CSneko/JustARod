@@ -1,0 +1,84 @@
+{
+  "variants": {
+    "facing=north,servings=0": {
+      "model": "justarod:block/maggot_feast_platter_0",
+      "y": 0
+    },
+    "facing=north,servings=1": {
+      "model": "justarod:block/maggot_feast_platter_1",
+      "y": 0
+    },
+    "facing=north,servings=2": {
+      "model": "justarod:block/maggot_feast_platter_2",
+      "y": 0
+    },
+    "facing=north,servings=3": {
+      "model": "justarod:block/maggot_feast_platter_3",
+      "y": 0
+    },
+    "facing=north,servings=4": {
+      "model": "justarod:block/maggot_feast_platter_4",
+      "y": 0
+    },
+    "facing=east,servings=0": {
+      "model": "justarod:block/maggot_feast_platter_0",
+      "y": 90
+    },
+    "facing=east,servings=1": {
+      "model": "justarod:block/maggot_feast_platter_1",
+      "y": 90
+    },
+    "facing=east,servings=2": {
+      "model": "justarod:block/maggot_feast_platter_2",
+      "y": 90
+    },
+    "facing=east,servings=3": {
+      "model": "justarod:block/maggot_feast_platter_3",
+      "y": 90
+    },
+    "facing=east,servings=4": {
+      "model": "justarod:block/maggot_feast_platter_4",
+      "y": 90
+    },
+    "facing=south,servings=0": {
+      "model": "justarod:block/maggot_feast_platter_0",
+      "y": 180
+    },
+    "facing=south,servings=1": {
+      "model": "justarod:block/maggot_feast_platter_1",
+      "y": 180
+    },
+    "facing=south,servings=2": {
+      "model": "justarod:block/maggot_feast_platter_2",
+      "y": 180
+    },
+    "facing=south,servings=3": {
+      "model": "justarod:block/maggot_feast_platter_3",
+      "y": 180
+    },
+    "facing=south,servings=4": {
+      "model": "justarod:block/maggot_feast_platter_4",
+      "y": 180
+    },
+    "facing=west,servings=0": {
+      "model": "justarod:block/maggot_feast_platter_0",
+      "y": 270
+    },
+    "facing=west,servings=1": {
+      "model": "justarod:block/maggot_feast_platter_1",
+      "y": 270
+    },
+    "facing=west,servings=2": {
+      "model": "justarod:block/maggot_feast_platter_2",
+      "y": 270
+    },
+    "facing=west,servings=3": {
+      "model": "justarod:block/maggot_feast_platter_3",
+      "y": 270
+    },
+    "facing=west,servings=4": {
+      "model": "justarod:block/maggot_feast_platter_4",
+      "y": 270
+    }
+  }
+}

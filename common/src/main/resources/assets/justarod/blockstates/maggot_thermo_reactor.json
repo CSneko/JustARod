@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "active=false,overheating=false": {
+      "model": "justarod:block/maggot_thermo_reactor"
+    },
+    "active=true,overheating=false": {
+      "model": "justarod:block/maggot_thermo_reactor_active"
+    },
+    "active=false,overheating=true": {
+      "model": "justarod:block/maggot_thermo_reactor_overheat"
+    },
+    "active=true,overheating=true": {
+      "model": "justarod:block/maggot_thermo_reactor_overheat"
+    }
+  }
+}

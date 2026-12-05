@@ -1,0 +1,28 @@
+{
+  "name": "Dual Forms & Incubator",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_incubator",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Wild vs. Pink-White Artificial",
+      "text": "Maggot-chan comes in two forms:$(li)$(thing)Wild Gray-White$() (34 HP, immune to Poison/Wither/Hunger): spawns in Swamps & Dark Forests, from ≥2 Rotten Flesh left 12s on composters/mud/podzol/coarse dirt, or damp-ground corpses! Initially shy — $(#FF69B4)sneak or drop treats$() until ≥30% trust. Dirty ones summon 3 guardian flies; tamed ones dig gifts on dirt/grass.$(li)$(thing)Artificial Pink-White$() (24 HP, 100% sterile): hatched docile in an Incubator or transformed with a Beauty Bow!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_incubator",
+      "text": "$(item)Maggot Terrarium Incubator$() — right-click with a $(item)Sterile Maggot Egg$() to hatch an artificial Maggot-chan in 25s ($(#FF69B4)born tamed at 100% trust$()! Sneak-clicking the ground hatches an untamed one).$(br2)Feed gel, honey or sweets to speed up (rotten flesh contaminates cleanliness), or connect a $(l:maggot/thermo_reactor)Reactor$(), $(l:maggot/energy_cell)Energy Cell$() or $(item)Nerve Cord$() for up to $(#FF69B4)3× electric speed$()!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_beauty_bow",
+      "text": "Right-click a dirty wild Maggot-chan with a Sponge, Wet Sponge or Water Bucket to wash her to $(#FF69B4)100% cleanliness$() (dismissing flies).$(br2)Use a $(item)Pink Bell Ribbon Bow$() on a $(#FF69B4)tamed, washed (≥75% clean)$() wild Maggot-chan to permanently transform her into an $(#FF69B4)Artificial Pink-White Maggot-chan$()!"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_incubator",
+      "recipe2": "justarod:maggot_beauty_bow"
+    }
+  ]
+}

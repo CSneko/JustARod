@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "justarod:end_rod_trap"
+    "justarod:end_rod_trap",
+    "justarod:maggot_thermo_reactor",
+    "justarod:maggot_reactor_port",
+    "justarod:maggot_cryo_cooler",
+    "justarod:maggot_energy_cell"
   ]
 }

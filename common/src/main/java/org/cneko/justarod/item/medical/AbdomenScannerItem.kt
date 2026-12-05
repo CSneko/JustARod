@@ -1,6 +1,8 @@
 package org.cneko.justarod.item.medical
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -10,7 +12,10 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.level.Level
+import java.util.function.Consumer
 import org.cneko.justarod.client.gui.ScanType
 import org.cneko.justarod.entity.Pregnant
 import org.cneko.justarod.packet.XRayScanScreenPayload
@@ -35,5 +40,16 @@ class AbdomenScannerItem(properties: Properties) : Item(properties) {
             return InteractionResult.SUCCESS
         }
         return InteractionResult.PASS
+    }
+
+    override fun appendHoverText(
+        stack: ItemStack,
+        context: TooltipContext,
+        display: TooltipDisplay,
+        adder: Consumer<Component>,
+        type: TooltipFlag
+    ) {
+        adder.accept(Component.translatable("item.justarod.abdomen_scanner.hint").withStyle(ChatFormatting.GRAY))
+        super.appendHoverText(stack, context, display, adder, type)
     }
 }

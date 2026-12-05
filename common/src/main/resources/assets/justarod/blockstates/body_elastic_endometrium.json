@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "facing=south,thickness=0": {
+      "model": "justarod:block/body_elastic_endometrium_h_0"
+    },
+    "facing=west,thickness=0": {
+      "model": "justarod:block/body_elastic_endometrium_h_0",
+      "y": 90
+    },
+    "facing=north,thickness=0": {
+      "model": "justarod:block/body_elastic_endometrium_h_0",
+      "y": 180
+    },
+    "facing=east,thickness=0": {
+      "model": "justarod:block/body_elastic_endometrium_h_0",
+      "y": 270
+    },
+    "facing=down,thickness=0": {
+      "model": "justarod:block/body_elastic_endometrium_down_0"
+    },
+    "facing=up,thickness=0": {
+      "model": "justarod:block/body_elastic_endometrium_up_0"
+    },
+    "facing=south,thickness=1": {
+      "model": "justarod:block/body_elastic_endometrium_h_1"
+    },
+    "facing=west,thickness=1": {
+      "model": "justarod:block/body_elastic_endometrium_h_1",
+      "y": 90
+    },
+    "facing=north,thickness=1": {
+      "model": "justarod:block/body_elastic_endometrium_h_1",
+      "y": 180
+    },
+    "facing=east,thickness=1": {
+      "model": "justarod:block/body_elastic_endometrium_h_1",
+      "y": 270
+    },
+    "facing=down,thickness=1": {
+      "model": "justarod:block/body_elastic_endometrium_down_1"
+    },
+    "facing=up,thickness=1": {
+      "model": "justarod:block/body_elastic_endometrium_up_1"
+    },
+    "facing=south,thickness=2": {
+      "model": "justarod:block/body_elastic_endometrium_h_2"
+    },
+    "facing=west,thickness=2": {
+      "model": "justarod:block/body_elastic_endometrium_h_2",
+      "y": 90
+    },
+    "facing=north,thickness=2": {
+      "model": "justarod:block/body_elastic_endometrium_h_2",
+      "y": 180
+    },
+    "facing=east,thickness=2": {
+      "model": "justarod:block/body_elastic_endometrium_h_2",
+      "y": 270
+    },
+    "facing=down,thickness=2": {
+      "model": "justarod:block/body_elastic_endometrium_down_2"
+    },
+    "facing=up,thickness=2": {
+      "model": "justarod:block/body_elastic_endometrium_up_2"
+    },
+    "facing=south,thickness=3": {
+      "model": "justarod:block/body_elastic_endometrium_h_3"
+    },
+    "facing=west,thickness=3": {
+      "model": "justarod:block/body_elastic_endometrium_h_3",
+      "y": 90
+    },
+    "facing=north,thickness=3": {
+      "model": "justarod:block/body_elastic_endometrium_h_3",
+      "y": 180
+    },
+    "facing=east,thickness=3": {
+      "model": "justarod:block/body_elastic_endometrium_h_3",
+      "y": 270
+    },
+    "facing=down,thickness=3": {
+      "model": "justarod:block/body_elastic_endometrium_down_3"
+    },
+    "facing=up,thickness=3": {
+      "model": "justarod:block/body_elastic_endometrium_up_3"
+    },
+    "facing=south,thickness=4": {
+      "model": "justarod:block/body_elastic_endometrium_h_4"
+    },
+    "facing=west,thickness=4": {
+      "model": "justarod:block/body_elastic_endometrium_h_4",
+      "y": 90
+    },
+    "facing=north,thickness=4": {
+      "model": "justarod:block/body_elastic_endometrium_h_4",
+      "y": 180
+    },
+    "facing=east,thickness=4": {
+      "model": "justarod:block/body_elastic_endometrium_h_4",
+      "y": 270
+    },
+    "facing=down,thickness=4": {
+      "model": "justarod:block/body_elastic_endometrium_down_4"
+    },
+    "facing=up,thickness=4": {
+      "model": "justarod:block/body_elastic_endometrium_up_4"
+    }
+  }
+}

@@ -75,7 +75,16 @@ public class BodyWorldGameTests {
     public void worldSavedDataSurvivesDiskReload(GameTestHelper h) {
         var server = h.getLevel().getServer();
         UUID owner = UUID.randomUUID();
-        long slot = BodyRegionData.get(server).regionFor(owner);
+        BodyRegionData data = BodyRegionData.get(server);
+        long slot = data.regionFor(owner);
+        data.markInitialized(slot);
+        data.markPlayerAnatomy(slot);
+        data.markPlayerIntestines(slot);
+        data.markVerticalPlayerAnatomy(slot);
+        long expanded = data.regionFor(UUID.randomUUID());
+        data.markInitialized(expanded);
+        data.markPlayerAnatomy(expanded);
+        data.markExpandedPlayerAnatomy(expanded);
         server.overworld().getDataStorage().saveAndJoin();
         // 26.x stores a dimension's SavedData under its own dimensions/<namespace>/<path>/data folder.
         var dataFolder = server.getWorldPath(LevelResource.ROOT)
@@ -85,6 +94,12 @@ public class BodyWorldGameTests {
             BodyRegionData fromDisk = reloaded.get(BodyRegionData.TYPE);
             h.assertTrue(fromDisk != null && fromDisk.currentRegion(owner) == slot,
                     "SavedData must reload ownership from the world data folder");
+            h.assertTrue(fromDisk.hasPlayerAnatomy(slot), "The player anatomy layout must survive a server restart");
+            h.assertTrue(fromDisk.hasPlayerIntestines(slot), "The intestinal expansion must survive a server restart");
+            h.assertTrue(fromDisk.playerLayout(slot) == PlayerBodyAnatomy.Layout.VERTICAL,
+                    "The legacy vertical layout keeps its saved coordinates");
+            h.assertTrue(fromDisk.playerLayout(expanded) == PlayerBodyAnatomy.Layout.EXPANDED,
+                    "The expanded layout must survive a server restart");
         }
         h.succeed();
     }
@@ -448,6 +463,228 @@ public class BodyWorldGameTests {
                         && level.getBlockState(antEgg).isAir(),
                 "Oviduct transfer fills paired uterus anatomically from posterior (x=+12) toward anterior (x=-4)");
 
+        h.succeed();
+    }
+
+    @GameTest(maxTicks = 40)
+    public void playerReproductiveAnatomyAndPhysiologyWork(GameTestHelper h) {
+        var server = h.getLevel().getServer();
+        var level = h.getLevel();
+        var host = MockPlayers.serverPlayerInLevel(h);
+        var visitor = MockPlayers.serverPlayerInLevel(h);
+        var hostP = (org.cneko.justarod.entity.Pregnant) (Object) host;
+        hostP.setFemale(true);
+        hostP.setHasUterus(true);
+        hostP.setPregnant(0);
+        hostP.setSterilization(false);
+        hostP.setUterineCold(2000);
+
+        BodyRegionData data = BodyRegionData.get(server);
+        long slot = data.regionFor(host.getUUID());
+        int cx = BodyRegionData.centerX(slot);
+        int cz = BodyRegionData.centerZ(slot);
+
+        // 1. 构建南侧生殖道（不冲突）并校验解剖结构与 SavedData 往返
+        h.assertTrue(PlayerBodyReproductive.build(level, slot, hostP),
+                "Reproductive tract must build cleanly in an unoccupied region");
+        data.markInitialized(slot);
+        data.markPlayerReproductive(slot);
+        BodyRegionData roundTrip = BodyRegionData.fromTag(data.toTag());
+        h.assertTrue(roundTrip.hasPlayerReproductive(slot),
+                "player_reproductive flag must survive NBT round-trip");
+
+        var valvePos = PlayerBodyReproductive.valvePos(slot);
+        var cervixPos = PlayerBodyReproductive.cervixCenter(slot);
+        var vaginaFluidPos = new net.minecraft.core.BlockPos(cx, BodyWorld.FLOOR_Y + 1, cz + 44);
+        var uterusFloorPos = new net.minecraft.core.BlockPos(cx, BodyWorld.FLOOR_Y - 1, cz + PlayerBodyReproductive.UTERUS_CENTER_Z);
+        var amnioticPos = new net.minecraft.core.BlockPos(cx, BodyWorld.FLOOR_Y, cz + PlayerBodyReproductive.UTERUS_CENTER_Z);
+        var tubeLigationPos = new net.minecraft.core.BlockPos(cx + PlayerBodyReproductive.TUBE_LIGATION_ABS_X,
+                PlayerBodyReproductive.TUBE_CORNUA_Y + 1, cz + 71);
+        var elasticWallPos = new net.minecraft.core.BlockPos(cx - 1, BodyWorld.FLOOR_Y + 2, cz + PlayerBodyReproductive.G_SPOT_Z);
+
+        h.assertTrue(level.getBlockState(valvePos).is(org.cneko.justarod.block.JRBlocks.BODY_VAGINAL_VALVE),
+                "Vestibule must place a glowing vaginal exit valve");
+        h.assertTrue(level.getFluidState(vaginaFluidPos).is(org.cneko.justarod.block.body.DigestiveFluid.VAGINAL_FLUID),
+                "Mid-vagina must contain shallow vaginal secretion fluid");
+        h.assertTrue(level.getBlockState(elasticWallPos).is(org.cneko.justarod.block.JRBlocks.BODY_ELASTIC_MUCOSA)
+                        && level.getBlockState(elasticWallPos).getValue(org.cneko.justarod.block.body.ElasticMucosaBlock.THICKNESS) >= 3,
+                "Vaginal canal must be lined with tight deformable elastic mucosa walls");
+        h.assertTrue(level.getBlockState(cervixPos).is(org.cneko.justarod.block.JRBlocks.BODY_CERVIX)
+                        && !level.getBlockState(cervixPos).getValue(org.cneko.justarod.block.body.CervixBlock.OPEN),
+                "Cervix gate must be built closed by default");
+        h.assertTrue(level.getBlockState(uterusFloorPos).is(org.cneko.justarod.block.JRBlocks.BODY_LUMINOUS_TISSUE)
+                        || level.getBlockState(uterusFloorPos).is(org.cneko.justarod.block.JRBlocks.BODY_ENDOMETRIUM),
+                "Uterus center basin floor must be warm endometrium/luminous lining");
+        h.assertTrue(level.getBlockState(amnioticPos).isAir(),
+                "Non-pregnant uterus basin must not contain amniotic fluid");
+        h.assertTrue(level.getBlockState(tubeLigationPos).isAir(),
+                "Unsterilized fallopian isthmus must stay open");
+
+        // 2. 动态生理同步：孕期注满多层羊水海（淹没 4 层） + 结扎环实时闭合/复通 + 原版 #minecraft:water 标签校验
+        var upperAmnioticPos = amnioticPos.above(2);
+        hostP.setPregnant(20 * 60 * 20 * 3);
+        hostP.setSterilization(true);
+        PlayerBodyReproductive.syncDynamicAnatomy(level, slot, hostP);
+        h.assertTrue(level.getFluidState(amnioticPos).is(org.cneko.justarod.block.body.DigestiveFluid.AMNIOTIC_FLUID)
+                        && level.getFluidState(upperAmnioticPos).is(org.cneko.justarod.block.body.DigestiveFluid.AMNIOTIC_FLUID)
+                        && level.getFluidState(amnioticPos).is(net.minecraft.tags.FluidTags.WATER),
+                "Pregnant uterus must dynamically fill multi-layer swimming amniotic sea tagged as WATER");
+        h.assertTrue(level.getBlockState(tubeLigationPos).is(org.cneko.justarod.block.JRBlocks.BODY_CONNECTIVE_TISSUE),
+                "Sterilized fallopian tube must dynamically form a ligation ring");
+
+        hostP.setPregnant(0);
+        hostP.setSterilization(false);
+        PlayerBodyReproductive.syncDynamicAnatomy(level, slot, hostP);
+        h.assertTrue(level.getBlockState(amnioticPos).isAir() && level.getBlockState(upperAmnioticPos).isAir()
+                        && level.getBlockState(tubeLigationPos).isAir(),
+                "Clearing pregnancy and sterilization drains multi-layer amniotic sea and reopens tubes");
+
+        // 3. 弹性软壁真实挤开/扩张形变 + 敏感区（G 点 / A 点）、前庭大腺动态分泌液涨落、末地烛加成与巅峰浪潮
+        var gSpotPos = new net.minecraft.core.BlockPos(cx, PlayerBodyReproductive.canalFloorY(PlayerBodyReproductive.G_SPOT_Z) + 3,
+                cz + PlayerBodyReproductive.G_SPOT_Z);
+        var aSpotPos = new net.minecraft.core.BlockPos(cx, PlayerBodyReproductive.canalFloorY(PlayerBodyReproductive.A_SPOT_Z) + 4,
+                cz + PlayerBodyReproductive.A_SPOT_Z);
+        var glandPos = new net.minecraft.core.BlockPos(cx - 1, BodyWorld.FLOOR_Y + 2, cz + PlayerBodyReproductive.BARTHOLIN_Z);
+        var fornixFluidPos = new net.minecraft.core.BlockPos(cx + 1, PlayerBodyReproductive.canalFloorY(PlayerBodyReproductive.A_SPOT_Z) + 1,
+                cz + PlayerBodyReproductive.A_SPOT_Z);
+        h.assertTrue(level.getBlockState(gSpotPos).is(org.cneko.justarod.block.JRBlocks.BODY_SENSITIVE_SPOT)
+                        && level.getBlockState(aSpotPos).is(org.cneko.justarod.block.JRBlocks.BODY_SENSITIVE_SPOT)
+                        && level.getBlockState(glandPos).is(org.cneko.justarod.block.JRBlocks.BODY_SECRETION_GLAND),
+                "G-spot, A-spot, and Bartholin's glands must be placed in anatomical landmarks");
+
+        // 测试紧致弹性壁实时扩张：用末地烛撑开后厚度显著变薄（从紧闭 3..4 撑开到 <= 1），3D 宫缩波扫过时又瞬间箍紧！
+        visitor.teleportTo(cx + 0.5, BodyWorld.FLOOR_Y + 1, cz + PlayerBodyReproductive.G_SPOT_Z + 0.5);
+        h.assertTrue(PlayerBodyUterusTick.interactElasticWall(visitor, host, slot, elasticWallPos,
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.END_ROD)),
+                "Stretching elastic wall with End Rod must succeed");
+        int stretchedThickness = level.getBlockState(elasticWallPos).getValue(org.cneko.justarod.block.body.ElasticMucosaBlock.THICKNESS);
+        h.assertTrue(stretchedThickness <= 1 && PlayerBodyUterusTick.getLocalStretchPercent(slot, elasticWallPos.getZ()) >= 50,
+                "Stretching elastic wall visibly thins the soft wall and raises local stretch percentage");
+
+        // 干燥态清除液体 -> 轻触前庭大腺后湿润度骤升、腺口点亮且通道实时涨出分泌液
+        PlayerBodyReproductive.syncLiveSecretionAndSpots(level, slot, 0, 5, false);
+        h.assertTrue(level.getBlockState(vaginaFluidPos).isAir()
+                        && !level.getBlockState(glandPos).getValue(org.cneko.justarod.block.body.SecretionGlandBlock.ACTIVE),
+                "Dry state clears vaginal fluid and keeps glands idle");
+
+        visitor.teleportTo(cx + 0.5, BodyWorld.FLOOR_Y + 1, cz + PlayerBodyReproductive.BARTHOLIN_Z + 0.5);
+        PlayerBodyUterusTick.clearVisitor(visitor.getUUID(), level);
+        h.assertTrue(PlayerBodyUterusTick.interactSecretionGland(visitor, host, slot, glandPos,
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.END_ROD)),
+                "Touching Bartholin's gland with End Rod must trigger active secretion");
+        h.assertTrue(PlayerBodyUterusTick.getMoisture(slot) >= 60
+                        && level.getBlockState(glandPos).getValue(org.cneko.justarod.block.body.SecretionGlandBlock.ACTIVE)
+                        && level.getFluidState(fornixFluidPos).is(org.cneko.justarod.block.body.DigestiveFluid.VAGINAL_FLUID)
+                        && host.hasEffect(org.cneko.justarod.effect.JREffects.Companion.getLUBRICATING_EFFECT()),
+                "Active gland secretion raises fluid level live and applies LubricatingEffect to host");
+
+        // 持续刺激 G 点推至 100% 触发巅峰律动浪潮：点亮最高充血等级、同步宿主 OrgasmEffect 并自动打开宫颈
+        visitor.teleportTo(cx + 0.5, BodyWorld.FLOOR_Y + 1, cz + PlayerBodyReproductive.G_SPOT_Z + 0.5);
+        var st = PlayerBodyUterusTick.stateFor(slot, host);
+        st.arousal = 85f;
+        PlayerBodyUterusTick.clearVisitor(visitor.getUUID());
+        h.assertTrue(PlayerBodyUterusTick.interactSensitiveSpot(visitor, host, slot, gSpotPos,
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.END_ROD)),
+                "Stimulating G-spot must succeed");
+        h.assertTrue(PlayerBodyUterusTick.isSurging(slot)
+                        && level.getBlockState(gSpotPos).getValue(org.cneko.justarod.block.body.SensitiveSpotBlock.AROUSAL) == 3
+                        && level.getFluidState(vaginaFluidPos.above()).is(org.cneko.justarod.block.body.DigestiveFluid.VAGINAL_FLUID)
+                        && level.getFluidState(vaginaFluidPos).is(net.minecraft.tags.FluidTags.WATER)
+                        && PlayerBodyUterusTick.isCervixOpen(level, slot)
+                        && host.hasEffect(org.cneko.justarod.effect.JREffects.Companion.getORGASM_EFFECT()),
+                "Reaching 100% arousal triggers climax surge, eye-submerging 2-layer flood, max G-spot glow, cervix dilation, and host OrgasmEffect");
+
+        // 4. 宫颈扩张交互 + 子宫内膜轻抚温养驱宫寒
+        visitor.teleportTo(cx + 0.5, BodyWorld.FLOOR_Y + 2, cz + PlayerBodyReproductive.CERVIX_Z - 1.5);
+        PlayerBodyUterusTick.setCervixOpen(level, slot, false);
+        for (int i = 0; i < 3 && !PlayerBodyUterusTick.isCervixOpen(level, slot); i++) {
+            h.assertTrue(PlayerBodyUterusTick.interactCervix(visitor, host, slot, cervixPos, net.minecraft.world.item.ItemStack.EMPTY),
+                    "Cervix interaction within range must succeed");
+        }
+        h.assertTrue(PlayerBodyUterusTick.isCervixOpen(level, slot),
+                "Gentle dilation touches must open the cervix gate");
+
+        visitor.teleportTo(cx + 0.5, BodyWorld.FLOOR_Y + 1, cz + PlayerBodyReproductive.UTERUS_CENTER_Z + 0.5);
+        int coldBefore = hostP.getUterineCold();
+        h.assertTrue(PlayerBodyUterusTick.interactEndometrium(visitor, host, slot, uterusFloorPos, net.minecraft.world.item.ItemStack.EMPTY),
+                "Stroking endometrium inside uterus must succeed");
+        h.assertTrue(hostP.getUterineCold() < coldBefore,
+                "Stroking endometrium warms the host and reduces uterine cold");
+
+        // 5. Unbirth 核心闭环：三段式回胎演化 + 隔肚轻抚 + 腹中守护 + 挽留模式拉扯 + 再分娩新生迷你体型与恢复
+        PlayerBodyUterusTick.addRegression(visitor.getUUID(), 30f);
+        PlayerBodyUterusTick.patHostBelly(level, slot, host, java.util.List.of(visitor));
+        h.assertTrue(PlayerBodyUterusTick.getRegressionStage(visitor.getUUID()) >= 1,
+                "Belly pat must advance visitor into Stage 1 amniotic cocoon regression");
+
+        PlayerBodyUterusTick.addRegression(visitor.getUUID(), 45f);
+        h.assertTrue(PlayerBodyUterusTick.getRegressionStage(visitor.getUUID()) == 2,
+                "Deep regression must reach Stage 2");
+
+        host.setHealth(10.0f);
+        visitor.getFoodData().setFoodLevel(20);
+        h.assertTrue(PlayerBodyUterusTick.blessHostFromWomb(visitor, host, slot),
+                "Blessing host from inside uterus must succeed");
+        h.assertTrue(host.getHealth() > 10.0f
+                        && host.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION),
+                "Womb blessing heals host and grants golden absorption hearts");
+
+        // 挽留与自然夹紧模式：需要连顶 5 次才能顶开出口挤出，每次顶还会撑开前庭软壁
+        st.surgeTicks = 0;
+        st.afterglowTicks = 0;
+        h.assertTrue(PlayerBodyUterusTick.toggleHoldMode(level, slot, host)
+                        && PlayerBodyUterusTick.isHoldActivelyLocked(slot),
+                "Hold mode must actively lock when not surging");
+        visitor.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        for (int i = 0; i < 4; i++) {
+            h.assertTrue(!PlayerBodyUterusTick.tryStruggleVaginalExit(visitor, host, slot),
+                    "First 4 struggles under hold/clench must bounce back and ease open the exit");
+        }
+        h.assertTrue(PlayerBodyUterusTick.tryStruggleVaginalExit(visitor, host, slot),
+                "5th struggle under hold/clench must finally squeeze out");
+
+        // 深度回胎再分娩 -> 迷你新生体型 (0.55x) 且可随时通过 clearNewbornScale 恢复原身高
+        PlayerBodyUterusTick.applyNewbornRebirthRewards(visitor, level, 2);
+        h.assertTrue(org.cneko.justarod.scale.CuteScaleController.hasNewbornScale(visitor.getUUID())
+                        && visitor.getScale() < 0.65f,
+                "Deep regression rebirth must grant mini newborn scale");
+        h.assertTrue(org.cneko.justarod.scale.CuteScaleController.clearNewbornScale(visitor)
+                        && !org.cneko.justarod.scale.CuteScaleController.hasNewbornScale(visitor.getUUID())
+                        && Math.abs(visitor.getScale() - 1.0f) < 0.05f,
+                "Clearing newborn scale must restore normal stature cleanly");
+
+        // 6. 校验退出位置：即便宿主站在草丛/半砖/悬空，findExitBesideHost 也必须精准落到宿主身边 2 格内（绝不乱传出生点！）
+        var exitBeside = BodyWorld.findExitBesideHost(level, host, 1.0);
+        h.assertTrue(exitBeside.distanceTo(host.position()) <= 2.2,
+                "Exit position must always stay right beside the host player");
+
+        // 7. 校验主世界 3D 进入动画（主动钻入 & 宿主抓入）启动、无重力姿态切换与取消后瞬态缩放干净还原
+        visitor.teleportTo(host.getX() + 1.2, host.getY(), host.getZ());
+        h.assertTrue(BodyEntrySequenceController.startCrawlIn(visitor, host)
+                        && BodyEntrySequenceController.isInSequence(visitor.getUUID())
+                        && visitor.isNoGravity(),
+                "Crawl-in sequence must start cleanly and enable smooth levitating crawl");
+        BodyEntrySequenceController.cancelForPlayer(server, visitor.getUUID());
+        h.assertTrue(!BodyEntrySequenceController.isInSequence(visitor.getUUID())
+                        && !visitor.isNoGravity()
+                        && Math.abs(visitor.getScale() - 1.0f) < 0.05f,
+                "Canceling crawl-in sequence must cleanly restore gravity and scale");
+
+        h.assertTrue(BodyEntrySequenceController.startGrabIn(host, visitor)
+                        && BodyEntrySequenceController.isInSequence(visitor.getUUID()),
+                "Host grab-in sequence must start cleanly for nearby player");
+        var airPt = BodyEntrySequenceController.computeTrajectory(
+                host.position(), host.getEyeHeight(), host.getYRot(), false, false,
+                visitor.position(), BodyEntrySequenceController.MODE_GRAB_IN, 0.22f);
+        double airEyeY = airPt.pos().y + 1.62 * airPt.scale();
+        h.assertTrue(airEyeY >= host.getY() + host.getEyeHeight() * 0.95,
+                "Grabbed visitor's eyes in mid-air must reach host face/hand level instead of sinking low");
+        BodyEntrySequenceController.cancelForPlayer(server, host.getUUID());
+        h.assertTrue(!BodyEntrySequenceController.isInSequence(visitor.getUUID()),
+                "Canceling by host UUID must also clean up grab-in sequence");
+
+        PlayerBodyUterusTick.clearVisitor(visitor.getUUID(), level);
+        PlayerBodyUterusTick.clearSlot(slot);
         h.succeed();
     }
 }

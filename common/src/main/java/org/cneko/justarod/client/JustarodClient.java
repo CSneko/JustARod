@@ -2,7 +2,12 @@ package org.cneko.justarod.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
+import org.cneko.justarod.block.body.DigestiveFluid;
 import org.cneko.justarod.client.event.ClientTickEvent;
 import org.cneko.justarod.client.event.JRClientNetworkingEvents;
 import org.cneko.justarod.client.event.JRHudRenderEvent;
@@ -26,6 +31,11 @@ import org.cneko.toneko.common.mod.util.TickTaskQueue;
 public class JustarodClient {
 
     public static void init() {
+        registerDigestiveFluid(DigestiveFluid.SALIVA, "saliva");
+        registerDigestiveFluid(DigestiveFluid.GASTRIC_JUICE, "gastric_juice");
+        registerDigestiveFluid(DigestiveFluid.INTESTINAL_FLUID, "intestinal_fluid");
+        registerDigestiveFluid(DigestiveFluid.VAGINAL_FLUID, "vaginal_fluid");
+        registerDigestiveFluid(DigestiveFluid.AMNIOTIC_FLUID, "amniotic_fluid");
         EntityRendererRegistry.register(JREntities.DETACHED_PART, org.cneko.justarod.client.disassembly.DetachedPartRenderer::new);
         EntityRendererRegistry.register(JREntities.PET_OWNER_NEKO, org.cneko.justarod.client.pet.PetOwnerNekoRenderer::new);
         EntityRendererRegistry.register(JREntities.SEEEEEX_NEKO, NekoRenderer::new);
@@ -36,10 +46,18 @@ public class JustarodClient {
         EntityRendererRegistry.register(JREntities.EMPATHY_DOLL, org.cneko.justarod.client.renderer.empathy.FumoDollRenderer::new);
         EntityRendererRegistry.register(JREntities.ASCARIS, org.cneko.justarod.client.ascaris.AscarisRenderer::new);
         EntityRendererRegistry.register(JREntities.ASCARIS_COELOMOCYTE, org.cneko.justarod.client.renderer.AscarisCoelomocyteRenderer::new);
+        EntityRendererRegistry.register(JREntities.MAGGOT, org.cneko.justarod.client.maggot.MaggotRenderer::new);
         // 末地烛陷阱：伪装方块渲染
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
                 org.cneko.justarod.block.JRBlockEntities.INSTANCE.getEND_ROD_TRAP(),
                 org.cneko.justarod.client.renderer.EndRodTrapRenderer::new);
+        // 生物凝胶蓄电舱 3D 动态方块实体渲染与充电界面（温差反应堆直接使用真实活体蛆娘，无需假模型渲染）
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
+                org.cneko.justarod.block.JRBlockEntities.INSTANCE.getMAGGOT_ENERGY_CELL(),
+                org.cneko.justarod.client.maggot.MaggotEnergyCellRenderer::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(
+                org.cneko.justarod.entity.slime.JRMenus.MAGGOT_ENERGY_CELL_MENU,
+                org.cneko.justarod.client.maggot.MaggotEnergyCellScreen::new);
         org.cneko.justarod.client.renderer.empathy.EmpathyAnimation.init();
         JRClientNetworkingEvents.init();
         org.cneko.justarod.client.renderer.EndRodGunAnimation.init();
@@ -60,6 +78,9 @@ public class JustarodClient {
         // 蛔虫感染 & 粉白蛔虫娘视觉状态机与活体 HUD
         org.cneko.justarod.client.ascaris.AscarisClientState.init();
         org.cneko.justarod.client.ascaris.AscarisHud.init();
+        // 蛆娘第一人称感官入侵状态机与活体血条 / 复眼 HUD
+        org.cneko.justarod.client.maggot.MaggotClientState.init();
+        org.cneko.justarod.client.maggot.MaggotHud.init();
         NekoScreenRegistry.register(JREntities.SEEEEEX_NEKO_ID, JRScreenBuilders.SEEEEEX_NEKO_INTERACTIVE_SCREEN);
         NekoScreenRegistry.register(JREntities.LOLI_NEKO_ID, JRScreenBuilders.LOLI_NEKO_INTERACTIVE_SCREEN);
         var queen = new TickTaskQueue();
@@ -78,6 +99,11 @@ public class JustarodClient {
             }
             return null;
         });
+    }
+
+    private static void registerDigestiveFluid(DigestiveFluid fluid, String name) {
+        var material = new Material(Identifier.fromNamespaceAndPath("justarod", "block/" + name), true);
+        FluidRenderingRegistry.register(fluid, new FluidModel.Unbaked(material, material, null, null));
     }
 
     public static Player getClientPlayer() {

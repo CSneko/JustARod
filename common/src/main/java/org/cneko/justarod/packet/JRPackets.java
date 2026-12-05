@@ -35,5 +35,8 @@ public class JRPackets {
         // ===== 蛔虫感染 & 粉白蛔虫娘 =====
         PayloadTypeRegistry.clientboundPlay().register(AscarisVisualEventPayload.ID, AscarisVisualEventPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(AscarisActionPayload.ID, AscarisActionPayload.CODEC);
+        // ===== 蛆娘第一人称感官入侵与贴贴管理 =====
+        PayloadTypeRegistry.clientboundPlay().register(MaggotVisualEventPayload.ID, MaggotVisualEventPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(MaggotActionPayload.ID, MaggotActionPayload.CODEC);
     }
 }

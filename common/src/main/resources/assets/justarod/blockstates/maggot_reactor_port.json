@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "linked=false": {
+      "model": "justarod:block/maggot_reactor_port"
+    },
+    "linked=true": {
+      "model": "justarod:block/maggot_reactor_port_linked"
+    }
+  }
+}

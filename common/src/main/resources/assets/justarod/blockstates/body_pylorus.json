@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "axis=z,open=false": { "model": "justarod:block/body_pylorus" },
+    "axis=z,open=true": { "model": "justarod:block/body_pylorus_open" },
+    "axis=x,open=false": { "model": "justarod:block/body_pylorus", "y": 90 },
+    "axis=x,open=true": { "model": "justarod:block/body_pylorus_open", "y": 90 }
+  }
+}

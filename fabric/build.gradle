@@ -12,6 +12,10 @@ repositories {
         name = "Terraformers"
         url = "https://maven.terraformersmc.com/"
     }
+    maven {
+        name = "ModMaven"
+        url = "https://modmaven.dev/"
+    }
 }
 
 configurations {
@@ -47,6 +51,10 @@ dependencies {
     // ModMenu（可选，提供配置屏幕入口）
     compileOnly "com.terraformersmc:modmenu:$rootProject.modmenu_version"
 
+    // TeamReborn Energy 5.x (26.1 标准 Fabric 能量 API，与外部科技模组互通并打入 JiJ)
+    implementation "teamreborn:energy:5.0.0"
+    include "teamreborn:energy:5.0.0"
+
     // Kotlin stdlib 仅用于编译期；运行时由 Fabric Language Kotlin 提供，不打包进 mod
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$rootProject.kotlin_version"
 }
@@ -63,8 +71,20 @@ processResources {
 }
 
 shadowJar {
+    dependsOn tasks.named('jar')
     configurations = [project.configurations.shadowBundle]
     archiveClassifier = ''
+    // Loom 26.x (no-remap) 把 JiJ 嵌套 jar 与注入了 "jars" 字段的 fabric.mod.json 写入 thin jar；
+    // 排除 resources/main 里未注入 jars 的原版 fabric.mod.json，再合入 thin jar 的版本与 META-INF/jars/**。
+    eachFile { fcd ->
+        if (fcd.path == 'fabric.mod.json' && fcd.file.path.contains('build/resources/main')) {
+            fcd.exclude()
+        }
+    }
+    from(zipTree(tasks.named('jar').flatMap { it.archiveFile })) {
+        include 'fabric.mod.json'
+        include 'META-INF/jars/**'
+    }
 }
 
 jar { archiveClassifier = 'thin' }

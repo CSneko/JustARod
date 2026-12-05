@@ -1,0 +1,20 @@
+{
+  "textures": {
+    "particle": "justarod:block/body_gastric_folds",
+    "membrane": "justarod:block/body_gastric_folds"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 6],
+      "to": [16, 16, 10],
+      "faces": {
+        "north": { "texture": "#membrane", "rotation": 90 },
+        "south": { "texture": "#membrane", "rotation": 90 },
+        "east": { "texture": "#membrane" },
+        "west": { "texture": "#membrane" },
+        "up": { "texture": "#membrane" },
+        "down": { "texture": "#membrane" }
+      }
+    }
+  ]
+}

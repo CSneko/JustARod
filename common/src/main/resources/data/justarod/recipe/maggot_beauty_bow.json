@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "SXS",
+    " G "
+  ],
+  "key": {
+    "P": "minecraft:pink_dye",
+    "S": "justarod:maggot_silk",
+    "X": "minecraft:sugar",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "justarod:maggot_beauty_bow",
+    "count": 1
+  }
+}

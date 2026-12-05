@@ -1,0 +1,28 @@
+{
+  "name": "Infection & Ultrasound",
+  "category": "justarod:ascaris",
+  "icon": "justarod:abdomen_scanner",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_egg_capsule",
+      "text": "Eating dirty or raw food risks $(#FF69B4)Ascaris Infection$(): Feces (50%), Rotten Flesh / Spider Eye (30%), raw meat/fish (14%), Suspicious Stew (12%) — multiplied ×1.8 with poor excretion hygiene. You can also swallow an $(item)Ascaris Egg Capsule$() directly to start or advance a stage.$(br2)(Warm Belly Afterglow blocks dirty-food infection completely; Stage IV players with poor hygiene can infect others nearby.)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Four Stages (2× Faster w/ Fatigue/AIDS)",
+      "text": "$(li)$(thing)Stage I · Incubation (0–10m)$(): mild extra hunger drain$(li)$(thing)Stage II · Pulmonary Migration (10–20m)$(): coughing fits, air loss & sprint interrupts$(li)$(thing)Stage III · Intestinal Adult (20–40m)$(): steals $(#FF69B4)40%$() of food nutrition; $(#FF69B4)ready for live expulsion!$()$(li)$(4)Stage IV · Obstruction Crisis (40m+)$(): steals 55% food, periodic slowness, nausea & lethal 1.5 obstruction damage!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:abdomen_scanner",
+      "text": "$(item)Abdomen Ultrasound Probe$() — right-click yourself or another player to open a live zoomable/pannable (0.5×–5.0×) ultrasound screen!$(br2)Shows stages 0–IV, curled adult silhouettes twitching their tails (and occasionally peeking back at the probe!), or floating hearts when a tamed Ascaris-chan is hosted inside."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:abdomen_scanner",
+      "recipe2": "justarod:ascaris_egg_capsule"
+    }
+  ]
+}

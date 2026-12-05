@@ -1,0 +1,23 @@
+{
+  "name": "Entering a Player's Body",
+  "category": "justarod:body",
+  "icon": "justarod:body_infiltrator",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:body_infiltrator",
+      "text": "Every player hosts their own persistent $(#FF69B4)Body World$() (you cannot enter your own; both players must be within 5 blocks in the same dimension):$(li)$(thing)Sneak + empty-hand right-click$(): pick an entry route — $(thing)Mouth$(), $(thing)Vagina$() (female hosts only, enters Stomach), or $(thing)Anus$() (enters Rectum)$(li)$(item)Body Infiltrator$(): right-click a player (or Ascaris-chan) directly to warp straight inside!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Exiting & Safety",
+      "text": "Three ways to leave a player's body:$(li)Press the $(#FF69B4)J$() hotkey$(li)Run $(thing)/body exit$()$(li)Empty-hand right-click the glowing $(thing)Rectal Sphincter$() at the end of the rectum$(br2)If the host logs out or dies, visitors are safely returned outside (host death resets the body region). Player scale is temporarily clamped to 1.0–1.1 inside."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:body_infiltrator",
+      "text": "Crafted from an Ender Pearl, Slimeballs, a Compass and a Blaze Rod."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "justarod:post/maggot_compound_eye",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "minecraft:main",
+                    "bilinear": true
+                },
+                {
+                    "sampler_name": "RearLeft",
+                    "target": "justarod:aux_left",
+                    "bilinear": true
+                },
+                {
+                    "sampler_name": "RearRight",
+                    "target": "justarod:aux_right",
+                    "bilinear": true
+                }
+            ],
+            "output": "swap",
+            "uniforms": {
+                "CompoundEyeConfig": [
+                    {
+                        "name": "CellDensity",
+                        "type": "float",
+                        "value": 68.0
+                    },
+                    {
+                        "name": "RearHexDensity",
+                        "type": "float",
+                        "value": 34.0
+                    },
+                    {
+                        "name": "Curvature",
+                        "type": "float",
+                        "value": 0.08
+                    },
+                    {
+                        "name": "RearActive",
+                        "type": "float",
+                        "value": 1.0
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "swap"
+                }
+            ],
+            "uniforms": {
+                "BlitConfig": [
+                    {
+                        "name": "ColorModulate",
+                        "type": "vec4",
+                        "value": [ 1.0, 1.0, 1.0, 1.0 ]
+                    }
+                ]
+            },
+            "output": "minecraft:main"
+        }
+    ]
+}

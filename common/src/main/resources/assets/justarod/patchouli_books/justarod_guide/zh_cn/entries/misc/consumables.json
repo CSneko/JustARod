@@ -17,7 +17,16 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:growth_agent",
-      "text": "$(item)生长剂$() / $(item)反向生长剂$() —— 注射后让目标的体型增大或缩小（每次 ±0.1 尺寸）。萝莉控与巨人控的双向奔赴~"
+      "text": "$(item)生长剂$() / $(item)反向生长剂$() —— 每次注射让目标体型增减 $(#FF69B4)0.1$()（玩家范围 $(#FF69B4)0.25~4.0$()）。$(br2)玩家体型变化采用平滑萌态物理：移速、跳跃、跨阶、摔落减伤与相机距离都会自适应！缩小到 $(#FF69B4)≤0.65$() 时还能坐上粉白蛔虫娘的胸口喵~"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:rod_agent",
+      "text": "$(item)末地烛药水$() —— 注射给普通生物会赋予长达 $(#FF69B4)3 分钟$()的发情效果；如果注射给$(#FF69B4)猫娘$()，则会直接把她变成一只活体末地烛实体！（同样可用火箭筒发射）"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:rod_agent"
     },
     {
       "type": "patchouli:spotlight",
@@ -27,7 +36,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:mole",
-      "text": "$(item)奇怪的一坨东西$() 与 $(item)大便$() —— 均可作为食物食用，但会反胃……到底是谁会吃这个啊！"
+      "text": "$(item)奇怪的一坨东西$() 与 $(item)大便$() —— 大便可以当成$(thing)骨粉$()催熟作物；虽然两者都能吃但会反胃，且吃大便还有 $(#FF69B4)50%$() 概率感染蛔虫！"
     }
   ]
 }

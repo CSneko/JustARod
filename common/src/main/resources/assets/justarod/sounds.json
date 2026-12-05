@@ -186,5 +186,170 @@
       "justarod:ascaris/yandere_jealous_0",
       "justarod:ascaris/yandere_jealous_1"
     ]
+  },
+  "maggot_hook_scrape": {
+    "category": "neutral",
+    "subtitle": "subtitles.justarod.maggot_hook_scrape",
+    "sounds": [
+      "justarod:maggot/hook_scrape_0",
+      "justarod:maggot/hook_scrape_1"
+    ]
+  },
+  "maggot_swarm_wriggle": {
+    "category": "neutral",
+    "subtitle": "subtitles.justarod.maggot_swarm_wriggle",
+    "sounds": [
+      "justarod:maggot/swarm_wriggle_0",
+      "justarod:maggot/swarm_wriggle_1"
+    ]
+  },
+  "maggot_pupation_liquefy": {
+    "category": "neutral",
+    "subtitle": "subtitles.justarod.maggot_pupation_liquefy",
+    "sounds": [
+      "justarod:maggot/pupation_liquefy"
+    ]
+  },
+  "maggot_regurgitate": {
+    "category": "neutral",
+    "subtitle": "subtitles.justarod.maggot_regurgitate",
+    "sounds": [
+      "justarod:maggot/regurgitate"
+    ]
+  },
+  "maggot_pure_chime": {
+    "category": "neutral",
+    "subtitle": "subtitles.justarod.maggot_pure_chime",
+    "sounds": [
+      "justarod:maggot/pure_chime_0",
+      "justarod:maggot/pure_chime_1"
+    ]
+  },
+  "maggot_voice_pink_curious": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_curious",
+    "sounds": [
+      "justarod:maggot/voice/pink/curious_0",
+      "justarod:maggot/voice/pink/curious_1",
+      "justarod:maggot/voice/pink/curious_2"
+    ]
+  },
+  "maggot_voice_gray_curious": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_curious",
+    "sounds": [
+      "justarod:maggot/voice/gray/curious_0",
+      "justarod:maggot/voice/gray/curious_1"
+    ]
+  },
+  "maggot_voice_pink_feed": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_feed",
+    "sounds": [
+      "justarod:maggot/voice/pink/feed_0",
+      "justarod:maggot/voice/pink/feed_1",
+      "justarod:maggot/voice/pink/feed_2"
+    ]
+  },
+  "maggot_voice_gray_feed": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_feed",
+    "sounds": [
+      "justarod:maggot/voice/gray/feed_0",
+      "justarod:maggot/voice/gray/feed_1"
+    ]
+  },
+  "maggot_voice_pink_climb_head": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_climb_head",
+    "sounds": [
+      "justarod:maggot/voice/pink/climb_head_0",
+      "justarod:maggot/voice/pink/climb_head_1",
+      "justarod:maggot/voice/pink/climb_head_2"
+    ]
+  },
+  "maggot_voice_gray_climb_head": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_climb_head",
+    "sounds": [
+      "justarod:maggot/voice/gray/climb_head_0",
+      "justarod:maggot/voice/gray/climb_head_1",
+      "justarod:maggot/voice/gray/climb_head_2"
+    ]
+  },
+  "maggot_voice_pink_fall": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_fall",
+    "sounds": [
+      "justarod:maggot/voice/pink/fall_0",
+      "justarod:maggot/voice/pink/fall_1"
+    ]
+  },
+  "maggot_voice_gray_fall": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_fall",
+    "sounds": [
+      "justarod:maggot/voice/gray/fall_0",
+      "justarod:maggot/voice/gray/fall_1"
+    ]
+  },
+  "maggot_voice_pink_get_up": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_get_up",
+    "sounds": [
+      "justarod:maggot/voice/pink/get_up_0",
+      "justarod:maggot/voice/pink/get_up_1"
+    ]
+  },
+  "maggot_voice_gray_get_up": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.maggot_voice_get_up",
+    "sounds": [
+      "justarod:maggot/voice/gray/get_up_0"
+    ]
+  },
+  "body_womb_ambience": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_womb_ambience",
+    "sounds": [
+      {
+        "name": "justarod:body/womb_ambience_0",
+        "stream": false
+      },
+      {
+        "name": "justarod:body/womb_ambience_1",
+        "stream": false
+      }
+    ]
+  },
+  "body_womb_heartbeat": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_womb_heartbeat",
+    "sounds": [
+      {
+        "name": "justarod:body/womb_heartbeat",
+        "stream": false
+      }
+    ]
+  },
+  "body_womb_contraction": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_womb_contraction",
+    "sounds": [
+      {
+        "name": "justarod:body/womb_contraction",
+        "stream": false
+      }
+    ]
+  },
+  "body_cervix_dilate": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_cervix_dilate",
+    "sounds": [
+      {
+        "name": "justarod:body/cervix_dilate",
+        "stream": false
+      }
+    ]
   }
 }

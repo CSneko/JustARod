@@ -51,6 +51,9 @@ public class Justarod {
         org.cneko.justarod.disassembly.DisassemblyController.init();
         org.cneko.justarod.body.BodyWorld.init();
         org.cneko.justarod.ascaris.AscarisInfectionController.init();
+        org.cneko.justarod.maggot.MaggotEcologyController.init();
+        org.cneko.justarod.maggot.MaggotCookingController.init();
+        org.cneko.justarod.maggot.MaggotClingController.init();
         JRNetWorkingEvents.init();
         JRCriteria.init();
 

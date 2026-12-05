@@ -1,0 +1,33 @@
+{
+  "name": "Care, Clinging & Collection",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_swarm_jar",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_nutrient_gel",
+      "text": "Feed garbage meat or sweets to reach 100% trust and tame! Every 2–3 garbage items digested produce $(item)Maggot Nutrient Gel$() (edible healing gel) or $(item)Soft Maggot Silk$() into her $(#FF69B4)18-slot backpack$()!$(br2)Feeding $(thing)Glow Berries$(), $(thing)Honey$() or $(thing)Chorus Fruit$() marinates live flavors for cooking & reactors; finishing Hyper-Bloat (stripping a Zombie, eating a Cake or an Onsen bath) lays a $(item)Sterile Maggot Egg$()!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "4-Slot Clinging & Sterile MDT",
+      "text": "$(#FF69B4)Sneak + empty-hand right-click$() a tamed Maggot-chan to open the $(thing)Cling & Backpack Menu$() to pick slots, swap, or open her 18-slot bag! While clinging, press $(#FF69B4)B$() anytime to manage or $(#FF69B4)X$() to put all down:$(li)$(thing)Head$(): 18m undead radar + Glow Night Vision; $(#FF69B4)detached-head$() compound vision!$(li)$(thing)Back$(): auto-digests garbage into gel & silk$(li)$(thing)Thighs / Lap$(): repels undead within 3.5m$(li)$(thing)Sterile MDT$(): clean (≥75%) maggots clear Poison/Wither/Hunger/Weakness & heal!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:live_maggot_bowl",
+      "text": "$(item)Live Maggot-chan in a Bowl$() — $(#FF69B4)sneak + right-click$() a live maggot with an empty $(item)Bowl$() to scoop her up losslessly (backpack drops safely).$(br2)Right-click heated cookware to start live cooking, a reactor to drop her in, or the ground to release her!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_swarm_jar",
+      "text": "$(item)Maggot Swarm Jar$() — holds up to $(#FF69B4)32$() live maggots with full data intact, essential for loading thermo-reactors!$(li)Right-click one maggot to scoop it; use an empty jar on air/blocks/reactors to vacuum all free maggots within $(#FF69B4)6 blocks$()$(li)Right-click with a filled jar to pour all out; $(thing)sneak + right-click$() to release just 1."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_swarm_jar",
+      "text": "Crafted from a Copper Ingot, Glass, Soft Maggot Silk and Maggot Nutrient Gel."
+    }
+  ]
+}

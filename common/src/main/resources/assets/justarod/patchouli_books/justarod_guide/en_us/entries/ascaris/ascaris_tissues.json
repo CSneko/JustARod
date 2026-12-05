@@ -1,0 +1,28 @@
+{
+  "name": "Functional Tissue Blocks",
+  "category": "justarod:ascaris",
+  "icon": "justarod:ascaris_warm_cushion",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_warm_cushion",
+      "text": "$(item)Warm Body Cushion$() — cuts fall damage by 85% with a soft bounce. Right-click to snuggle for healing, clearing fatigue & uterine cold (and -15% obsession inside).$(br2)$(#FF69B4)Sneak + right-click$() inside her body for a cozy nap that skips Overworld night/storms and grants 2–3m Warm Belly!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_nerve_cord",
+      "text": "$(item)Ascaris Nerve Cord$() — glows, emits bioelectric redstone pulses, and doubles as a $(l:maggot/energy_cell)16-block bio-energy wire$()!$(br2)Inside her body: empty-hand right-click soothes obsession, sneak + right-click the Nerve Ring opens Neural Link, and right-clicking with $(item)Ascaris Molt$() heals up to 256 broken anatomy blocks."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_excretory_membrane",
+      "text": "$(item)Ascaris Excretory Membrane$() — right-click to cleanse all harmful effects (5s CD inside, also flushes waste/fever and rescues albendazole toxicity; 20s CD outside).$(br2)$(item)Pseudocoelomic Fluid Membrane$() — waterbed cutting fall damage by 80%, granting Jump Boost inside when pressurized!"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:ascaris_egg_sac",
+      "text": "$(item)Ascaris Egg Sac$() — empty-hand right-click harvests an $(item)Ascaris Egg Capsule$() (25% bonus Molt), or mine as a glowing decor block.$(br2)$(item)Sweet Chyme Block$() — 4-bite food in Sweet, Glow Berry (Night Vision), or Honey-Gold (Absorption) flavors! Plus $(item)Ovarian Tissue$() (stimulate ovulation) and $(item)Microvilli$() (boost gut absorption)."
+    }
+  ]
+}

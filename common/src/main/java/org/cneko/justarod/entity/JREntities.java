@@ -129,6 +129,20 @@ public class JREntities {
                     .build(ASCARIS_COELOMOCYTE_KEY)
     );
 
+    // ===== 粉白/野生蛆娘（人工培育 × 野外流浪双形态） =====
+    public static final Identifier MAGGOT_ID = Identifier.fromNamespaceAndPath(MODID, "maggot");
+    public static final ResourceKey<EntityType<?>> MAGGOT_KEY = ResourceKey.create(Registries.ENTITY_TYPE, MAGGOT_ID);
+    public static final EntityType<org.cneko.justarod.maggot.MaggotEntity> MAGGOT = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            MAGGOT_ID,
+            EntityType.Builder.of(org.cneko.justarod.maggot.MaggotEntity::new, MobCategory.CREATURE)
+                    .sized(0.56f, 1.09f)
+                    .eyeHeight(0.84f)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build(MAGGOT_KEY)
+    );
+
     public static void init(){
         FabricDefaultAttributeRegistry.register(PET_OWNER_NEKO, NekoEntity.createNekoAttributes());
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS),
@@ -137,6 +151,14 @@ public class JREntities {
         FabricDefaultAttributeRegistry.register(TAMED_SLIME, TamedSlimeEntity.createSlimeAttributes());
         // 粉白蛔虫娘（主要经由感染排出与体内维度获得，不在主世界野外自然刷怪）
         FabricDefaultAttributeRegistry.register(ASCARIS, org.cneko.justarod.ascaris.AscarisEntity.createAscarisAttributes());
+        // 蛆娘（野外沼泽/红树林沼泽/黑森林会自然刷新野生灰白蛆娘）
+        FabricDefaultAttributeRegistry.register(MAGGOT, org.cneko.justarod.maggot.MaggotEntity.createMaggotAttributes());
+        BiomeModifications.addSpawn(
+                BiomeSelectors.includeByKey(
+                        net.minecraft.world.level.biome.Biomes.SWAMP,
+                        net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP,
+                        net.minecraft.world.level.biome.Biomes.DARK_FOREST),
+                MobCategory.CREATURE, MAGGOT, 6, 1, 2);
         BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_HILL), MobCategory.CREATURE, SEEEEEX_NEKO, 20, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_BEACH), MobCategory.CREATURE, LOLI_NEKO, 10, 1, 1);
     }

@@ -18,6 +18,10 @@ public abstract class EmpathyHandMixin {
         poses.pushPose();
         var reaction = EmpathyAnimation.reaction(player, partialTick);
         if (reaction != null) EmpathyAnimation.firstPerson(poses, reaction, partialTick);
+        var entryAnim = org.cneko.justarod.client.event.BodyEntryClientAnimation.stateFor(player);
+        if (entryAnim != null) {
+            org.cneko.justarod.client.event.BodyEntryClientAnimation.applyFirstPersonHands(poses, entryAnim, partialTick);
+        }
     }
     @Inject(method = "renderHandsWithItems", at = @At("RETURN"))
     private void justarod$restoreHands(float partialTick, PoseStack poses, SubmitNodeCollector collector,

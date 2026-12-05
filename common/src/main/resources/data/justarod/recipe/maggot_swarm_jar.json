@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "GSG",
+    "GNG"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass",
+    "S": "justarod:maggot_silk",
+    "N": "justarod:maggot_nutrient_gel"
+  },
+  "result": {
+    "id": "justarod:maggot_swarm_jar",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "金叶",
+  "category": "justarod:intro",
+  "icon": "justarod:golden_leaves",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:golden_leaves",
+      "text": "$(item)金叶$() 是本模组药剂与医疗道具的核心基础材料！$(br2)几乎所有针剂（生长剂、末地烛药水、布美诺肽）、疫苗、避孕/性别药水、取精器与青霉素都需要用到它。$(br2)放置后是没有碰撞箱的樱花飘落装饰方块，走进去还会触发隐藏进度，也能用来引诱并治疗驯服的活体末地烛实体~"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:golden_leaves",
+      "text": "用 8 颗金粒围住任意树叶即可合成金叶。前期建议多囤一点喵！"
+    }
+  ]
+}

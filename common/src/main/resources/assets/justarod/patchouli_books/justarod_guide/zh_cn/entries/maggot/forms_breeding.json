@@ -1,0 +1,28 @@
+{
+  "name": "双形态与生态培养箱",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_incubator",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "野生灰白 vs 人工粉白",
+      "text": "蛆娘共有两种形态：$(li)$(thing)野生灰白蛆娘$()（34 血，免疫中毒/凋零/饥饿）：自然生于沼泽、红树林沼泽与黑森林；也可在堆肥桶/泥巴/灰化土/砂土上丢 ≥2 块腐肉发酵生成（12 秒后触发），或在潮湿地面击杀动物/僵尸时孵化！生性怕生，信任 ≥30% 前需$(#FF69B4)潜行靠近或丢食物$()亲近；脏污时自带 3 只护主苍蝇攻击敌怪，驯服后还会在草泥上挖礼物。$(li)$(thing)人工粉白蛆娘$()（24 血，天生 100% 洁净无菌）：温顺亲人，由培养箱孵化或蝴蝶结改造而来！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_incubator",
+      "text": "$(item)蛆娘恒温生态培养箱$() —— 右键放入 $(item)无菌粉白蛆卵$() 开始孵化（基础 25 秒，出壳即$(#FF69B4)自动驯服 100% 信任$()！潜行右键地面放卵则孵化野生未驯服粉白蛆娘）。$(br2)孵化中可投喂凝胶/蜂蜜/甜食加速（喂腐肉会污染洁净度），紧贴$(l:maggot/thermo_reactor)反应堆$()、$(l:maggot/energy_cell)蓄电舱$()或$(item)蛔虫神经索$()通电更可高达 $(#FF69B4)3 倍速$()！"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_beauty_bow",
+      "text": "用海绵、湿海绵或水桶右键野生蛆娘即可将她洗到 $(#FF69B4)100% 洁净$()（驱散苍蝇）。$(br2)对$(#FF69B4)已驯服且洁净度 ≥75%$() 的野生蛆娘使用 $(item)粉红蝴蝶结铃铛$()，就能把她永久改造成软糯无菌的$(#FF69B4)人工粉白蛆娘$()喵！"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_incubator",
+      "recipe2": "justarod:maggot_beauty_bow"
+    }
+  ]
+}

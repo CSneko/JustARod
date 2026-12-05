@@ -1,0 +1,23 @@
+{
+  "name": "Surgical & Bio Enchantments",
+  "category": "justarod:medical",
+  "icon": "justarod:scalpel",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Scalpel Enchantments (1)",
+      "text": "The Scalpel has $(#FF69B4)11$() level-1 surgical enchantments (non-Beheading ops consume durability and inflict pain/fainting):$(li)$(thing)Hysterectomy$(): removes & drops uterus$(li)$(thing)Uterus Installation$(): installs offhand uterus$(li)$(thing)Artificial Abortion$(): ends pregnancy (>5 days risks bleeding & 20% sterility)$(li)$(thing)Mastectomy$(): cures breast cancer$(li)$(thing)Orchiectomy$(): male sterilization surgery"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Scalpel Enchantments (2)",
+      "text": "$(li)$(thing)Amputation$(): heavy damage & drops bone$(li)$(thing)Beheading$(): deals 1000 damage to any mob; drops player or classic mob heads$(li)$(thing)Hemorrhoidectomy$(): cures hemorrhoids$(li)$(thing)Hymenotomy$(): treats imperforate hymen$(li)$(thing)Laparoscopy$(): cures corpus luteum rupture$(li)$(thing)Lens Replacement$(): cures cataracts"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Biotech Enchantments",
+      "text": "Two additional enchantments enhance genetic devices:$(br2)$(li)$(thing)Precision (I–V)$(): goes on $(item)Cloner Device$(), raising nuclear transfer success from 10% by $(#FF69B4)+20% per level$() (100% at V)!$(li)$(thing)Meiosis (I–III)$(): goes on $(item)Parthenogenesis Catalyst$(), adding $(#FF69B4)10% × level$() trait variance (health, scale, speed, wool color) instead of exact cloning."
+    }
+  ]
+}

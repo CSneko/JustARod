@@ -1,0 +1,38 @@
+{
+  "name": "Live Cooking & Culinary Gacha",
+  "category": "justarod:maggot",
+  "icon": "justarod:maggot_cooking_pot",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_cooking_pot",
+      "text": "$(item)Rustic Copper Live Cooking Pot$() boils over fire, magma, campfires, lit furnaces or stoves!$(br2)Also soft-compatible (zero hard dependency) with vanilla Water Cauldrons, Campfires, and $(#FF69B4)Farmer's Delight$() pots, skillets, stoves & cutting boards."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Seasonings, Rescue & Escape",
+      "text": "Add up to 4 seasonings before or during cooking (honey, milk, sweets, golden food, gel, veggies or rot).$(br2)Drop in a maggot with a $(item)Live Maggot Bowl$(), clinging sneak-click, or pushing her in!$(br2)Empty-hand right-click rescues her mid-cook; wild maggots have a 45% chance to hop out halfway unless calmed with honey/milk or full hunger."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Four Dishes & Onsen Easter Egg",
+      "text": "$(li)$(item)Simmered Stew$() (pot/cauldron, 11s): survival Regen, Absorption & Warm Belly$(li)$(item)Skillet Roast$() (campfire/skillet/stove, 9s): combat Strength, Resistance, Fire Res & Strong$(li)$(item)Live Sashimi$() (slice on cutting board, or $(#FF69B4)sneak + knife$() on a cooking maggot): Speed, Haste, Luck & Night Vision$(li)$(item)Onsen Milk Pudding$() ($(#FF69B4)non-lethal!$()): simmer a tamed artificial maggot with $(thing)milk + honey/sweet/gel$() and NO rot — she relaxes in a hot bath, hops out $(#FF69B4)unharmed$() and gifts a guaranteed 5★ super-cure pudding!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Culinary Gacha & 8-Pull Pity",
+      "text": "Dishes roll 1–5★ and a Gacha tier based on cleanliness, flavor & seasonings ($(#FF69B4)hard pity guarantees SSR/UR on pull 8$()):$(li)$(thing)R / SR$(): 0–1 random traits$(li)$(#FF69B4)SSR$(): 2 traits + bonus 1 Gel & 5 Gold Nuggets$(li)$(#FFD700)UR$(): 3 traits + bonus 1 Egg & 2 Gold Ingots + 20m super buffs$(li)$(4)CURSED$(): from rot/dirty wilds — 8s Nausea for 8m Strength III & Resistance! (12 unique traits to discover!)"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:maggot_feast_platter",
+      "text": "$(item)Deluxe Maggot Feast Platter$() — placeable tabletop feast with $(#FF69B4)4 servings$() that friends can eat even at full hunger!$(br2)Each serving triggers an independent live Gacha roll & traits with long Regen, Absorption, Strength & Warm Belly. Right-click the empty platter to recover the bowl."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:maggot_cooking_pot",
+      "recipe2": "justarod:maggot_feast_platter"
+    }
+  ]
+}

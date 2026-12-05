@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "incubating=false": {
+      "model": "justarod:block/maggot_incubator"
+    },
+    "incubating=true": {
+      "model": "justarod:block/maggot_incubator_active"
+    }
+  }
+}

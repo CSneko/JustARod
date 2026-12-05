@@ -185,6 +185,10 @@ public final class AscarisClientState {
                     bodyWarmthLastMode = bodyWarmthMode;
                 }
             }
+            case AscarisVisualEventPayload.EVENT_ENTRY_ANIM_SYNC ->
+                    org.cneko.justarod.client.event.BodyEntryClientAnimation.handleSync(p.entityId(), p.param(), p.value());
+            case AscarisVisualEventPayload.EVENT_ENTRY_VISITOR_SYNC ->
+                    org.cneko.justarod.client.event.BodyEntryClientAnimation.handleVisitorSync(p.entityId(), p.param(), p.value());
             case AscarisVisualEventPayload.EVENT_PHYSIOLOGY_SYNC -> {
                 if (p.entityId() < 0) {
                     physActive = false;
@@ -226,6 +230,9 @@ public final class AscarisClientState {
         if (expulsionTicks > 0) expulsionTicks--;
         if (tightenPulseTicks > 0) tightenPulseTicks--;
         if (manualLookCooldown > 0) manualLookCooldown--;
+
+        // 体内 3D 进入演出期间平滑驱动本地访客位置与视角（零抖动）
+        org.cneko.justarod.client.event.BodyEntryClientAnimation.tickLocalVisitor(mc);
 
         // 0. 体内暖桃色体温呼吸微晕平滑淡入/淡出
         boolean insideBodyDim = mc.level.dimension().equals(BodyWorld.DIMENSION);
@@ -438,6 +445,7 @@ public final class AscarisClientState {
         neuralLastYaw = Float.NaN;
         neuralLastPitch = Float.NaN;
         prevNeuralJump = false;
+        org.cneko.justarod.client.event.BodyEntryClientAnimation.clear();
         clearWrapSmooth();
     }
 

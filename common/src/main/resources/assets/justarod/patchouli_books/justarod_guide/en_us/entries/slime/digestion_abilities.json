@@ -1,0 +1,23 @@
+{
+  "name": "Digestion & Absorbed Abilities",
+  "category": "justarod:slime",
+  "icon": "justarod:decompose_catalyst",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "justarod:decompose_catalyst",
+      "text": "$(item)Decomposition Catalyst$() starts the slime's digestion queue (4s/step; excess heal fuels growth; saves drops & XP; pauses at low HP):$(li)$(thing)Catalyst$(): feed a catalyst to digest a batch of items & prey$(li)$(thing)Auto prey$(): digests living prey automatically; items still need a catalyst"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Absorbed Abilities (V Key)",
+      "text": "Digesting special mobs grants a persistent ability (press $(#FF69B4)V$() while driving, or AI uses it automatically; 30s cooldown):$(li)$(thing)Creeper → Explosive Gel$(): 2s fuse blast that spares the slime, riders and owner (no block griefing by default)$(li)$(thing)Enderman → Teleport Hunt$(): blinks next to prey within 16 blocks and gulps it$(li)$(thing)Shulker → Levitation Pulse$(): lifts enemies within 6 blocks overhead, then batch-swallows them!"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "justarod:decompose_catalyst",
+      "text": "Shapeless: Magma Cream + Potion + Golden Apple."
+    }
+  ]
+}

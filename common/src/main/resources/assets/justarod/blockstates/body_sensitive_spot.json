@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "arousal=0": {
+      "model": "justarod:block/body_sensitive_spot_0"
+    },
+    "arousal=1": {
+      "model": "justarod:block/body_sensitive_spot_1"
+    },
+    "arousal=2": {
+      "model": "justarod:block/body_sensitive_spot_2"
+    },
+    "arousal=3": {
+      "model": "justarod:block/body_sensitive_spot_3"
+    }
+  }
+}

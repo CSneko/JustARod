@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CGC",
+    "GNG",
+    "RBR"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass",
+    "N": "justarod:maggot_nutrient_gel",
+    "R": "minecraft:redstone",
+    "B": "minecraft:copper_block"
+  },
+  "result": {
+    "id": "justarod:maggot_thermo_reactor",
+    "count": 1
+  }
+}

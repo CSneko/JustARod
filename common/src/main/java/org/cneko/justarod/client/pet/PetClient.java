@@ -40,12 +40,14 @@ public final class PetClient {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ensureWorld(client);
             if (client.player == null || client.level == null) return;
-            while (JRKeyBindings.PET_CANCEL_KEY.consumeClick()) cancel();
+            View v = VIEWS.get(client.player.getId());
+            if (v != null && (v.mode != 0 || v.gazeTicks > 0)) {
+                while (JRKeyBindings.PET_CANCEL_KEY.consumeClick()) cancel();
+            }
             while (JRKeyBindings.PET_MENU_KEY.consumeClick()) {
                 int id = client.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit ? hit.getEntity().getId() : -1;
                 send(new PetActionPayload(PetActionPayload.OPEN, id, PetActionPayload.NONE));
             }
-            View v = VIEWS.get(client.player.getId());
             if (v == null || v.gazeTicks <= 0) return;
             var p = client.player;
             if (client.screen != null || !JRConfig.isPetCameraMotion() || !p.isAlive()

@@ -32,7 +32,13 @@ public final class BodyRegionData extends SavedData {
     private final Map<UUID, Long> owners = new HashMap<>();
     private final Map<UUID, Visit> visitors = new HashMap<>();
     private final Set<Long> initialized = new HashSet<>();
+    private final Set<Long> playerAnatomies = new HashSet<>();
+    private final Set<Long> playerIntestines = new HashSet<>();
+    private final Set<Long> verticalPlayerAnatomies = new HashSet<>();
+    private final Set<Long> expandedPlayerAnatomies = new HashSet<>();
+    private final Set<Long> playerReproductive = new HashSet<>();
     private final Map<Long, AscarisPhysiologyState> physiologies = new HashMap<>();
+    final PlayerBodyDigestion playerDigestion = new PlayerBodyDigestion();
 
     public static BodyRegionData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(TYPE);
@@ -49,7 +55,14 @@ public final class BodyRegionData extends SavedData {
         long fresh = allocate(owner);
         if (former != null) {
             initialized.remove(former);
+            playerAnatomies.remove(former);
+            playerIntestines.remove(former);
+            verticalPlayerAnatomies.remove(former);
+            expandedPlayerAnatomies.remove(former);
+            playerReproductive.remove(former);
+            PlayerBodyUterusTick.clearSlot(former);
             physiologies.remove(former);
+            playerDigestion.clear(former);
         }
         return fresh;
     }
@@ -104,6 +117,48 @@ public final class BodyRegionData extends SavedData {
 
     public void markInitialized(long slot) {
         if (initialized.add(slot)) setDirty();
+    }
+
+    boolean hasPlayerAnatomy(long slot) {
+        return playerAnatomies.contains(slot);
+    }
+
+    void markPlayerAnatomy(long slot) {
+        if (playerAnatomies.add(slot)) setDirty();
+    }
+
+    boolean hasPlayerIntestines(long slot) {
+        return playerIntestines.contains(slot);
+    }
+
+    void markPlayerIntestines(long slot) {
+        if (playerIntestines.add(slot)) setDirty();
+    }
+
+    boolean hasVerticalPlayerAnatomy(long slot) {
+        return verticalPlayerAnatomies.contains(slot);
+    }
+
+    void markVerticalPlayerAnatomy(long slot) {
+        if (verticalPlayerAnatomies.add(slot)) setDirty();
+    }
+
+    PlayerBodyAnatomy.Layout playerLayout(long slot) {
+        if (expandedPlayerAnatomies.contains(slot)) return PlayerBodyAnatomy.Layout.EXPANDED;
+        return hasVerticalPlayerAnatomy(slot) ? PlayerBodyAnatomy.Layout.VERTICAL : PlayerBodyAnatomy.Layout.FLAT;
+    }
+
+    void markExpandedPlayerAnatomy(long slot) {
+        markVerticalPlayerAnatomy(slot);
+        if (expandedPlayerAnatomies.add(slot)) setDirty();
+    }
+
+    boolean hasPlayerReproductive(long slot) {
+        return playerReproductive.contains(slot);
+    }
+
+    void markPlayerReproductive(long slot) {
+        if (playerReproductive.add(slot)) setDirty();
     }
 
     public static int centerX(long slot) {
@@ -175,6 +230,21 @@ public final class BodyRegionData extends SavedData {
         tag.getLongArray("initialized").ifPresent(slots -> {
             for (long slot : slots) if (slot >= 0 && slot < CAPACITY) data.initialized.add(slot);
         });
+        tag.getLongArray("player_anatomies").ifPresent(slots -> {
+            for (long slot : slots) if (data.isInitialized(slot)) data.playerAnatomies.add(slot);
+        });
+        tag.getLongArray("player_intestines").ifPresent(slots -> {
+            for (long slot : slots) if (data.hasPlayerAnatomy(slot)) data.playerIntestines.add(slot);
+        });
+        tag.getLongArray("vertical_player_anatomies").ifPresent(slots -> {
+            for (long slot : slots) if (data.hasPlayerAnatomy(slot)) data.verticalPlayerAnatomies.add(slot);
+        });
+        tag.getLongArray("expanded_player_anatomies").ifPresent(slots -> {
+            for (long slot : slots) if (data.hasVerticalPlayerAnatomy(slot)) data.expandedPlayerAnatomies.add(slot);
+        });
+        tag.getLongArray("player_reproductive").ifPresent(slots -> {
+            for (long slot : slots) if (data.isInitialized(slot)) data.playerReproductive.add(slot);
+        });
         for (var entry : tag.getListOrEmpty("physiologies")) {
             if (!(entry instanceof CompoundTag pt)) continue;
             long slot = pt.getLongOr("slot", -1L);
@@ -218,6 +288,11 @@ public final class BodyRegionData extends SavedData {
         });
         tag.put("visitors", visitorList);
         tag.putLongArray("initialized", initialized.stream().mapToLong(Long::longValue).toArray());
+        tag.putLongArray("player_anatomies", playerAnatomies.stream().mapToLong(Long::longValue).toArray());
+        tag.putLongArray("player_intestines", playerIntestines.stream().mapToLong(Long::longValue).toArray());
+        tag.putLongArray("vertical_player_anatomies", verticalPlayerAnatomies.stream().mapToLong(Long::longValue).toArray());
+        tag.putLongArray("expanded_player_anatomies", expandedPlayerAnatomies.stream().mapToLong(Long::longValue).toArray());
+        tag.putLongArray("player_reproductive", playerReproductive.stream().mapToLong(Long::longValue).toArray());
         ListTag physList = new ListTag();
         physiologies.forEach((slot, phys) -> {
             CompoundTag entry = new CompoundTag();

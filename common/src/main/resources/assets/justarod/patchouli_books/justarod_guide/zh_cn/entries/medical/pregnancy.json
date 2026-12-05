@@ -12,7 +12,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:sperm_retrieval_device",
-      "text": "$(item)取精器$() 与 $(item)冰冻取精器$() —— 采集并保存样本，供日后的人工授精使用。冰冻款支持长期保存~"
+      "text": "$(item)取精器$()（保质期 5 分钟）与 $(item)冰冻取精器$()（保质期 $(#FF69B4)30 分钟$()）—— 采集并保存样本供人工授精使用。冰冻款在采集、注入或饮用时会附带 10 秒寒冷减速与挖掘疲劳~"
     },
     {
       "type": "patchouli:spotlight",
@@ -22,7 +22,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:cloner_device",
-      "text": "$(item)克隆器$() 与 $(item)孤雌生殖催化剂$() —— 不需要另一半也能孕育后代的高科技：一个负责克隆，一个催化孤雌生殖。$(br2)$5生命的奇迹，科学的力量！$()"
+      "text": "$(item)克隆器$() 与 $(item)孤雌生殖催化剂$() —— 不需要另一半也能孕育后代！克隆器可打上$(l:medical/enchantments)精细$()附魔提高成功率（每级 +20%，5 级必成）；孤雌催化剂可打上$(l:medical/enchantments)减数分裂$()附魔为后代引入随机属性变异！"
     }
   ]
 }

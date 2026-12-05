@@ -1,0 +1,23 @@
+{
+  "name": "Body Disassembly & Parts",
+  "category": "justarod:body",
+  "icon": "justarod:detached_head",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Seven Detachable Parts",
+      "text": "Press $(#FF69B4)H$() to open the Body Parts menu (or $(#FF69B4)Y$() to pop off your head) and detach 7 parts: $(#FF69B4)Head, Left/Right Hand, Left/Right Leg, Left/Right Eye$()!$(br2)$(li)Right-click a block to place a part; sneak + empty-hand right-click to pick it up$(li)$(thing)Sneak + right-click$() your part item, sneak + left-click the placed part, or click Attach in the H menu to reattach (friends can right-click you with it too)$(li)Death or $(thing)/jarbody reset$() restores your whole body."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Missing-Part Effects",
+      "text": "Missing parts come with real drawbacks:$(li)$(thing)Missing Arm(s)$(): cannot use items, mine or attack with that hand (you can still reattach via the H menu)$(li)$(thing)Missing 1 Leg$(): -35% speed with a limping tilt$(li)$(thing)Missing Both Legs$(): -75% speed, forced crawl, no jumping or sprinting$(li)$(thing)Missing 1 Eye$(): 25% of that side blacks out$(li)$(thing)Missing Both Eyes$(): total darkness — press H to view through a detached eye!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Helper Parts & Moods",
+      "text": "Placed parts have a mind of their own!$(li)$(thing)Arms (3×3 Miner)$(): hand it a tool, look at a block within 8 blocks, and click Mine in H menu (or $(thing)/jarbody mine$()) — it hops over, mines 3×3 and sends drops to your inventory!$(li)$(thing)Legs (Courier)$(): right-click with items and it hops back to deliver them to you$(li)$(thing)Moods$(): tired parts go on strike or flee! Left-click to catch and calm them, or toggle Moods / click Recall in the H menu."
+    }
+  ]
+}

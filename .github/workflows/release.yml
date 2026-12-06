@@ -1,0 +1,70 @@
+name: Release Build & JiJ Bundles
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing GitHub Release tag to build & upload assets to (e.g. V1.5.3)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine target tag
+        id: meta
+        env:
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${EVENT_TAG:-$INPUT_TAG}"
+          if [ -z "$TAG" ]; then
+            echo "No release tag specified" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.tag }}
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build standard Fabric & NeoForge JARs
+        run: |
+          chmod +x gradlew
+          ./gradlew :fabric:shadowJar :neoforge:shadowJar --no-daemon
+
+      - name: Build Modrinth JiJ bundled JARs
+        run: |
+          python3 scripts/bundle_jij.py \
+            --out-dir build/release-bundles \
+            --manifest-md build/release-bundles/bundle-manifest.md
+          cat build/release-bundles/bundle-manifest.md
+
+      - name: Upload standard & JiJ bundled JARs to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          MOD_VER=$(grep '^mod_version=' gradle.properties | cut -d'=' -f2 | tr -d '[:space:]')
+          gh release upload "$TAG" \
+            "fabric/build/libs/JustARod-fabric-${MOD_VER}.jar" \
+            "neoforge/build/libs/JustARod-neoforge-${MOD_VER}.jar" \
+            "build/release-bundles/JustARod-fabric-${MOD_VER}-bundled.jar" \
+            "build/release-bundles/JustARod-neoforge-${MOD_VER}-bundled.jar" \
+            --clobber

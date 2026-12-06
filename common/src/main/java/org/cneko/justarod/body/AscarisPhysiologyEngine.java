@@ -1140,11 +1140,17 @@ public final class AscarisPhysiologyEngine {
         Pregnant p = (Pregnant) (Object) host;
         int ticks = visitor.tickCount;
         boolean inReproductive = PlayerBodyReproductive.isInReproductiveRegion(visit.slot(), visitor.getX(), visitor.getZ());
+        boolean inRespiratory = PlayerBodyLungs.isInRespiratoryRegion(visit.slot(), visitor.getX(), visitor.getZ());
+        boolean inBladder = PlayerBodyBladder.isInBladderRegion(visit.slot(), visitor.getX(), visitor.getZ());
 
-        // 1. 每秒更新宿主实时生理监护 ActionBar（生殖道区域使用专属盆腔分区监护条）
+        // 1. 每秒更新宿主实时生理监护 ActionBar（生殖道、呼吸系统与膀胱各自使用专属分区监护条）
         if (ticks % 20 == 0) {
             if (inReproductive) {
                 visitor.sendOverlayMessage(PlayerBodyUterusTick.buildActionBar(visitor, host, visit.slot()));
+            } else if (inRespiratory) {
+                visitor.sendOverlayMessage(PlayerBodyLungsTick.buildActionBar(visitor, host, visit.slot()));
+            } else if (inBladder) {
+                visitor.sendOverlayMessage(PlayerBodyBladderTick.buildActionBar(visitor, host, visit.slot()));
             } else {
                 StringBuilder sb = new StringBuilder("§d[").append(host.getName().getString()).append(" 体内生理] ");
                 if (p.isPregnant()) {
@@ -1167,12 +1173,12 @@ public final class AscarisPhysiologyEngine {
             }
         }
 
-        // 2. 宿主生理体征的环境物理反应（生殖道内由 PlayerBodyUterusTick 播放专属 ASMR 声景，不再叠加监守者心跳）
-        if (!inReproductive && ticks % 70 == 0) {
+        // 2. 宿主生理体征的环境物理反应（生殖道、呼吸系统与膀胱各自播放专属声景，不再叠加监守者心跳）
+        if (!inReproductive && !inRespiratory && !inBladder && ticks % 70 == 0) {
             bodyLevel.playSound(null, visitor.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT,
                     p.getFatigue() > 12000 ? 0.5f : 0.3f, p.isPregnant() ? 1.08f : 0.96f);
         }
-        if (ticks % 30 == 0) {
+        if (!inRespiratory && !inBladder && ticks % 30 == 0) {
             if (p.isUterineCold()) {
                 bodyLevel.sendParticles(ParticleTypes.SNOWFLAKE,
                         visitor.getX() + (visitor.getRandom().nextDouble() - 0.5) * 5.0,
@@ -1188,8 +1194,8 @@ public final class AscarisPhysiologyEngine {
                         5, 0.5, 0.3, 0.5, 0.02);
             }
         }
-        // 孕期柔和胎动微推 / 经期与高排泄压蠕动推力
-        if (ticks % 120 == 0 && !visitor.isShiftKeyDown()) {
+        // 孕期柔和胎动微推 / 经期与高排泄压蠕动推力（胸腔呼吸区与膀胱区不叠加腹腔肠压推力）
+        if (!inRespiratory && !inBladder && ticks % 120 == 0 && !visitor.isShiftKeyDown()) {
             if (p.isPregnant()) {
                 visitor.push(0.0, 0.14, 0.0);
                 visitor.hurtMarked = true;

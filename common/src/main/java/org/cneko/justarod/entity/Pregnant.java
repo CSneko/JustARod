@@ -2138,7 +2138,10 @@ public interface Pregnant{
                         0, false, false, true
                 ));
 
-                // 排空膀胱
+                // 排空膀胱并联动体内维度触发强力失禁冲刷！
+                if (pregnant instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    org.cneko.justarod.body.BodyWorld.onHostUrinationStart(sp, urination, true);
+                }
                 pregnant.setUrination(0);
             }
         }

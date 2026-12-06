@@ -28,18 +28,20 @@ public final class BodyEntryScreen extends Screen {
     @Override
     protected void init() {
         int left = width / 2 - 100;
-        int top = height / 2 - (allowGrab ? 68 : 55);
+        int top = height / 2 - (allowGrab ? 80 : 55);
         addRenderableWidget(Button.builder(Component.translatable("body.entry.mouth"), b -> choose(BodyWorld.MOUTH))
                 .bounds(left, top, 200, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("body.entry.vagina"), b -> choose(BodyWorld.VAGINA))
-                .bounds(left, top + 26, 200, 20).build());
+                .bounds(left, top + 24, 200, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("body.entry.anus"), b -> choose(BodyWorld.ANUS))
-                .bounds(left, top + 52, 200, 20).build());
-        int cancelY = top + 84;
+                .bounds(left, top + 48, 200, 20).build());
+        int cancelY = top + 80;
         if (allowGrab) {
+            addRenderableWidget(Button.builder(Component.translatable("body.entry.urethra"), b -> choose(BodyWorld.URETHRA))
+                    .bounds(left, top + 72, 200, 20).build());
             addRenderableWidget(Button.builder(Component.translatable("body.entry.grab"), b -> choose(BodyWorld.GRAB_VAGINA))
-                    .bounds(left, top + 80, 200, 20).build());
-            cancelY = top + 110;
+                    .bounds(left, top + 96, 200, 20).build());
+            cancelY = top + 124;
         }
         addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), b -> onClose())
                 .bounds(left, cancelY, 200, 20).build());
@@ -54,6 +56,6 @@ public final class BodyEntryScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         super.extractRenderState(graphics, mouseX, mouseY, delta);
         graphics.centeredText(font, Component.translatable("body.entry.prompt", hostName), width / 2,
-                height / 2 - 85, 0xFFFFFFFF);
+                height / 2 - (allowGrab ? 96 : 85), 0xFFFFFFFF);
     }
 }

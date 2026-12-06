@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=z,open=false": {
+      "model": "justarod:block/body_urethral_sphincter"
+    },
+    "axis=z,open=true": {
+      "model": "justarod:block/body_urethral_sphincter_open"
+    },
+    "axis=x,open=false": {
+      "model": "justarod:block/body_urethral_sphincter",
+      "y": 90
+    },
+    "axis=x,open=true": {
+      "model": "justarod:block/body_urethral_sphincter_open",
+      "y": 90
+    }
+  }
+}

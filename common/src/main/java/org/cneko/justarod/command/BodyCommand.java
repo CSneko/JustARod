@@ -50,6 +50,22 @@ public final class BodyCommand {
                 }))
                 .then(Commands.literal("belly").executes(context ->
                         BodyWorld.inspectHostBelly(context.getSource().getPlayerOrException())))
+                .then(Commands.literal("cough").executes(context -> {
+                    ServerPlayer host = context.getSource().getPlayerOrException();
+                    int count = BodyWorld.triggerHostCough(host);
+                    if (count == 0) {
+                        context.getSource().sendSuccess(() -> Component.translatable("body.cough.none"), false);
+                    }
+                    return count;
+                }))
+                .then(Commands.literal("breath").executes(context ->
+                        BodyWorld.inspectHostBreath(context.getSource().getPlayerOrException())))
+                .then(Commands.literal("pee").executes(context -> {
+                    ServerPlayer host = context.getSource().getPlayerOrException();
+                    return BodyWorld.triggerHostPee(host) ? 1 : 0;
+                }))
+                .then(Commands.literal("bladder").executes(context ->
+                        BodyWorld.inspectHostBladder(context.getSource().getPlayerOrException())))
                 .then(Commands.literal("peek").executes(context ->
                         org.cneko.justarod.body.PlayerWombPeekController.togglePeek(context.getSource().getPlayerOrException()) ? 1 : 0))
                 .then(Commands.literal("bless").executes(context ->

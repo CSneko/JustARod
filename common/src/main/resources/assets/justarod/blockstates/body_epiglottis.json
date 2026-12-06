@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=z,open=false": {
+      "model": "justarod:block/body_epiglottis"
+    },
+    "axis=z,open=true": {
+      "model": "justarod:block/body_epiglottis_open"
+    },
+    "axis=x,open=false": {
+      "model": "justarod:block/body_epiglottis",
+      "y": 90
+    },
+    "axis=x,open=true": {
+      "model": "justarod:block/body_epiglottis_open",
+      "y": 90
+    }
+  }
+}

@@ -24,18 +24,29 @@ import org.cneko.justarod.block.ascaris.AscarisNerveCordBlock;
 import org.cneko.justarod.block.ascaris.AscarisPseudocoelomMembraneBlock;
 import org.cneko.justarod.block.ascaris.AscarisTissueBlock;
 import org.cneko.justarod.block.ascaris.AscarisWarmCushionBlock;
+import org.cneko.justarod.block.body.AlveolarMembraneBlock;
+import org.cneko.justarod.block.body.CapillaryNetworkBlock;
 import org.cneko.justarod.block.body.CervixBlock;
+import org.cneko.justarod.block.body.DetrusorMuscleBlock;
+import org.cneko.justarod.block.body.DiaphragmBlock;
 import org.cneko.justarod.block.body.DigestiveFluid;
 import org.cneko.justarod.block.body.DigestiveFluidBlock;
 import org.cneko.justarod.block.body.ElasticMucosaBlock;
+import org.cneko.justarod.block.body.ElasticUrotheliumBlock;
 import org.cneko.justarod.block.body.EndometriumBlock;
+import org.cneko.justarod.block.body.EpiglottisBlock;
 import org.cneko.justarod.block.body.OvarianTissueBlock;
 import org.cneko.justarod.block.body.RectalValveBlock;
+import org.cneko.justarod.block.body.RespiratoryCiliaBlock;
 import org.cneko.justarod.block.body.PylorusBlock;
 import org.cneko.justarod.block.body.SecretionGlandBlock;
 import org.cneko.justarod.block.body.SensitiveSpotBlock;
+import org.cneko.justarod.block.body.UreterOrificeBlock;
+import org.cneko.justarod.block.body.UrethralSphincterBlock;
+import org.cneko.justarod.block.body.UrethralValveBlock;
 import org.cneko.justarod.block.body.VaginalMucosaBlock;
 import org.cneko.justarod.block.body.VaginalValveBlock;
+import org.cneko.justarod.block.body.VocalCordBlock;
 
 public class JRBlocks {
     // 没吃过，但感觉不好吃
@@ -118,6 +129,76 @@ public class JRBlocks {
             "body_vaginal_valve", false);
     public static final Block BODY_VAGINAL_FLUID = digestiveFluid("vaginal_fluid", DigestiveFluid.VAGINAL_FLUID);
     public static final Block BODY_AMNIOTIC_FLUID = digestiveFluid("amniotic_fluid", DigestiveFluid.AMNIOTIC_FLUID);
+
+    // ===== 玩家体内呼吸道与双肺解剖组织方块 =====
+    /** 会厌软骨动态闸门：常态开放呼吸，宿主进食吞咽时反射性盖合防误吸 */
+    public static final Block BODY_EPIGLOTTIS = register(
+            new EpiglottisBlock(JRIds.blockProps("body_epiglottis").mapColor(MapColor.COLOR_PINK)
+                    .noOcclusion().noLootTable().lightLevel(state -> 6).strength(1.2f).sound(SoundType.SHROOMLIGHT)),
+            "body_epiglottis", false);
+    /** 气管透明软骨环（C 形透明软骨支撑环） */
+    public static final Block BODY_TRACHEAL_CARTILAGE = register(
+            new Block(JRIds.blockProps("body_tracheal_cartilage").mapColor(MapColor.QUARTZ)
+                    .strength(1.2f, 3.0f).sound(SoundType.BONE_BLOCK)),
+            "body_tracheal_cartilage", true);
+    /** 支气管黏膜组织 */
+    public static final Block BODY_BRONCHIAL_MUCOSA = playerTissue("body_bronchial_mucosa", MapColor.COLOR_PINK, 0);
+    /** 喉部真声带韧带：轻拨可振动发声共鸣 */
+    public static final Block BODY_VOCAL_CORD = register(
+            new VocalCordBlock(JRIds.blockProps("body_vocal_cord").mapColor(MapColor.TERRACOTTA_PINK)
+                    .strength(0.9f, 2.0f).sound(SoundType.SHROOMLIGHT)
+                    .lightLevel(state -> state.getValue(VocalCordBlock.VIBRATING) ? 11 : 5)),
+            "body_vocal_cord", true);
+    /** 呼吸道假复层纤毛柱状上皮（黏液纤毛清除梯） */
+    public static final Block BODY_RESPIRATORY_CILIA = register(
+            new RespiratoryCiliaBlock(JRIds.blockProps("body_respiratory_cilia").mapColor(MapColor.TERRACOTTA_PINK)
+                    .strength(0.8f, 2.0f).sound(SoundType.SHROOMLIGHT).lightLevel(state -> 3)),
+            "body_respiratory_cilia", true);
+    /** 肺泡上皮膜（表面活性物质弹性软膜，减免 75% 摔落伤） */
+    public static final Block BODY_ALVEOLAR_MEMBRANE = register(
+            new AlveolarMembraneBlock(JRIds.blockProps("body_alveolar_membrane").mapColor(MapColor.COLOR_PINK)
+                    .strength(0.75f, 1.8f).sound(SoundType.FROGLIGHT).lightLevel(state -> 6)),
+            "body_alveolar_membrane", true);
+    /** 肺泡毛细血管网（0..3 实时血氧饱和度：暗紫脱氧 → 鲜红动脉化） */
+    public static final Block BODY_CAPILLARY_NETWORK = register(
+            new CapillaryNetworkBlock(JRIds.blockProps("body_capillary_network").mapColor(MapColor.COLOR_RED)
+                    .strength(0.85f, 2.0f).sound(SoundType.FROGLIGHT)
+                    .lightLevel(state -> 3 + state.getValue(CapillaryNetworkBlock.OXYGENATED) * 2 + (state.getValue(CapillaryNetworkBlock.OXYGENATED) == 3 ? 1 : 0))),
+            "body_capillary_network", true);
+    /** 膈肌穹窿组织（主要呼吸肌，轻挠/重踏触发打嗝反射） */
+    public static final Block BODY_DIAPHRAGM = register(
+            new DiaphragmBlock(JRIds.blockProps("body_diaphragm").mapColor(MapColor.CRIMSON_NYLIUM)
+                    .strength(1.0f, 2.5f).sound(SoundType.SHROOMLIGHT).lightLevel(state -> 2)),
+            "body_diaphragm", true);
+
+    // ===== 玩家体内泌尿道与膀胱解剖组织方块 =====
+    /** 膀胱逼尿肌与膀胱三角组织（普通右键安抚，潜行右键触发牵张排尿反射） */
+    public static final Block BODY_DETRUSOR_MUSCLE = register(
+            new DetrusorMuscleBlock(JRIds.blockProps("body_detrusor_muscle").mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(0.95f, 2.2f).sound(SoundType.SHROOMLIGHT).lightLevel(state -> 3)),
+            "body_detrusor_muscle", true);
+    /** 弹性移行上皮皱襞（0..4 档随充盈舒展平坦、随逼尿肌收缩波挤压折叠） */
+    public static final Block BODY_ELASTIC_UROTHELIUM = register(
+            new ElasticUrotheliumBlock(elasticTissueProps("body_elastic_urothelium", MapColor.TERRACOTTA_PINK, 2)),
+            "body_elastic_urothelium", false);
+    /** 输尿管膀胱入口（节律性喷射新鲜尿液细流，发光指示肾脏产尿） */
+    public static final Block BODY_URETER_ORIFICE = register(
+            new UreterOrificeBlock(JRIds.blockProps("body_ureter_orifice").mapColor(MapColor.GOLD)
+                    .strength(0.9f, 2.0f).sound(SoundType.FROGLIGHT)
+                    .lightLevel(state -> state.getValue(UreterOrificeBlock.ACTIVE) ? 13 : 6)),
+            "body_ureter_orifice", true);
+    /** 膀胱颈尿道内括约肌（储尿紧闭、排尿协同大开） */
+    public static final Block BODY_URETHRAL_SPHINCTER = register(
+            new UrethralSphincterBlock(JRIds.blockProps("body_urethral_sphincter").mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .noOcclusion().noLootTable().lightLevel(state -> 7).strength(1.2f).sound(SoundType.SHROOMLIGHT)),
+            "body_urethral_sphincter", false);
+    /** 尿道外口发光括约肌（空手右键自然滑出） */
+    public static final Block BODY_URETHRAL_VALVE = register(
+            new UrethralValveBlock(JRIds.blockProps("body_urethral_valve").mapColor(MapColor.GOLD)
+                    .lightLevel(state -> 12).strength(1.2f).sound(SoundType.SHROOMLIGHT)),
+            "body_urethral_valve", false);
+    /** 真实流体尿液（具备原版水下游泳浮力与朝向尿道外口的真实流速） */
+    public static final Block BODY_URINE = digestiveFluid("urine", DigestiveFluid.URINE);
 
     // ===== 粉白蛔虫娘体内真实解剖自定义组织方块（可采集带走且具生物功能） =====
 

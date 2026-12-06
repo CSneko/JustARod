@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "oxygenated=0": {
+      "model": "justarod:block/body_capillary_network_0"
+    },
+    "oxygenated=1": {
+      "model": "justarod:block/body_capillary_network_1"
+    },
+    "oxygenated=2": {
+      "model": "justarod:block/body_capillary_network_2"
+    },
+    "oxygenated=3": {
+      "model": "justarod:block/body_capillary_network_3"
+    }
+  }
+}

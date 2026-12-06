@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "justarod:block/body_ureter_orifice_idle"
+    },
+    "active=true": {
+      "model": "justarod:block/body_ureter_orifice_active"
+    }
+  }
+}

@@ -36,6 +36,7 @@ public class JustarodClient {
         registerDigestiveFluid(DigestiveFluid.INTESTINAL_FLUID, "intestinal_fluid");
         registerDigestiveFluid(DigestiveFluid.VAGINAL_FLUID, "vaginal_fluid");
         registerDigestiveFluid(DigestiveFluid.AMNIOTIC_FLUID, "amniotic_fluid");
+        registerDigestiveFluid(DigestiveFluid.URINE, "urine");
         EntityRendererRegistry.register(JREntities.DETACHED_PART, org.cneko.justarod.client.disassembly.DetachedPartRenderer::new);
         EntityRendererRegistry.register(JREntities.PET_OWNER_NEKO, org.cneko.justarod.client.pet.PetOwnerNekoRenderer::new);
         EntityRendererRegistry.register(JREntities.SEEEEEX_NEKO, NekoRenderer::new);

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "vibrating=false": {
+      "model": "justarod:block/body_vocal_cord"
+    },
+    "vibrating=true": {
+      "model": "justarod:block/body_vocal_cord_vibrating"
+    }
+  }
+}

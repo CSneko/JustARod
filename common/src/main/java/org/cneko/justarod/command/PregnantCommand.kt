@@ -300,7 +300,11 @@ class PregnantCommand {
             cmd.then(literal("release").executes { ctx ->
                 run(ctx, null) { p, s ->
                     if (p.urination > 20 * 60 * 10) {
+                        val prevUrine = p.urination
                         p.urination = 0
+                        if (s is net.minecraft.server.level.ServerPlayer) {
+                            org.cneko.justarod.body.BodyWorld.onHostUrinationStart(s, prevUrine, false)
+                        }
                         (s as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("你排尿了，感觉一身轻！"))
                     } else {
                         (s as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("你目前无需排尿"))

@@ -47,7 +47,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class BodyWorld {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION,
             Identifier.fromNamespaceAndPath("justarod", "inside_body"));
-    public static final int MOUTH = 0, VAGINA = 1, ANUS = 2, ANYWHERE = 3, GRAB_VAGINA = 4;
+    public static final int MOUTH = 0, VAGINA = 1, ANUS = 2, ANYWHERE = 3, GRAB_VAGINA = 4, URETHRA = 5;
     public static final int FLOOR_Y = 80;
     /** 病娇模式下阻拦自愿离开的执念阈值：需先安抚至低于此值，口腔/肛门出口才会重新松开。 */
     public static final int YANDERE_LOCK_OBSESSION = 50;
@@ -156,6 +156,8 @@ public final class BodyWorld {
         data.removeVisit(player.getUUID());
         AscarisBodyInteractions.clearPlayerState(player.getUUID());
         PlayerBodyUterusTick.clearVisitor(player.getUUID(), server.getLevel(DIMENSION));
+        PlayerBodyLungsTick.clearVisitor(player.getUUID());
+        PlayerBodyBladderTick.clearVisitor(player.getUUID());
         ServerPlayNetworking.send(player, new AscarisVisualEventPayload(
                 AscarisVisualEventPayload.EVENT_BODY_WARMTH, player.getId(), 0, 0));
         AscarisPhysiologyEngine.clearClientPhysiology(player);
@@ -283,7 +285,7 @@ public final class BodyWorld {
                 || visitor.distanceToSqr(host) > 25 || visitor.isPassenger()) {
             return fail(visitor, "body.unavailable");
         }
-        if (route < MOUTH || route > ANYWHERE) return false;
+        if (route < MOUTH || route > URETHRA || route == GRAB_VAGINA) return false;
         Pregnant hostPregnant = (Pregnant) (Object) host;
         if (route == VAGINA) {
             if (!hostPregnant.isFemale()) return fail(visitor, "body.unavailable");
@@ -315,6 +317,13 @@ public final class BodyWorld {
             }
         }
         if (vertical && data.hasPlayerIntestines(slot)) PlayerBodyPylorus.install(body, slot, layout);
+        if (vertical && !data.hasPlayerLungs(slot)) {
+            if (PlayerBodyLungs.build(body, slot)) {
+                data.markPlayerLungs(slot);
+            } else {
+                visitor.sendSystemMessage(Component.translatable("body.player.lungs_obstructed"));
+            }
+        }
         if (route == VAGINA && !data.hasPlayerReproductive(slot)) {
             if (PlayerBodyReproductive.build(body, slot, hostPregnant)) {
                 data.markPlayerReproductive(slot);
@@ -324,6 +333,17 @@ public final class BodyWorld {
         } else if (route == VAGINA && data.hasPlayerReproductive(slot)) {
             PlayerBodyReproductive.ensureElasticAnatomyUpgraded(body, slot, hostPregnant);
             PlayerBodyReproductive.syncDynamicAnatomy(body, slot, hostPregnant);
+        }
+        if (route == URETHRA && !data.hasPlayerBladder(slot)) {
+            if (PlayerBodyBladder.build(body, slot, hostPregnant)) {
+                data.markPlayerBladder(slot);
+            } else {
+                visitor.sendSystemMessage(Component.translatable("body.player.bladder_obstructed"));
+            }
+        } else if (route == URETHRA && data.hasPlayerBladder(slot) && !PlayerBodyBladderTick.isVoiding(slot)) {
+            PlayerBodyBladder.ensureAirtightUpgraded(body, slot, hostPregnant);
+            int fill = PlayerBodyBladderTick.fillPercentFromHost(hostPregnant);
+            PlayerBodyBladder.syncBladderFluidLevel(body, slot, PlayerBodyBladderTick.fluidLayersForFill(fill), false, false);
         }
         int cx = BodyRegionData.centerX(slot);
         int cz = BodyRegionData.centerZ(slot);
@@ -335,21 +355,24 @@ public final class BodyWorld {
         boolean enterMouth = route == MOUTH && data.hasPlayerAnatomy(slot);
         boolean enterRectum = route == ANUS && data.hasPlayerIntestines(slot);
         boolean enterVagina = route == VAGINA && data.hasPlayerReproductive(slot);
+        boolean enterUrethra = route == URETHRA && data.hasPlayerBladder(slot);
         int dx = switch (route) {
             case MOUTH -> enterMouth ? PlayerBodyAnatomy.MOUTH_ENTRY_X : -18;
             case ANUS -> enterRectum ? PlayerBodyIntestines.RECTUM_X : vertical ? PlayerBodyAnatomy.STOMACH_ENTRY_X : 18;
             case VAGINA -> enterVagina ? PlayerBodyReproductive.ENTRY_X : vertical ? PlayerBodyAnatomy.STOMACH_ENTRY_X : 0;
+            case URETHRA -> enterUrethra ? PlayerBodyBladder.BASE_X : vertical ? PlayerBodyAnatomy.STOMACH_ENTRY_X : 0;
             default -> vertical ? PlayerBodyAnatomy.STOMACH_ENTRY_X : 0;
         };
         int dz = enterVagina ? PlayerBodyReproductive.ENTRY_Z
+                : enterUrethra ? PlayerBodyBladder.ENTRY_Z
                 : enterRectum ? PlayerBodyIntestines.rectum(layout).z0()
                 : !vertical && route == ANYWHERE ? 18 : 0;
         int y = FLOOR_Y + 1;
-        if (vertical && !enterRectum && !enterVagina) {
+        if (vertical && !enterRectum && !enterVagina && !enterUrethra) {
             y = enterMouth ? PlayerBodyAnatomy.MOUTH_FLOOR_Y + 1 : PlayerBodyAnatomy.STOMACH_ENTRY_Y;
         }
-        float yaw = enterVagina ? 0f : enterMouth ? -90 : enterRectum ? 180 : visitor.getYRot();
-        float pitch = enterVagina || enterMouth || enterRectum ? 0 : visitor.getXRot();
+        float yaw = (enterVagina || enterUrethra) ? 0f : enterMouth ? -90 : enterRectum ? 180 : visitor.getYRot();
+        float pitch = (enterVagina || enterUrethra || enterMouth || enterRectum) ? 0 : visitor.getXRot();
         boolean moved = visitor.teleportTo(body, cx + dx + 0.5, y, cz + dz + 0.5,
                 Set.of(), yaw, pitch, false);
         if (!moved) {
@@ -361,6 +384,9 @@ public final class BodyWorld {
         visitor.sendSystemMessage(Component.translatable("body.entered", host.getName()));
         if (enterMouth) visitor.sendSystemMessage(Component.translatable(
                 vertical ? "body.player.vertical_mouth_guide" : "body.player.mouth_guide"));
+        if (enterMouth && data.hasPlayerLungs(slot)) {
+            visitor.sendSystemMessage(Component.translatable("body.player.lungs_guide"));
+        }
         if (enterMouth && data.hasPlayerIntestines(slot)) {
             String guide = switch (layout) {
                 case EXPANDED -> "body.player.expanded_digestive_guide";
@@ -377,6 +403,13 @@ public final class BodyWorld {
             body.sendParticles(WARM_PEACH, visitor.getX(), visitor.getY() + 0.9, visitor.getZ(), 14, 0.4, 0.35, 0.4, 0.02);
             host.sendOverlayMessage(Component.literal(
                     "§d一阵温润滑入了你的产道……§f" + visitor.getName().getString() + " §d钻进你温暖的体内啦♡"));
+        }
+        if (enterUrethra) {
+            visitor.sendSystemMessage(Component.translatable("body.player.urethra_guide"));
+            body.playSound(null, visitor.blockPosition(), JRSounds.BODY_BLADDER_DRIP, SoundSource.AMBIENT, 0.7f, 1.0f);
+            body.sendParticles(WARM_PEACH, visitor.getX(), visitor.getY() + 0.9, visitor.getZ(), 12, 0.35, 0.3, 0.35, 0.02);
+            host.sendOverlayMessage(Component.literal(
+                    "§e一阵酥麻滑进了你的尿道……§f" + visitor.getName().getString() + " §e正顺着尿道前往你的膀胱！"));
         }
         Vec3 residentPosition = vertical
                 ? new Vec3(cx + PlayerBodyAnatomy.STOMACH_ENTRY_X + 0.5, PlayerBodyAnatomy.STOMACH_ENTRY_Y, cz + 1.5)
@@ -664,6 +697,8 @@ public final class BodyWorld {
         int regressionStage = PlayerBodyUterusTick.getRegressionStage(visitor.getUUID());
         AscarisBodyInteractions.clearPlayerState(visitor.getUUID());
         PlayerBodyUterusTick.clearVisitor(visitor.getUUID(), server.getLevel(DIMENSION));
+        PlayerBodyLungsTick.clearVisitor(visitor.getUUID());
+        PlayerBodyBladderTick.clearVisitor(visitor.getUUID());
 
         ServerLevel destination = null;
         double x = 0, y = 0, z = 0;
@@ -741,6 +776,8 @@ public final class BodyWorld {
         int regressionStage = PlayerBodyUterusTick.getRegressionStage(visitor.getUUID());
         AscarisBodyInteractions.clearPlayerState(visitor.getUUID());
         PlayerBodyUterusTick.clearVisitor(visitor.getUUID(), server.getLevel(DIMENSION));
+        PlayerBodyLungsTick.clearVisitor(visitor.getUUID());
+        PlayerBodyBladderTick.clearVisitor(visitor.getUUID());
 
         ServerLevel destination = null;
         double x = 0, y = 0, z = 0;
@@ -815,6 +852,420 @@ public final class BodyWorld {
         return true;
     }
 
+    /** 访客右键会厌软骨阀：查看呼吸开放 / 吞咽闭合状态。 */
+    public static boolean inspectEpiglottis(ServerPlayer visitor, BlockPos pos) {
+        if (!(visitor.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return false;
+        BodyRegionData data = BodyRegionData.get(level.getServer());
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerLungs(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        return PlayerBodyLungsTick.inspectEpiglottis(visitor, visit.slot(), pos);
+    }
+
+    /** 访客右键喉部真声带：拨动声带发出共鸣音并传递喉间酥痒。 */
+    public static boolean interactVocalCord(ServerPlayer visitor, BlockPos pos) {
+        if (!(visitor.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return false;
+        MinecraftServer server = level.getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerLungs(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        ServerPlayer host = server.getPlayerList().getPlayer(visit.host());
+        if (host == null) return false;
+        return PlayerBodyLungsTick.interactVocalCord(visitor, host, visit.slot(), pos);
+    }
+
+    /** 访客右键呼吸道纤毛上皮：促进黏液纤毛清除。 */
+    public static boolean interactRespiratoryCilia(ServerPlayer visitor, BlockPos pos) {
+        if (!(visitor.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return false;
+        MinecraftServer server = level.getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerLungs(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        ServerPlayer host = server.getPlayerList().getPlayer(visit.host());
+        if (host == null) return false;
+        return PlayerBodyLungsTick.interactRespiratoryCilia(visitor, host, visit.slot(), pos);
+    }
+
+    /** 访客右键肺泡毛细血管网：促进 O₂/CO₂ 气体交换并帮外界宿主助氧解乏。 */
+    public static boolean interactAlveolarCapillary(ServerPlayer visitor, BlockPos pos) {
+        if (!(visitor.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return false;
+        MinecraftServer server = level.getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerLungs(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        ServerPlayer host = server.getPlayerList().getPlayer(visit.host());
+        if (host == null) return false;
+        return PlayerBodyLungsTick.interactAlveolarCapillary(visitor, host, visit.slot(), pos);
+    }
+
+    /** 访客右键或重踏膈肌穹窿：触发打嗝反射。 */
+    public static boolean interactDiaphragm(ServerPlayer visitor, BlockPos pos) {
+        if (!(visitor.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return false;
+        MinecraftServer server = level.getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerLungs(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        ServerPlayer host = server.getPlayerList().getPlayer(visit.host());
+        if (host == null) return false;
+        return PlayerBodyLungsTick.interactDiaphragm(visitor, host, visit.slot(), pos);
+    }
+
+    /** 宿主执行 /body cough 主动咳嗽：在呼吸道内掀起强力呼出气浪，位于口腔/喉部且未潜行的访客会被直接咳出来！ */
+    public static int triggerHostCough(ServerPlayer host) {
+        if (!JRConfig.isInsideBodyEnabled()) return 0;
+        MinecraftServer server = ((ServerLevel) host.level()).getServer();
+        ServerLevel body = server.getLevel(DIMENSION);
+        if (body == null) return 0;
+        BodyRegionData data = BodyRegionData.get(server);
+        Long slot = data.currentRegion(host.getUUID());
+        if (slot == null || !data.hasPlayerLungs(slot)) {
+            if (host.level() instanceof ServerLevel hostLevel) {
+                hostLevel.playSound(null, host.blockPosition(), JRSounds.BODY_LUNG_COUGH, SoundSource.PLAYERS, 0.85f, 1.0f);
+            }
+            return 0;
+        }
+        java.util.List<ServerPlayer> affected = new java.util.ArrayList<>();
+        for (ServerPlayer v : body.players()) {
+            BodyRegionData.Visit visit = data.visit(v.getUUID());
+            if (v.isAlive() && visit != null && !visit.isAscaris()
+                    && visit.slot() == slot && host.getUUID().equals(visit.host())) {
+                double dx = v.getX() - BodyRegionData.centerX(slot);
+                double dz = v.getZ() - BodyRegionData.centerZ(slot);
+                boolean inAirwayOrMouth = PlayerBodyLungs.isInRespiratoryRegion(slot, v.getX(), v.getZ())
+                        || (dx >= -68.5 && dx <= -52.0 && Math.abs(dz) <= 6.0);
+                if (inAirwayOrMouth) {
+                    affected.add(v);
+                }
+            }
+        }
+        return PlayerBodyLungsTick.triggerCoughReflex(body, slot, host, affected, true,
+                "§e[宿主主动咳嗽！] §f" + host.getName().getString() + " §f用力咳了一声，猛烈的呼出气浪把你朝喉口方向吹退！（按住 Shift 可抓紧气道壁）");
+    }
+
+    /** 宿主或访客执行 /body breath 查看实时呼吸生理状态与肺内访客位置。 */
+    public static int inspectHostBreath(ServerPlayer requester) {
+        MinecraftServer server = ((ServerLevel) requester.level()).getServer();
+        ServerLevel body = server.getLevel(DIMENSION);
+        BodyRegionData data = BodyRegionData.get(server);
+        ServerPlayer host = requester;
+        Long slot = null;
+
+        BodyRegionData.Visit ownVisit = data.visit(requester.getUUID());
+        if (ownVisit != null && !ownVisit.isAscaris() && requester.level().dimension().equals(DIMENSION)) {
+            slot = ownVisit.slot();
+            ServerPlayer resolvedHost = server.getPlayerList().getPlayer(ownVisit.host());
+            if (resolvedHost != null) host = resolvedHost;
+        } else {
+            slot = data.currentRegion(requester.getUUID());
+        }
+        if (slot == null || !data.hasPlayerLungs(slot)) {
+            requester.sendSystemMessage(Component.translatable("body.breath.none"));
+            return 0;
+        }
+        java.util.List<ServerPlayer> lungVisitors = new java.util.ArrayList<>();
+        if (body != null) {
+            for (ServerPlayer v : body.players()) {
+                BodyRegionData.Visit visit = data.visit(v.getUUID());
+                if (v.isAlive() && visit != null && !visit.isAscaris()
+                        && visit.slot() == slot && host.getUUID().equals(visit.host())
+                        && PlayerBodyLungs.isInRespiratoryRegion(slot, v.getX(), v.getZ())) {
+                    lungVisitors.add(v);
+                }
+            }
+        }
+        return PlayerBodyLungsTick.inspectBreathStatus(requester, host, slot, body, lungVisitors);
+    }
+
+    /** 被宿主强烈咳嗽从喉口/口腔安全咳到宿主体外前方！ */
+    static boolean completeCoughExit(ServerPlayer visitor, @Nullable ServerPlayer host) {
+        if (!visitor.isAlive()) return false;
+        MinecraftServer server = ((ServerLevel) visitor.level()).getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null && !visitor.level().dimension().equals(DIMENSION)) return false;
+
+        AscarisBodyInteractions.clearPlayerState(visitor.getUUID());
+        PlayerBodyUterusTick.clearVisitor(visitor.getUUID(), server.getLevel(DIMENSION));
+        PlayerBodyLungsTick.clearVisitor(visitor.getUUID());
+        PlayerBodyBladderTick.clearVisitor(visitor.getUUID());
+
+        ServerLevel destination = null;
+        double x = 0, y = 0, z = 0;
+        float yaw = visitor.getYRot();
+        Vec3 coughPush = Vec3.ZERO;
+
+        if (host != null && host.isAlive() && host.level() instanceof ServerLevel hostLevel
+                && !hostLevel.dimension().equals(DIMENSION)) {
+            Vec3 exitPos = findExitBesideHost(hostLevel, host, 1.2);
+            destination = hostLevel;
+            x = exitPos.x; y = exitPos.y; z = exitPos.z;
+            yaw = host.getYRot() + 180f;
+            Vec3 look = host.getLookAngle();
+            coughPush = new Vec3(look.x * 0.35, 0.18, look.z * 0.35);
+        }
+        if (destination == null) {
+            return forceExit(visitor, null, "body.exited", false, false);
+        }
+        boolean moved = visitor.teleportTo(destination, x, y, z, Set.of(), yaw, 0f, false);
+        if (moved) {
+            if (coughPush.lengthSqr() > 0) {
+                visitor.setDeltaMovement(coughPush);
+                visitor.hurtMarked = true;
+            }
+            CuteScaleController.refreshBodyScale(visitor);
+            ServerPlayNetworking.send(visitor, new AscarisVisualEventPayload(
+                    AscarisVisualEventPayload.EVENT_BODY_WARMTH, visitor.getId(), 0, 0));
+            AscarisPhysiologyEngine.clearClientPhysiology(visitor);
+            if (visit != null) {
+                ServerLevel body = server.getLevel(DIMENSION);
+                if (body != null && !visit.isAscaris()) {
+                    org.cneko.justarod.ascaris.BodyAscarisBridge.onVisitorExited(body, visit.slot(), visitor, destination);
+                }
+            }
+            data.removeVisit(visitor.getUUID());
+            server.overworld().getDataStorage().saveAndJoin();
+
+            destination.playSound(null, visitor.blockPosition(), JRSounds.BODY_LUNG_COUGH, SoundSource.PLAYERS, 0.9f, 1.05f);
+            destination.sendParticles(ParticleTypes.CLOUD, visitor.getX(), visitor.getY() + 0.8, visitor.getZ(),
+                    16, 0.4, 0.3, 0.4, 0.08);
+            visitor.sendSystemMessage(Component.literal(
+                    "§e§l[咳出来啦！] §f" + host.getName().getString() + " §f用力一咳，把你顺着呼出气流一路从口腔咳到了外面！"));
+            host.sendSystemMessage(Component.literal(
+                    "§e§l[咳出访客！] §f你用力咳嗽一声，居然把 §f" + visitor.getName().getString() + " §f从气管里咳出来了！"));
+        }
+        return moved;
+    }
+
+    /** 访客空手右键尿道外口发光括约肌，顺畅滑出至宿主体外。 */
+    public static boolean useUrethralExit(ServerPlayer visitor, BlockPos valve) {
+        if (!visitor.level().dimension().equals(DIMENSION)) return false;
+        MinecraftServer server = ((ServerLevel) visitor.level()).getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerBladder(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        BlockPos exitPos = PlayerBodyBladder.valvePos(visit.slot());
+        if (!exitPos.equals(valve) || exitPos.distToCenterSqr(visitor.position()) > 25) return false;
+        return exit(visitor);
+    }
+
+    /** 访客右键膀胱颈尿道内括约肌：推开通行或（膀胱侧潜行右键）诱发排尿反射。 */
+    public static boolean interactUrethralSphincter(ServerPlayer visitor, BlockPos pos) {
+        if (!(visitor.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return false;
+        MinecraftServer server = level.getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerBladder(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        ServerPlayer host = server.getPlayerList().getPlayer(visit.host());
+        if (host == null) return false;
+        return PlayerBodyBladderTick.interactSphincter(visitor, host, visit.slot(), pos);
+    }
+
+    /** 访客右键逼尿肌/移行上皮壁：普通右键安抚，潜行右键刺激膀胱三角诱发排尿反射。 */
+    public static boolean interactDetrusor(ServerPlayer visitor, BlockPos pos) {
+        if (!(visitor.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return false;
+        MinecraftServer server = level.getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerBladder(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        ServerPlayer host = server.getPlayerList().getPlayer(visit.host());
+        if (host == null) return false;
+        return PlayerBodyBladderTick.interactDetrusor(visitor, host, visit.slot(), pos);
+    }
+
+    /** 访客右键输尿管喷尿口：查看肾脏产尿速率并轻激一小股暖流。 */
+    public static boolean interactUreterOrifice(ServerPlayer visitor, BlockPos pos) {
+        if (!(visitor.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return false;
+        MinecraftServer server = level.getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null || visit.isAscaris() || !data.hasPlayerBladder(visit.slot())
+                || !Long.valueOf(visit.slot()).equals(data.currentRegion(visit.host()))) return false;
+        ServerPlayer host = server.getPlayerList().getPlayer(visit.host());
+        if (host == null) return false;
+        return PlayerBodyBladderTick.interactUreterOrifice(visitor, host, visit.slot(), pos);
+    }
+
+    /**
+     * 外界宿主触发排尿（排尿热键 / {@code /jr urination release} / 4 期失禁 / {@code /body pee}）时调用：
+     * 启动体内膀胱动态逼尿肌收缩波与高压排尿急流！
+     */
+    public static boolean onHostUrinationStart(ServerPlayer host, int previousUrinationTicks, boolean fromIncontinence) {
+        if (!JRConfig.isInsideBodyEnabled() || host == null) return false;
+        MinecraftServer server = ((ServerLevel) host.level()).getServer();
+        ServerLevel body = server.getLevel(DIMENSION);
+        if (body == null) return false;
+        BodyRegionData data = BodyRegionData.get(server);
+        Long slot = data.currentRegion(host.getUUID());
+        if (slot == null || !data.hasPlayerBladder(slot)) return false;
+        boolean started = PlayerBodyBladderTick.startVoiding(body, slot, host, previousUrinationTicks, fromIncontinence, false);
+        if (!started) return false;
+        for (ServerPlayer v : body.players()) {
+            BodyRegionData.Visit visit = data.visit(v.getUUID());
+            if (v.isAlive() && visit != null && !visit.isAscaris()
+                    && visit.slot() == slot && host.getUUID().equals(visit.host())
+                    && PlayerBodyBladder.isInBladderRegion(slot, v.getX(), v.getZ())) {
+                v.sendSystemMessage(Component.literal(fromIncontinence
+                        ? "§e§l[宿主失禁排尿！！] §f" + host.getName().getString() + " §f彻底憋不住了！内括约肌骤然弹开、逼尿肌猛烈挤压，滔天金黄洪流正向尿道外口奔涌！（按住 Shift 可死死抓壁）"
+                        : "§e§l[宿主开始排尿！] §f" + host.getName().getString() + " §f松开了括约肌！膀胱逼尿肌正波浪式向内挤压收缩，湍急暖流把你拉向尿道出口！（按住 Shift 可抓壁抵抗）"));
+            }
+        }
+        return true;
+    }
+
+    /** 宿主执行 /body pee 主动排尿（有访客在膀胱内时即便储尿较少也能立即体验排尿冲刷！） */
+    public static boolean triggerHostPee(ServerPlayer host) {
+        if (!JRConfig.isInsideBodyEnabled()) return false;
+        MinecraftServer server = ((ServerLevel) host.level()).getServer();
+        ServerLevel body = server.getLevel(DIMENSION);
+        BodyRegionData data = BodyRegionData.get(server);
+        Pregnant hp = (Pregnant) (Object) host;
+        int prevTicks = hp.getUrination();
+        Long slot = data.currentRegion(host.getUUID());
+
+        boolean hasVisitorInside = false;
+        if (body != null && slot != null && data.hasPlayerBladder(slot)) {
+            for (ServerPlayer v : body.players()) {
+                BodyRegionData.Visit visit = data.visit(v.getUUID());
+                if (v.isAlive() && visit != null && !visit.isAscaris()
+                        && visit.slot() == slot && host.getUUID().equals(visit.host())
+                        && PlayerBodyBladder.isInBladderRegion(slot, v.getX(), v.getZ())) {
+                    hasVisitorInside = true;
+                    break;
+                }
+            }
+        }
+
+        if (!hasVisitorInside && PlayerBodyBladderTick.fillPercentFromHost(hp) < 12) {
+            host.sendSystemMessage(Component.translatable("body.pee.empty"));
+            return false;
+        }
+        hp.setUrination(0);
+        if (body != null && slot != null && data.hasPlayerBladder(slot)) {
+            PlayerBodyBladderTick.startVoiding(body, slot, host, prevTicks, false, hasVisitorInside);
+            for (ServerPlayer v : body.players()) {
+                BodyRegionData.Visit visit = data.visit(v.getUUID());
+                if (v.isAlive() && visit != null && !visit.isAscaris()
+                        && visit.slot() == slot && host.getUUID().equals(visit.host())
+                        && PlayerBodyBladder.isInBladderRegion(slot, v.getX(), v.getZ())) {
+                    v.sendSystemMessage(Component.literal(
+                            "§e§l[宿主开始排尿！] §f" + host.getName().getString() + " §f松开了括约肌！膀胱逼尿肌猛烈向内挤压收缩，汹涌的暖流正向尿道外口奔腾！（按住 Shift 可抓壁抗流）"));
+                }
+            }
+        }
+        host.sendSystemMessage(Component.translatable("body.pee.started"));
+        return true;
+    }
+
+    /** 宿主或访客执行 /body bladder 查看实时膀胱尿动力学状态。 */
+    public static int inspectHostBladder(ServerPlayer requester) {
+        MinecraftServer server = ((ServerLevel) requester.level()).getServer();
+        ServerLevel body = server.getLevel(DIMENSION);
+        BodyRegionData data = BodyRegionData.get(server);
+        ServerPlayer host = requester;
+        Long slot;
+
+        BodyRegionData.Visit ownVisit = data.visit(requester.getUUID());
+        if (ownVisit != null && !ownVisit.isAscaris() && requester.level().dimension().equals(DIMENSION)) {
+            slot = ownVisit.slot();
+            ServerPlayer resolvedHost = server.getPlayerList().getPlayer(ownVisit.host());
+            if (resolvedHost != null) host = resolvedHost;
+        } else {
+            slot = data.currentRegion(requester.getUUID());
+        }
+        if (slot == null || !data.hasPlayerBladder(slot)) {
+            requester.sendSystemMessage(Component.translatable("body.bladder.none"));
+            return 0;
+        }
+        java.util.List<ServerPlayer> visitors = new java.util.ArrayList<>();
+        if (body != null) {
+            for (ServerPlayer v : body.players()) {
+                BodyRegionData.Visit visit = data.visit(v.getUUID());
+                if (v.isAlive() && visit != null && !visit.isAscaris()
+                        && visit.slot() == slot && host.getUUID().equals(visit.host())
+                        && PlayerBodyBladder.isInBladderRegion(slot, v.getX(), v.getZ())) {
+                    visitors.add(v);
+                }
+            }
+        }
+        return PlayerBodyBladderTick.inspectBladderStatus(requester, host, slot, visitors);
+    }
+
+    /** 访客在排尿过程中被高压暖流顺着尿道一路冲出宿主体外！ */
+    static boolean completeUrinationFlushExit(ServerPlayer visitor, @Nullable ServerPlayer host, boolean fromIncontinence) {
+        if (!visitor.isAlive()) return false;
+        MinecraftServer server = ((ServerLevel) visitor.level()).getServer();
+        BodyRegionData data = BodyRegionData.get(server);
+        BodyRegionData.Visit visit = data.visit(visitor.getUUID());
+        if (visit == null && !visitor.level().dimension().equals(DIMENSION)) return false;
+
+        AscarisBodyInteractions.clearPlayerState(visitor.getUUID());
+        PlayerBodyUterusTick.clearVisitor(visitor.getUUID(), server.getLevel(DIMENSION));
+        PlayerBodyLungsTick.clearVisitor(visitor.getUUID());
+        PlayerBodyBladderTick.clearVisitor(visitor.getUUID());
+
+        ServerLevel destination = null;
+        double x = 0, y = 0, z = 0;
+        float yaw = visitor.getYRot();
+        Vec3 jetPush = Vec3.ZERO;
+
+        if (host != null && host.isAlive() && host.level() instanceof ServerLevel hostLevel
+                && !hostLevel.dimension().equals(DIMENSION)) {
+            Vec3 exitPos = findExitBesideHost(hostLevel, host, 1.25);
+            destination = hostLevel;
+            x = exitPos.x; y = exitPos.y; z = exitPos.z;
+            yaw = host.getYRot() + 180f;
+            Vec3 delta = new Vec3(x - host.getX(), 0, z - host.getZ());
+            if (delta.lengthSqr() > 0.04) {
+                jetPush = delta.normalize().scale(0.36).add(0, 0.16, 0);
+            }
+        }
+        if (destination == null) {
+            return forceExit(visitor, null, "body.exited", false, false);
+        }
+
+        boolean moved = visitor.teleportTo(destination, x, y, z, Set.of(), yaw, 0f, false);
+        if (moved) {
+            if (jetPush.lengthSqr() > 0) {
+                visitor.setDeltaMovement(jetPush);
+                visitor.hurtMarked = true;
+            }
+            CuteScaleController.refreshBodyScale(visitor);
+            ServerPlayNetworking.send(visitor, new AscarisVisualEventPayload(
+                    AscarisVisualEventPayload.EVENT_BODY_WARMTH, visitor.getId(), 0, 0));
+            AscarisPhysiologyEngine.clearClientPhysiology(visitor);
+            if (visit != null) {
+                ServerLevel body = server.getLevel(DIMENSION);
+                if (body != null && !visit.isAscaris()) {
+                    org.cneko.justarod.ascaris.BodyAscarisBridge.onVisitorExited(body, visit.slot(), visitor, destination);
+                }
+            }
+            data.removeVisit(visitor.getUUID());
+            server.overworld().getDataStorage().saveAndJoin();
+
+            destination.playSound(null, visitor.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.95f, 1.05f);
+            destination.playSound(null, visitor.blockPosition(), JRSounds.BODY_URINATION_STREAM, SoundSource.PLAYERS, 0.85f, 1.05f);
+            destination.sendParticles(ParticleTypes.SPLASH, visitor.getX(), visitor.getY() + 0.6, visitor.getZ(),
+                    32, 0.6, 0.45, 0.6, 0.12);
+            destination.sendParticles(new DustParticleOptions(0xF6D365, 1.0f), visitor.getX(), visitor.getY() + 0.65, visitor.getZ(),
+                    20, 0.5, 0.4, 0.5, 0.05);
+
+            visitor.sendSystemMessage(Component.literal(fromIncontinence
+                    ? "§e§l[失禁冲出！] §f" + host.getName().getString() + " §f失禁排尿的汹涌暖流把你顺着尿道一口气冲到了外面，浑身湿漉漉的！"
+                    : "§e§l[排尿带出！] §f你顺着 §f" + host.getName().getString() + " §f奔涌的排尿水流一路滑出尿道，哗啦一声被冲到了外面！"));
+            host.sendSystemMessage(Component.literal(fromIncontinence
+                    ? "§e§l[失禁冲出访客！] §f失禁排尿时居然把躲在膀胱里的 §f" + visitor.getName().getString() + " §f顺着水流一起冲出来了！？"
+                    : "§e§l[排尿冲出访客！] §f一阵畅快的暖流涌出，居然把膀胱里的 §f" + visitor.getName().getString() + " §f顺水一起带出来了！？"));
+        }
+        return moved;
+    }
+
     /** Called after the host finishes consuming a food item on the server. */
     public static void onPlayerFinishedEating(ServerPlayer host) {
         if (!JRConfig.isInsideBodyEnabled() || host.level().dimension().equals(DIMENSION)) return;
@@ -825,6 +1276,9 @@ public final class BodyWorld {
         ServerLevel body = server.getLevel(DIMENSION);
         if (body == null) return;
         boolean triggeredDigestion = false;
+        if (data.hasPlayerLungs(slot)) {
+            PlayerBodyLungsTick.onHostSwallowed(body, slot);
+        }
         java.util.List<ServerPlayer> wombVisitors = new java.util.ArrayList<>();
         for (ServerPlayer visitor : body.players()) {
             BodyRegionData.Visit visit = data.visit(visitor.getUUID());
@@ -853,7 +1307,7 @@ public final class BodyWorld {
                 || (visitor.isPassenger() && visitor.getVehicle() != host)) {
             return fail(visitor, "body.ascaris.unavailable");
         }
-        if (route < MOUTH || route > ANYWHERE) return false;
+        if (route < MOUTH || route > URETHRA || route == GRAB_VAGINA) return false;
         if (!bypassRequirements && route == ANYWHERE
                 && !visitor.getMainHandItem().is(JRItems.Companion.getBODY_INFILTRATOR())
                 && !visitor.getOffhandItem().is(JRItems.Companion.getBODY_INFILTRATOR())) {
@@ -1107,6 +1561,8 @@ public final class BodyWorld {
         if (visit == null && !visitor.level().dimension().equals(DIMENSION)) return false;
         AscarisBodyInteractions.clearPlayerState(visitor.getUUID());
         PlayerBodyUterusTick.clearVisitor(visitor.getUUID(), server.getLevel(DIMENSION));
+        PlayerBodyLungsTick.clearVisitor(visitor.getUUID());
+        PlayerBodyBladderTick.clearVisitor(visitor.getUUID());
 
         ServerLevel destination = null;
         double x = 0, y = 0, z = 0;
@@ -1287,6 +1743,18 @@ public final class BodyWorld {
                             continue;
                         }
                     }
+                    if (data.hasPlayerLungs(visit.slot())) {
+                        PlayerBodyLungsTick.tickVisitor((ServerLevel) player.level(), player, hostPlayer, visit.slot());
+                        if (!player.level().dimension().equals(DIMENSION)) {
+                            continue;
+                        }
+                    }
+                    if (data.hasPlayerBladder(visit.slot())) {
+                        PlayerBodyBladderTick.tickVisitor((ServerLevel) player.level(), player, hostPlayer, visit.slot());
+                        if (!player.level().dimension().equals(DIMENSION)) {
+                            continue;
+                        }
+                    }
                     if (data.hasPlayerIntestines(visit.slot())) {
                         ServerLevel level = (ServerLevel) player.level();
                         var layout = data.playerLayout(visit.slot());
@@ -1312,6 +1780,8 @@ public final class BodyWorld {
                 data.removeVisit(player.getUUID());
                 AscarisBodyInteractions.clearPlayerState(player.getUUID());
                 PlayerBodyUterusTick.clearVisitor(player.getUUID(), body);
+                PlayerBodyLungsTick.clearVisitor(player.getUUID());
+                PlayerBodyBladderTick.clearVisitor(player.getUUID());
                 ServerPlayNetworking.send(player, new AscarisVisualEventPayload(
                         AscarisVisualEventPayload.EVENT_BODY_WARMTH, player.getId(), 0, 0));
                 AscarisPhysiologyEngine.clearClientPhysiology(player);

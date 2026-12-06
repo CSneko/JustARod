@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "particle": "justarod:block/body_urethral_sphincter",
+    "membrane": "justarod:block/body_urethral_sphincter"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        5
+      ],
+      "to": [
+        16,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#membrane"
+        },
+        "south": {
+          "texture": "#membrane"
+        },
+        "east": {
+          "texture": "#membrane"
+        },
+        "west": {
+          "texture": "#membrane"
+        },
+        "up": {
+          "texture": "#membrane"
+        },
+        "down": {
+          "texture": "#membrane"
+        }
+      }
+    }
+  ]
+}

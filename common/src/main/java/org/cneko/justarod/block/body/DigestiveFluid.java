@@ -27,6 +27,7 @@ public final class DigestiveFluid extends Fluid {
     public static final DigestiveFluid INTESTINAL_FLUID = register("intestinal_fluid", 0.55f, Vec3.ZERO, () -> JRBlocks.BODY_INTESTINAL_FLUID);
     public static final DigestiveFluid VAGINAL_FLUID = register("vaginal_fluid", 0.72f, new Vec3(0.0, 0.0, -0.32), () -> JRBlocks.BODY_VAGINAL_FLUID);
     public static final DigestiveFluid AMNIOTIC_FLUID = register("amniotic_fluid", 0.88f, Vec3.ZERO, () -> JRBlocks.BODY_AMNIOTIC_FLUID);
+    public static final DigestiveFluid URINE = register("urine", 0.84f, new Vec3(0.0, 0.0, -0.45), () -> JRBlocks.BODY_URINE);
 
     private final float surfaceHeight;
     private final Vec3 flowVector;

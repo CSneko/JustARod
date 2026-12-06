@@ -18,6 +18,26 @@
       "type": "patchouli:text",
       "title": "Live Vitals & Residents",
       "text": "Your ActionBar reports the host's pregnancy/cycle, uterine cold, bowel pressure, bladder and Ascaris stage, complete with heartbeats, chill particles and fetal kicks.$(br2)Stage II+ Ascaris, hosted Ascaris-chan, or clinging maggots can even appear inside! Tissue blocks (enamel, mucosa, villi, luminous tissue, etc.) can all be mined as decorative blocks."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Respiratory Tract & Lungs",
+      "text": "Sharing the $(thing)Mouth$() entrance, a south branch in the $(thing)Pharynx$() opens via the $(thing)Epiglottis$()—normally open for breathing, snapping shut whenever the host swallows to prevent aspiration!$(br2)Pass the paired $(thing)Vocal Cords$() and C-ringed $(thing)Trachea$() to the $(thing)Carina$(), which forks asymmetrically like real anatomy:$(li)Right main bronchus (shorter, wider, steeper) → $(thing)3 Right Lobes$()$(li)Left main bronchus (longer, narrower, gentler) → $(thing)2 Left Lobes$() & the pulsing $(#FF69B4)Cardiac Notch$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gas Exchange & Reflexes",
+      "text": "Breathing rate, airflow push (hold Sneak to grip airway walls), and alveolar capillary color (SpO₂) sync live with the host: underwater apnea pauses airflow and darkens capillaries from scarlet oxyhemoglobin to purple deoxyhemoglobin—right-click capillaries for emergency oxygenation!$(br2)Pluck $(thing)Vocal Cords$() to hum, right-click $(thing)Cilia$() to clear irritation, or tickle the $(thing)Diaphragm$() for hiccups! Hosts can also use $(thing)/body cough$() or $(thing)/body breath$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Urinary Tract & Dynamic Bladder",
+      "text": "Sneak right-click any player and pick $(thing)Through the Urethra (Bladder)$() to enter the elastic urethra and coax open the $(thing)Internal Sphincter$() into the living $(thing)Bladder Dome$()!$(br2)Lined with deformable $(thing)Elastic Urothelium$() that unfolds flat as $(#FFAA00)0–6 layers of real swimmable urine$() fill from rhythmic $(thing)Ureteral Orifice$() jets (1.5× faster during pregnancy), complete with prostatic narrowing during prostatitis."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Detrusor Contraction & Flush",
+      "text": "When the host urinates (urinate key / $(thing)/body pee$() / stage-4 incontinence) or a visitor $(thing)sneak-right-clicks the detrusor wall$() to trigger the micturition reflex, the sphincter snaps wide open and a sweeping $(thing)detrusor contraction wave$() squeezes the dome inward—$(#FF69B4)fail to hold Sneak and the rushing stream carries you right out of the urethra!$()$(br2)Normal right-click soothes urgency/inflammation; $(thing)/body bladder$() shows live volume (mL) and pressure (cmH₂O)."
     }
   ]
 }

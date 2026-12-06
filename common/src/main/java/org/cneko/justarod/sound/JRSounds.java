@@ -111,6 +111,24 @@ public final class JRSounds {
     public static final SoundEvent BODY_CERVIX_DILATE =
             SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_cervix_dilate"));
 
+    // ===== 玩家体内呼吸道 / 双肺生理声景 =====
+    public static final SoundEvent BODY_LUNG_INHALE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_lung_inhale"));
+    public static final SoundEvent BODY_LUNG_EXHALE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_lung_exhale"));
+    public static final SoundEvent BODY_LUNG_COUGH =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_lung_cough"));
+    public static final SoundEvent BODY_VOCAL_HUM =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_vocal_hum"));
+
+    // ===== 玩家体内泌尿道 / 膀胱收缩与排尿声景 =====
+    public static final SoundEvent BODY_BLADDER_DRIP =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_bladder_drip"));
+    public static final SoundEvent BODY_BLADDER_CONTRACT =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_bladder_contract"));
+    public static final SoundEvent BODY_URINATION_STREAM =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_urination_stream"));
+
     private JRSounds() {
     }
 }

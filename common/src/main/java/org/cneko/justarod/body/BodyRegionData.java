@@ -37,6 +37,8 @@ public final class BodyRegionData extends SavedData {
     private final Set<Long> verticalPlayerAnatomies = new HashSet<>();
     private final Set<Long> expandedPlayerAnatomies = new HashSet<>();
     private final Set<Long> playerReproductive = new HashSet<>();
+    private final Set<Long> playerLungs = new HashSet<>();
+    private final Set<Long> playerBladder = new HashSet<>();
     private final Map<Long, AscarisPhysiologyState> physiologies = new HashMap<>();
     final PlayerBodyDigestion playerDigestion = new PlayerBodyDigestion();
 
@@ -60,7 +62,11 @@ public final class BodyRegionData extends SavedData {
             verticalPlayerAnatomies.remove(former);
             expandedPlayerAnatomies.remove(former);
             playerReproductive.remove(former);
+            playerLungs.remove(former);
+            playerBladder.remove(former);
             PlayerBodyUterusTick.clearSlot(former);
+            PlayerBodyLungsTick.clearSlot(former);
+            PlayerBodyBladderTick.clearSlot(former);
             physiologies.remove(former);
             playerDigestion.clear(former);
         }
@@ -161,6 +167,22 @@ public final class BodyRegionData extends SavedData {
         if (playerReproductive.add(slot)) setDirty();
     }
 
+    boolean hasPlayerLungs(long slot) {
+        return playerLungs.contains(slot);
+    }
+
+    void markPlayerLungs(long slot) {
+        if (playerLungs.add(slot)) setDirty();
+    }
+
+    boolean hasPlayerBladder(long slot) {
+        return playerBladder.contains(slot);
+    }
+
+    void markPlayerBladder(long slot) {
+        if (playerBladder.add(slot)) setDirty();
+    }
+
     public static int centerX(long slot) {
         return centered(deinterleave(slot, 0)) * CELL;
     }
@@ -245,6 +267,12 @@ public final class BodyRegionData extends SavedData {
         tag.getLongArray("player_reproductive").ifPresent(slots -> {
             for (long slot : slots) if (data.isInitialized(slot)) data.playerReproductive.add(slot);
         });
+        tag.getLongArray("player_lungs").ifPresent(slots -> {
+            for (long slot : slots) if (data.hasVerticalPlayerAnatomy(slot)) data.playerLungs.add(slot);
+        });
+        tag.getLongArray("player_bladder").ifPresent(slots -> {
+            for (long slot : slots) if (data.isInitialized(slot)) data.playerBladder.add(slot);
+        });
         for (var entry : tag.getListOrEmpty("physiologies")) {
             if (!(entry instanceof CompoundTag pt)) continue;
             long slot = pt.getLongOr("slot", -1L);
@@ -293,6 +321,8 @@ public final class BodyRegionData extends SavedData {
         tag.putLongArray("vertical_player_anatomies", verticalPlayerAnatomies.stream().mapToLong(Long::longValue).toArray());
         tag.putLongArray("expanded_player_anatomies", expandedPlayerAnatomies.stream().mapToLong(Long::longValue).toArray());
         tag.putLongArray("player_reproductive", playerReproductive.stream().mapToLong(Long::longValue).toArray());
+        tag.putLongArray("player_lungs", playerLungs.stream().mapToLong(Long::longValue).toArray());
+        tag.putLongArray("player_bladder", playerBladder.stream().mapToLong(Long::longValue).toArray());
         ListTag physList = new ListTag();
         physiologies.forEach((slot, phys) -> {
             CompoundTag entry = new CompoundTag();

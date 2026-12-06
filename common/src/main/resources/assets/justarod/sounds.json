@@ -351,5 +351,75 @@
         "stream": false
       }
     ]
+  },
+  "body_lung_inhale": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_lung_inhale",
+    "sounds": [
+      {
+        "name": "justarod:body/lung_inhale",
+        "stream": false
+      }
+    ]
+  },
+  "body_lung_exhale": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_lung_exhale",
+    "sounds": [
+      {
+        "name": "justarod:body/lung_exhale",
+        "stream": false
+      }
+    ]
+  },
+  "body_lung_cough": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_lung_cough",
+    "sounds": [
+      {
+        "name": "justarod:body/lung_cough",
+        "stream": false
+      }
+    ]
+  },
+  "body_vocal_hum": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_vocal_hum",
+    "sounds": [
+      {
+        "name": "justarod:body/vocal_hum",
+        "stream": false
+      }
+    ]
+  },
+  "body_bladder_drip": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_bladder_drip",
+    "sounds": [
+      {
+        "name": "justarod:body/bladder_drip",
+        "stream": false
+      }
+    ]
+  },
+  "body_bladder_contract": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_bladder_contract",
+    "sounds": [
+      {
+        "name": "justarod:body/bladder_contract",
+        "stream": false
+      }
+    ]
+  },
+  "body_urination_stream": {
+    "category": "ambient",
+    "subtitle": "subtitles.justarod.body_urination_stream",
+    "sounds": [
+      {
+        "name": "justarod:body/urination_stream",
+        "stream": false
+      }
+    ]
   }
 }

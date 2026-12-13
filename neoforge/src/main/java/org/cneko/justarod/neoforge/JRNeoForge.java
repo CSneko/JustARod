@@ -2,7 +2,6 @@ package org.cneko.justarod.neoforge;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -23,13 +22,11 @@ public class JRNeoForge {
         modEventBus.addListener(this::onRegister);
         modEventBus.addListener(org.cneko.justarod.neoforge.energy.NeoForgeEnergyBridge::onRegisterCapabilities);
 
-        // 26.1.2：主动绑定模组物品的默认组件（配方解析需要，见 ComponentBinding 注释）
-        modEventBus.addListener(FMLCommonSetupEvent.class,
-                event -> event.enqueueWork(ComponentBinding::bindAll));
-
-        // 26.1.2：服务器启动完成后重载资源，使配方管理器在组件绑定完成后重新解析
+        // 26.1.2：组件绑定必须等数据包标签加载完成（FMLCommonSetupEvent 早于数据加载，
+        // 会抛 "Missing tag ...is_fire" 并留下 element == null 的半成品条目）。
+        // 因此放在服务器启动后绑定，并紧接着做一次资源重载，让配方管理器重新解析模组配方。
         modEventBus.addListener(ServerStartedEvent.class,
-                event -> ComponentBinding.reloadRecipesAfterStart(event.getServer()));
+                event -> ComponentBinding.bindAndReload(event.getServer()));
     }
 
     private void onRegister(RegisterEvent event) {

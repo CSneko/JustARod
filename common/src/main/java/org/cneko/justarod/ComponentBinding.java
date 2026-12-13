@@ -26,6 +26,21 @@ public final class ComponentBinding {
     private ComponentBinding() {
     }
 
+    /**
+     * 组件绑定 + 一次资源重载，必须在数据包（含 #minecraft:damage_type/is_fire 等标签）
+     * 加载完成之后执行。
+     *
+     * <p>如果在 mod 初始化阶段（Fabric 的 ModInitializer、NeoForge 的 FMLCommonSetupEvent）
+     * 调用 {@link #bindAll()}，标签尚未加载，Item.Properties.fireResistant() 解析标签时会抛
+     * {@code IllegalStateException: Missing tag TagKey[minecraft:damage_type / minecraft:is_fire]}，
+     * 导致整批绑定中止并留下 element == null 的半成品条目；客户端随后联机时会在
+     * DataComponentInitializers$BakedEntry.apply 抛 NPE 直接崩溃。</p>
+     */
+    public static void bindAndReload(net.minecraft.server.MinecraftServer server) {
+        bindAll();
+        reloadRecipesAfterStart(server);
+    }
+
     public static void bindAll() {
         try {
             var access = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);

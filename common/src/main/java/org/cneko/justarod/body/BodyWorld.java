@@ -19,6 +19,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -38,10 +39,12 @@ import org.cneko.justarod.scale.CuteScaleController;
 import org.cneko.justarod.sound.JRSounds;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 /** Server-authoritative entry, return, reset and confinement for the body dimension. */
 public final class BodyWorld {
@@ -74,6 +77,7 @@ public final class BodyWorld {
     private BodyWorld() { }
 
     public static void init() {
+        BodyChunkPreparation.init();
         AscarisNeuralLinkController.init();
         PlayerWombPeekController.init();
         BodyEntrySequenceController.init();
@@ -96,12 +100,12 @@ public final class BodyWorld {
                             if (payload.route() == VAGINA) {
                                 BodyEntrySequenceController.startCrawlIn(visitor, host);
                             } else {
-                                enter(visitor, host, payload.route());
+                                requestEnter(visitor, host, payload.route(), entered -> {});
                             }
                         } else if (visitor.level() instanceof ServerLevel sl) {
                             Entity target = sl.getEntity(payload.target());
                             if (target instanceof AscarisEntity ascaris) {
-                                enterAscaris(visitor, ascaris, payload.route(), false);
+                                requestEnterAscaris(visitor, ascaris, payload.route(), false);
                             } else {
                                 fail(visitor, "body.unavailable");
                             }
@@ -279,32 +283,53 @@ public final class BodyWorld {
     }
 
     public static boolean enter(ServerPlayer visitor, ServerPlayer host, int route) {
-        if (!JRConfig.isInsideBodyEnabled()) return fail(visitor, "body.disabled");
+        return enterPlayer(visitor, host, route, null) == EntryStatus.ENTERED;
+    }
+
+    static void requestEnter(ServerPlayer visitor, ServerPlayer host, int route, Consumer<Boolean> completion) {
+        EntryStatus status = enterPlayer(visitor, host, route, completion);
+        if (status != EntryStatus.PREPARING) completion.accept(status == EntryStatus.ENTERED);
+    }
+
+    private enum EntryStatus { FAILED, PREPARING, ENTERED }
+
+    private static EntryStatus entryFailed(ServerPlayer visitor, String message) {
+        fail(visitor, message);
+        return EntryStatus.FAILED;
+    }
+
+    private static EntryStatus enterPlayer(ServerPlayer visitor, ServerPlayer host, int route, Consumer<Boolean> completion) {
+        if (completion != null && BodyChunkPreparation.isQueued(visitor)) return EntryStatus.FAILED;
+        if (!JRConfig.isInsideBodyEnabled()) return entryFailed(visitor, "body.disabled");
         if (host == null || host == visitor || !host.isAlive() || !visitor.isAlive()
                 || visitor.level() != host.level() || visitor.level().dimension().equals(DIMENSION)
                 || visitor.distanceToSqr(host) > 25 || visitor.isPassenger()) {
-            return fail(visitor, "body.unavailable");
+            return entryFailed(visitor, "body.unavailable");
         }
-        if (route < MOUTH || route > URETHRA || route == GRAB_VAGINA) return false;
+        if (route < MOUTH || route > URETHRA || route == GRAB_VAGINA) return EntryStatus.FAILED;
         Pregnant hostPregnant = (Pregnant) (Object) host;
         if (route == VAGINA) {
-            if (!hostPregnant.isFemale()) return fail(visitor, "body.unavailable");
-            if (hostPregnant.isImperforateHymen()) return fail(visitor, "body.player.imperforate_hymen");
+            if (!hostPregnant.isFemale()) return entryFailed(visitor, "body.unavailable");
+            if (hostPregnant.isImperforateHymen()) return entryFailed(visitor, "body.player.imperforate_hymen");
         }
         if (route == ANYWHERE && !visitor.getMainHandItem().is(JRItems.Companion.getBODY_INFILTRATOR())
                 && !visitor.getOffhandItem().is(JRItems.Companion.getBODY_INFILTRATOR())) {
-            return fail(visitor, "body.item_required");
+            return entryFailed(visitor, "body.item_required");
         }
         MinecraftServer server = ((ServerLevel) visitor.level()).getServer();
         ServerLevel body = server.getLevel(DIMENSION);
-        if (body == null) return fail(visitor, "body.unavailable");
+        if (body == null) return entryFailed(visitor, "body.unavailable");
         BodyRegionData data = BodyRegionData.get(server);
-        if (data.visit(visitor.getUUID()) != null) return fail(visitor, "body.unavailable");
+        if (data.visit(visitor.getUUID()) != null) return entryFailed(visitor, "body.unavailable");
         long slot;
         try {
             slot = data.regionFor(host.getUUID());
         } catch (IllegalStateException e) {
-            return fail(visitor, "body.full");
+            return entryFailed(visitor, "body.full");
+        }
+        if (completion != null && BodyChunkPreparation.defer(body, playerBuildChunks(data, slot, route), visitor,
+                () -> requestEnter(visitor, host, route, completion), () -> completion.accept(false))) {
+            return EntryStatus.PREPARING;
         }
         preparePlayerRegion(body, data, slot);
         var layout = data.playerLayout(slot);
@@ -378,7 +403,7 @@ public final class BodyWorld {
         if (!moved) {
             data.removeVisit(visitor.getUUID());
             server.overworld().getDataStorage().saveAndJoin();
-            return fail(visitor, "body.unavailable");
+            return entryFailed(visitor, "body.unavailable");
         }
         CuteScaleController.refreshBodyScale(visitor);
         visitor.sendSystemMessage(Component.translatable("body.entered", host.getName()));
@@ -416,7 +441,29 @@ public final class BodyWorld {
                 : new Vec3(cx + 10.5, FLOOR_Y + 1, cz + 0.5);
         org.cneko.justarod.ascaris.BodyAscarisBridge.onVisitorEntered(body, slot, host, visitor, residentPosition);
         org.cneko.justarod.maggot.BodyMaggotBridge.onVisitorEntered(body, slot, host, visitor, residentPosition);
-        return true;
+        return EntryStatus.ENTERED;
+    }
+
+    private static Set<ChunkPos> playerBuildChunks(BodyRegionData data, long slot, int route) {
+        var chunks = new LinkedHashSet<ChunkPos>();
+        boolean firstBuild = !data.isInitialized(slot);
+        if (firstBuild) {
+            BodyChunkPreparation.addArea(chunks, slot, -68, -16, 0, 15);
+        }
+        if (firstBuild || (data.hasPlayerAnatomy(slot) && !data.hasPlayerIntestines(slot))) {
+            BodyChunkPreparation.addArea(chunks, slot, -80, -128, 31, 15);
+        }
+        if (firstBuild || (data.playerLayout(slot).vertical() && !data.hasPlayerLungs(slot))) {
+            BodyChunkPreparation.addArea(chunks, slot, PlayerBodyLungs.REGION_MIN_X, 0,
+                    PlayerBodyLungs.REGION_MAX_X, PlayerBodyLungs.REGION_MAX_Z);
+        }
+        if (route == VAGINA) {
+            BodyChunkPreparation.addArea(chunks, slot, -38, PlayerBodyReproductive.REGION_MIN_Z, 38, 104);
+        } else if (route == URETHRA) {
+            BodyChunkPreparation.addArea(chunks, slot, PlayerBodyBladder.REGION_MIN_X, PlayerBodyBladder.REGION_MIN_Z,
+                    PlayerBodyBladder.REGION_MAX_X, PlayerBodyBladder.REGION_MAX_Z);
+        }
+        return chunks;
     }
 
     public static boolean useRectalExit(ServerPlayer visitor, BlockPos valve) {
@@ -1300,6 +1347,16 @@ public final class BodyWorld {
 
     /** Enter an Ascaris-chan's dedicated pink-white body dimension region (reverse parasitism!). */
     public static boolean enterAscaris(ServerPlayer visitor, AscarisEntity host, int route, boolean bypassRequirements) {
+        return enterAscaris(visitor, host, route, bypassRequirements, false);
+    }
+
+    public static boolean requestEnterAscaris(ServerPlayer visitor, AscarisEntity host, int route, boolean bypassRequirements) {
+        return enterAscaris(visitor, host, route, bypassRequirements, true);
+    }
+
+    private static boolean enterAscaris(ServerPlayer visitor, AscarisEntity host, int route, boolean bypassRequirements,
+                                       boolean prepareChunks) {
+        if (prepareChunks && BodyChunkPreparation.isQueued(visitor)) return false;
         if (!JRConfig.isInsideBodyEnabled()) return fail(visitor, "body.disabled");
         if (host == null || !host.isAlive() || !visitor.isAlive()
                 || visitor.level() != host.level() || visitor.level().dimension().equals(DIMENSION)
@@ -1328,7 +1385,17 @@ public final class BodyWorld {
         }
         int cx = BodyRegionData.centerX(slot);
         int cz = BodyRegionData.centerZ(slot);
+        Runnable resume = () -> requestEnterAscaris(visitor, host, route, bypassRequirements);
+        if (prepareChunks && data.isInitialized(slot) && BodyChunkPreparation.defer(
+                body, Set.of(new ChunkPos(cx >> 4, cz >> 4)), visitor, resume, () -> {})) {
+            return true;
+        }
         if (!data.isInitialized(slot) || !body.getBlockState(new BlockPos(cx, FLOOR_Y - 1, cz)).is(Blocks.BEDROCK)) {
+            if (prepareChunks) {
+                var chunks = new LinkedHashSet<ChunkPos>();
+                BodyChunkPreparation.addArea(chunks, slot, -48, -32, 47, 31);
+                if (BodyChunkPreparation.defer(body, chunks, visitor, resume, () -> {})) return true;
+            }
             makeAscarisEntryRoom(body, slot);
             data.markInitialized(slot);
         }
@@ -1913,3 +1980,4 @@ public final class BodyWorld {
         return false;
     }
 }
+

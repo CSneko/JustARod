@@ -485,3 +485,4 @@ public final class AscarisCommand {
         return list.stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(player))).orElse(null);
     }
 }
+

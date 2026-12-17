@@ -385,18 +385,19 @@ public final class BodyEntrySequenceController {
                 broadcastArmSync(level, s.hostEntityId, -1, 0, false);
                 sendVisitorSync(visitor, s.visitorEntityId, -1, 0, 0, false);
                 cleanupVisitorVisuals(visitor, false);
-                boolean entered = BodyWorld.enter(visitor, host, BodyWorld.VAGINA);
-                if (entered && s.mode == MODE_GRAB_IN) {
-                    Long slot = BodyRegionData.get(server).currentRegion(host.getUUID());
-                    if (slot != null) {
-                        PlayerBodyUterusTick.applyInitialGrabClench(slot, host);
+                BodyWorld.requestEnter(visitor, host, BodyWorld.VAGINA, entered -> {
+                    if (entered && s.mode == MODE_GRAB_IN) {
+                        Long slot = BodyRegionData.get(server).currentRegion(host.getUUID());
+                        if (slot != null) {
+                            PlayerBodyUterusTick.applyInitialGrabClench(slot, host);
+                        }
+                        visitor.sendOverlayMessage(Component.literal(
+                                "§d被 " + host.getName().getString() + " 慢慢塞进了体内，四周粉润的软壁立刻温柔地夹紧了你~♡"));
+                    } else if (!entered) {
+                        ServerPlayNetworking.send(visitor, new AscarisVisualEventPayload(
+                                AscarisVisualEventPayload.EVENT_BODY_WARMTH, visitor.getId(), 0, 0));
                     }
-                    visitor.sendOverlayMessage(Component.literal(
-                            "§d被 " + host.getName().getString() + " 慢慢塞进了体内，四周粉润的软壁立刻温柔地夹紧了你~♡"));
-                } else if (!entered) {
-                    ServerPlayNetworking.send(visitor, new AscarisVisualEventPayload(
-                            AscarisVisualEventPayload.EVENT_BODY_WARMTH, visitor.getId(), 0, 0));
-                }
+                });
             }
         }
     }
@@ -416,3 +417,4 @@ public final class BodyEntrySequenceController {
         return t * t * (3f - 2f * t);
     }
 }
+

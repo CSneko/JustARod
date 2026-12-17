@@ -1,5 +1,6 @@
 package org.cneko.justarod.body;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +29,8 @@ final class BodyChunkPreparation {
 
     static void init() {
         ServerTickEvents.END_SERVER_TICK.register(BodyChunkPreparation::tick);
+        ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(
+                (player, origin, destination) -> cancelWorldChange(origin.getServer(), player));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             var queue = PENDING.remove(server);
             if (queue != null) queue.forEach(Request::release);
@@ -67,20 +71,26 @@ final class BodyChunkPreparation {
         var queue = PENDING.get(server);
         if (queue == null) return;
 
+        // Expire the entire queue from submission, including requests still waiting behind its head.
+        var failed = new ArrayList<Request>();
+        for (var it = queue.iterator(); it.hasNext();) {
+            Request request = it.next();
+            boolean unavailable = request.player.hasDisconnected() || !request.player.isAlive();
+            boolean timedOut = ++request.elapsedTicks > TIMEOUT_TICKS;
+            if (unavailable || request.player.level() != request.origin || timedOut) {
+                it.remove();
+                request.release();
+                if (!unavailable) {
+                    if (timedOut) request.player.sendSystemMessage(Component.literal("区域准备超时，请重试。"));
+                    failed.add(request);
+                }
+            }
+        }
+        if (queue.isEmpty()) PENDING.remove(server);
+        failed.forEach(request -> request.failed.run());
+        queue = PENDING.get(server);
+        if (queue == null) return;
         Request request = queue.getFirst();
-        if (request.player.hasDisconnected() || !request.player.isAlive()
-                || request.player.level() != request.origin) {
-            remove(server, queue);
-            request.release();
-            return;
-        }
-        if (++request.activeTicks > TIMEOUT_TICKS) {
-            remove(server, queue);
-            request.release();
-            request.player.sendSystemMessage(Component.literal("区域准备超时，请重试。"));
-            request.failed.run();
-            return;
-        }
 
         // A ticket schedules loading through the chunk system without waiting on the tick thread.
         int limit = Math.min(request.chunks.size(), request.issued + CHUNKS_PER_TICK);
@@ -99,6 +109,23 @@ final class BodyChunkPreparation {
         }
     }
 
+    private static void cancelWorldChange(MinecraftServer server, ServerPlayer player) {
+        var queue = PENDING.get(server);
+        if (queue == null) return;
+
+        // The transition can occur between server ticks; comparing the dimension later
+        // would miss a player who already moved back before their request reached the head.
+        for (var it = queue.iterator(); it.hasNext();) {
+            Request request = it.next();
+            if (request.player != player) continue;
+            it.remove();
+            if (queue.isEmpty()) PENDING.remove(server);
+            request.release();
+            if (!player.hasDisconnected() && player.isAlive()) request.failed.run();
+            return;
+        }
+    }
+
     private static void remove(MinecraftServer server, ArrayDeque<Request> queue) {
         queue.removeFirst();
         if (queue.isEmpty()) PENDING.remove(server);
@@ -111,7 +138,7 @@ final class BodyChunkPreparation {
         final List<ChunkPos> chunks;
         final Runnable resume;
         final Runnable failed;
-        int activeTicks;
+        int elapsedTicks;
         int issued;
 
         Request(ServerChunkCache cache, ServerPlayer player, List<ChunkPos> chunks, Runnable resume, Runnable failed) {

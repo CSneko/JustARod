@@ -329,7 +329,7 @@ public final class AscarisCommand {
             player.sendSystemMessage(Component.literal("§c附近 16 格内没有粉白蛔虫娘。"));
             return 0;
         }
-        return org.cneko.justarod.body.BodyWorld.requestEnterAscaris(player, nearest, route, true) ? 1 : 0;
+        return org.cneko.justarod.body.BodyWorld.enterAscaris(player, nearest, route, true) ? 1 : 0;
     }
 
     private static Long resolvePhysiologySlot(ServerPlayer player) {

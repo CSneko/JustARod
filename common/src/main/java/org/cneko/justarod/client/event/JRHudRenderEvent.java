@@ -5,17 +5,19 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import org.cneko.justarod.Justarod;
-import org.cneko.justarod.effect.JREffects;
 
 /**
  * 26.x HUD：原 HudRenderCallback / GameRenderer 后处理已在 26.1.2 移除，
- * 这里用新的 HudElementRegistry + GuiGraphicsExtractor 恢复高潮粉红覆盖层。
+ * 这里用 HudElementRegistry + GuiGraphicsExtractor 绘制全屏半透明脉冲粉色滤镜。
  */
 public class JRHudRenderEvent {
 
     public static void init() {
+        OrgasmClientEffect.init();
+
         HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath(Justarod.MODID, "orgasm_overlay"),
                 (HudElement) (guiGraphics, deltaTracker) -> {
@@ -23,10 +25,12 @@ public class JRHudRenderEvent {
                     if (player == null) {
                         return;
                     }
-                    if (!player.hasEffect(JREffects.Companion.getORGASM_EFFECT())) {
+                    float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+                    float weight = OrgasmClientEffect.intensity(partialTick);
+                    if (weight <= 0.004f) {
                         return;
                     }
-                    renderOrgasmOverlay(guiGraphics);
+                    renderOrgasmOverlay(guiGraphics, player, partialTick, weight);
                 }
         );
 
@@ -42,20 +46,25 @@ public class JRHudRenderEvent {
         );
     }
 
-    private static void renderOrgasmOverlay(GuiGraphicsExtractor g) {
+    private static void renderOrgasmOverlay(GuiGraphicsExtractor g, Player player, float partialTick, float weight) {
         int width = g.guiWidth();
         int height = g.guiHeight();
 
-        // 高潮时的粉红晕影：顶部/底部渐变 + 左右边缘常量填充
-        int pink = 0xE6FF69B4; // 亮粉，带高 alpha
-        int clear = 0x00FFFFFF; // 全透明
+        float time = OrgasmClientEffect.renderTime(player, partialTick);
+        float amp = Mth.clamp(OrgasmClientEffect.ampScale(), 1.0f, 1.25f);
+        float pulse = 0.5f + 0.5f * Mth.sin(time * 9.5f);
+        float flutter = 0.5f + 0.5f * Mth.sin(time * 23.0f);
 
-        float innerY1 = height * 0.25f;
-        float innerY2 = height * 0.75f;
+        // 第 1 层：全屏均匀半透明粉色滤镜（随心跳/高频微微脉动）
+        int baseAlpha = Mth.clamp(Math.round((78f + 22f * pulse + 8f * flutter) * weight * amp), 0, 128);
+        g.fill(0, 0, width, height, (baseAlpha << 24) | 0xFF8EC5);
 
-        g.fillGradient(0, 0, width, (int) innerY1, pink, clear);
-        g.fillGradient(0, (int) innerY2, width, height, clear, pink);
-        g.fill(0, 0, (int) (width * 0.25f), height, pink);
-        g.fill((int) (width * 0.75f), 0, width, height, pink);
+        // 第 2 层：上下柔和同色系粉光晕影（同 RGB 零 alpha 渐变避免发白断层）
+        int edgeAlpha = Mth.clamp(Math.round((42f + 26f * pulse) * weight), 0, 80);
+        int bandH = Math.max(16, height / 5);
+        int edgeColor = (edgeAlpha << 24) | 0xFF5FA8;
+        int edgeClear = 0x00FF5FA8;
+        g.fillGradient(0, 0, width, bandH, edgeColor, edgeClear);
+        g.fillGradient(0, height - bandH, width, height, edgeClear, edgeColor);
     }
 }

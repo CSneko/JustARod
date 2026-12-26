@@ -32,6 +32,11 @@ public abstract class OrgasmShakeMixin {
         if (player == null || !state.entityRenderState.isPlayer) {
             return;
         }
+        // Respect the vanilla accessibility slider for damage camera motion.
+        float damageTilt = mc.options.damageTiltStrength().get().floatValue();
+        if (damageTilt <= 0.0f) {
+            return;
+        }
         float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float weight = OrgasmClientEffect.intensity(partialTick);
         if (weight <= 0.004f) {
@@ -39,7 +44,7 @@ public abstract class OrgasmShakeMixin {
         }
 
         float time = OrgasmClientEffect.renderTime(player, partialTick);
-        float strength = weight * Math.min(OrgasmClientEffect.ampScale(), 1.6f);
+        float strength = weight * Math.min(OrgasmClientEffect.ampScale(), 1.6f) * damageTilt;
 
         float tx = (Mth.sin(time * 47.0f) * 0.65f + Mth.cos(time * 73.0f) * 0.35f) * 0.032f * strength;
         float ty = (Mth.cos(time * 53.0f) * 0.65f + Mth.sin(time * 81.0f) * 0.35f) * 0.028f * strength;

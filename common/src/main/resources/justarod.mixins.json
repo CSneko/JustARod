@@ -70,6 +70,7 @@
     "client.ZombieRenderStateMixin",
     "client.ZombieErosionRenderMixin",
     "client.ZombieShakingMixin",
-    "client.ZombieErosionModelMixin"
+    "client.ZombieErosionModelMixin",
+    "client.OrgasmShakeMixin"
   ]
 }

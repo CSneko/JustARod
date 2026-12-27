@@ -1,8 +1,9 @@
 package org.cneko.justarod.client.event
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import org.cneko.justarod.client.JRKeyBindings
-import org.cneko.justarod.client.screen.JRSyncScreen
+import org.cneko.justarod.packet.BodyStatsRequestPayload
 
 class RealClientTickEvent {
     companion object{
@@ -15,7 +16,9 @@ class RealClientTickEvent {
                     client.player!!.connection.sendCommand("jr urination release")
                 }
                 while (JRKeyBindings.STATUS_KEY.consumeClick()){
-                    client.setScreen(JRSyncScreen(client.player))
+                    if (client.player != null) {
+                        ClientPlayNetworking.send(BodyStatsRequestPayload(-1, true))
+                    }
                 }
             }
         }

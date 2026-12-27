@@ -16,3 +16,5 @@ neoforge/build/
 .gradle-home/
 # Kotlin 编译器会话目录
 .kotlin/
+
+generated_images/

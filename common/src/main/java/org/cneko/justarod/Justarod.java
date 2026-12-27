@@ -54,6 +54,8 @@ public class Justarod {
         org.cneko.justarod.maggot.MaggotEcologyController.init();
         org.cneko.justarod.maggot.MaggotCookingController.init();
         org.cneko.justarod.maggot.MaggotClingController.init();
+        org.cneko.justarod.roach.ChestRoachController.init();
+        org.cneko.justarod.roach.RoachFamilyController.init();
         JRNetWorkingEvents.init();
         JRCriteria.init();
 

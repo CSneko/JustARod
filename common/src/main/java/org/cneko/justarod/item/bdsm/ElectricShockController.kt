@@ -1,5 +1,7 @@
 package org.cneko.justarod.item.bdsm
 
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
@@ -27,10 +29,10 @@ class ElectricShockController(properties: Properties): Item(properties) {
             LivingEntity::class.java,
             user.boundingBox.inflate(16.0, 16.0, 16.0)
         ) {it is BDSMable && it.electricShock > 0}
-        for (entity in nearbyEntities ?: emptyList()) {
-            entity as BDSMable
+        var shocked = 0
+        for (entity in nearbyEntities) {
             // 触发电击
-            entity.hurt(user.level().damageSources().magic(), 0.2f)
+            entity.hurtServer(world, world.damageSources().magic(), 0.2f)
             // 跳起来
             entity.addDeltaMovement(Vec3(0.0, 0.5, 0.0))
             // 播放声音
@@ -53,9 +55,20 @@ class ElectricShockController(properties: Properties): Item(properties) {
                 10,
                 0.0, 0.0, 0.0, 0.1
             )
+            shocked++
+        }
+        if (shocked > 0) {
+            user.cooldowns.addCooldown(user.getItemInHand(hand), 10)
+            user.sendOverlayMessage(
+                Component.translatable("item.justarod.electric_shock_controller.triggered", shocked)
+                    .withStyle(ChatFormatting.YELLOW)
+            )
             return InteractionResult.SUCCESS
         }
-
-        return super.use(world, user, hand)
+        user.sendOverlayMessage(
+            Component.translatable("item.justarod.electric_shock_controller.no_target")
+                .withStyle(ChatFormatting.GRAY)
+        )
+        return InteractionResult.FAIL
     }
 }

@@ -1,15 +1,18 @@
 package org.cneko.justarod.item
 
+import net.minecraft.ChatFormatting
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.InteractionHand
 import org.cneko.justarod.entity.Pregnant
 import org.cneko.justarod.item.JRItems.Companion.BYT
-import java.util.function.Predicate
+import java.util.function.Consumer
 
 class FreeMatingItem(properties: Properties): Item(properties) {
     // 26.x：覆写签名参数不可空
@@ -41,6 +44,9 @@ class FreeMatingItem(properties: Properties): Item(properties) {
                         user.sendSystemMessage(Component.literal("§c你被对方传染了！"))
                     }
                 }else{
+                    if (!user.hasInfiniteMaterials()) {
+                        user.offhandItem.shrink(1)
+                    }
                     user.sendSystemMessage(Component.literal("§a交配完成！"))
                     user.sendSystemMessage(Component.literal("§b你并没有怀孕哦~"))
                     user.sendSystemMessage(Component.literal("§c你没有感染对方的疾病"))
@@ -48,6 +54,17 @@ class FreeMatingItem(properties: Properties): Item(properties) {
 
             }
         }
-        return super.interactLivingEntity(stack, user, entity, hand)
+        return InteractionResult.SUCCESS
+    }
+
+    override fun appendHoverText(
+        stack: ItemStack,
+        context: TooltipContext,
+        display: TooltipDisplay,
+        adder: Consumer<Component>,
+        type: TooltipFlag
+    ) {
+        adder.accept(Component.translatable("item.justarod.free_mating.hint").withStyle(ChatFormatting.GRAY))
+        super.appendHoverText(stack, context, display, adder, type)
     }
 }

@@ -48,6 +48,8 @@ public class JustarodClient {
         EntityRendererRegistry.register(JREntities.ASCARIS, org.cneko.justarod.client.ascaris.AscarisRenderer::new);
         EntityRendererRegistry.register(JREntities.ASCARIS_COELOMOCYTE, org.cneko.justarod.client.renderer.AscarisCoelomocyteRenderer::new);
         EntityRendererRegistry.register(JREntities.MAGGOT, org.cneko.justarod.client.maggot.MaggotRenderer::new);
+        EntityRendererRegistry.register(JREntities.COCKROACH, org.cneko.justarod.client.roach.CockroachRenderer::new);
+        EntityRendererRegistry.register(JREntities.THROWN_SLIPPER, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         // 末地烛陷阱：伪装方块渲染
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
                 org.cneko.justarod.block.JRBlockEntities.INSTANCE.getEND_ROD_TRAP(),
@@ -82,6 +84,9 @@ public class JustarodClient {
         // 蛆娘第一人称感官入侵状态机与活体血条 / 复眼 HUD
         org.cneko.justarod.client.maggot.MaggotClientState.init();
         org.cneko.justarod.client.maggot.MaggotHud.init();
+        // 蟑螂娘箱缝露触角与跳脸视觉状态机 / HUD
+        org.cneko.justarod.client.roach.CockroachClientState.init();
+        org.cneko.justarod.client.roach.CockroachHud.init();
         NekoScreenRegistry.register(JREntities.SEEEEEX_NEKO_ID, JRScreenBuilders.SEEEEEX_NEKO_INTERACTIVE_SCREEN);
         NekoScreenRegistry.register(JREntities.LOLI_NEKO_ID, JRScreenBuilders.LOLI_NEKO_INTERACTIVE_SCREEN);
         var queen = new TickTaskQueue();

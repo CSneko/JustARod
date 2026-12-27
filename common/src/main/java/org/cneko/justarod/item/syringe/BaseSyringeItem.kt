@@ -1,32 +1,57 @@
 package org.cneko.justarod.item.syringe
 
+import net.minecraft.ChatFormatting
+import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.InteractionHand
 import net.minecraft.core.BlockPos
 import net.minecraft.world.level.Level
 import org.cneko.toneko.common.mod.items.BazookaItem.Ammunition
+import java.util.function.Consumer
 
 abstract class BaseSyringeItem(properties: Properties) : Item(properties), Ammunition {
     override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResult {
-        user.let { applyEffect(it) }
-        consumeItem(user, hand)
-        return super.use(world, user, hand)
+        if (!user.isShiftKeyDown) {
+            return InteractionResult.PASS
+        }
+        if (!world.isClientSide) {
+            applyEffect(user)
+            consumeItem(user, hand)
+        }
+        return InteractionResult.SUCCESS
     }
 
     override fun interactLivingEntity(stack: ItemStack, user: Player, entity: LivingEntity, hand: InteractionHand): InteractionResult {
-        applyEffect(entity)
-        consumeItem(user, hand)
+        if (!user.level().isClientSide) {
+            applyEffect(entity)
+            consumeItem(user, hand)
+        }
         return InteractionResult.SUCCESS
     }
 
     abstract fun applyEffect(target: LivingEntity)
 
     private fun consumeItem(user: Player, hand: InteractionHand) {
-        user.getItemInHand(hand).shrink(1)
+        if (!user.hasInfiniteMaterials()) {
+            user.getItemInHand(hand).shrink(1)
+        }
+    }
+
+    override fun appendHoverText(
+        stack: ItemStack,
+        context: TooltipContext,
+        display: TooltipDisplay,
+        adder: Consumer<Component>,
+        type: TooltipFlag
+    ) {
+        adder.accept(Component.translatable("item.justarod.syringe.hint").withStyle(ChatFormatting.GRAY))
+        super.appendHoverText(stack, context, display, adder, type)
     }
 
     override fun hitOnAir(shooter: LivingEntity?, pos: BlockPos?, bazooka: ItemStack?, ammunition: ItemStack?) {

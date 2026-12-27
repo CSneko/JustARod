@@ -12,6 +12,7 @@ public class JRCommands {
                     BodyCommand.register(dispatcher);
                     AscarisCommand.register(dispatcher);
                     MaggotCommand.register(dispatcher);
+                    RoachCommand.register(dispatcher);
                     PetCommand.register(dispatcher);
                     DisassemblyCommand.register(dispatcher);
                     // TEMPORARY: remove this registration and the director package after filming.

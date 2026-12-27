@@ -15,7 +15,9 @@
       "org.cneko.justarod.test.PetGameTests",
       "org.cneko.justarod.test.DisassemblyGameTests",
       "org.cneko.justarod.test.AscarisGameTests",
-      "org.cneko.justarod.test.MaggotGameTests"
+      "org.cneko.justarod.test.MaggotGameTests",
+      "org.cneko.justarod.test.CockroachGameTests",
+      "org.cneko.justarod.test.ItemInteractionGameTests"
     ],
     "fabric-client-gametest": [
       "org.cneko.justarod.body.PlayerBodyClientGameTests",

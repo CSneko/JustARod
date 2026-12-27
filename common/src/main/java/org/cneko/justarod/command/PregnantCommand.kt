@@ -75,6 +75,7 @@ class PregnantCommand {
                 // registerXRayScan(baseCmd)
                 registerLactation(baseCmd)
                 registerParonychia(baseCmd)
+                registerUi(baseCmd)
 
                 // 3. 注册帮助命令
                 registerHelp(baseCmd)
@@ -738,10 +739,10 @@ class PregnantCommand {
                 }
             }
 
-            // 2. /jr paronychia set time <ticks> [target]
-            cmd.then(literal("set").then(
+            // 2. /jr paronychia set <ticks> [target]
+            cmd.then(
                 buildSetter("time", IntegerArgumentType.integer(0), IntegerArgumentType::getInteger) { p, v -> p.paronychia = v }
-            ))
+            )
 
             // 3. /jr paronychia bump [cause] [target] — 🔥 戏剧性触发
             val bumpCmd = literal("bump").requires { it.hasPermissionLevel(2) }
@@ -794,9 +795,9 @@ class PregnantCommand {
             // 6. /jr paronychia nail set <true/false> [target]
             //    /jr paronychia nail regrow set <ticks> [target]
             val nailCmd = literal("nail")
-            nailCmd.then(literal("set").then(
+            nailCmd.then(
                 buildSetter("removed", BoolArgumentType.bool(), BoolArgumentType::getBool) { p, v -> p.isNailRemoved = v }
-            ))
+            )
             nailCmd.then(literal("regrow").then(
                 buildSetter("ticks", IntegerArgumentType.integer(0), IntegerArgumentType::getInteger) { p, v -> p.nailRegrowTime = v }
             ))
@@ -834,6 +835,49 @@ class PregnantCommand {
 
             // 挂载到主命令
             baseCmd.then(cmd)
+        }
+
+        // ====================================================
+        // 可视化身体数值面板 (/jr ui [target] 与 /jr edit [target])
+        // ====================================================
+        private fun registerUi(baseCmd: LiteralArgumentBuilder<CommandSourceStack>) {
+            addHelp("ui", "可视化身体数值面板",
+                "/jr ui [target] §7- 打开身体数值查看/编辑界面（管理员可直接编辑并指定目标）",
+                "/jr edit [target] §7- 同 /jr ui，快速打开可视化编辑界面"
+            )
+
+            fun buildUiCommand(literalName: String): LiteralArgumentBuilder<CommandSourceStack> {
+                return literal(literalName)
+                    .executes { ctx ->
+                        val player = ctx.source.player
+                        if (player != null) {
+                            org.cneko.justarod.property.BodyStatsController.sendSnapshot(player, player, true)
+                            1
+                        } else {
+                            ctx.source.sendSystemMessage(Component.literal("§c仅玩家可打开可视化面板。"))
+                            0
+                        }
+                    }
+                    .then(argument("target", EntityArgument.entity())
+                        .requires {
+                            it.hasPermissionLevel(2) ||
+                                org.cneko.toneko.common.mod.util.PermissionUtil.has(it, "command.justarod")
+                        }
+                        .executes { ctx ->
+                            val player = ctx.source.player
+                            if (player != null) {
+                                val target = EntityArgument.getEntity(ctx, "target")
+                                if (org.cneko.justarod.property.BodyStatsController.sendSnapshot(player, target, true)) 1 else 0
+                            } else {
+                                ctx.source.sendSystemMessage(Component.literal("§c仅玩家可打开可视化面板。"))
+                                0
+                            }
+                        }
+                    )
+            }
+
+            baseCmd.then(buildUiCommand("ui"))
+            baseCmd.then(buildUiCommand("edit"))
         }
     }
 }

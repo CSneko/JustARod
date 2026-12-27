@@ -151,7 +151,7 @@ public class MaggotSwarmJarItem extends Item {
 
     /** 收纳单只活体蛆娘（右键点击实体时调用）。 */
     public static InteractionResult captureSingle(ServerLevel level, ItemStack jar, MaggotEntity maggot, Player player) {
-        if (!maggot.isAlive() || maggot.isClinging() || maggot.isBeingCooked()) {
+        if (!maggot.isAlive() || maggot.isDancing() || maggot.isClinging() || maggot.isBeingCooked()) {
             return InteractionResult.PASS;
         }
         ListTag list = readMaggotList(jar);
@@ -186,7 +186,7 @@ public class MaggotSwarmJarItem extends Item {
 
         AABB box = new AABB(center, center).inflate(SCOOP_RADIUS);
         List<MaggotEntity> candidates = level.getEntitiesOfClass(MaggotEntity.class, box,
-                m -> m.isAlive() && !m.isClinging() && !m.isBeingCooked());
+                m -> m.isAlive() && !m.isDancing() && !m.isClinging() && !m.isBeingCooked());
         candidates.sort(Comparator.comparingDouble(m -> m.distanceToSqr(center)));
 
         int scooped = 0;

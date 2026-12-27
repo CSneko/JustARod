@@ -81,6 +81,43 @@ public class MaggotGameTests {
         return p;
     }
 
+    @GameTest(maxTicks = 210)
+    public void danceSpawnsTwoTemporaryPerformers(GameTestHelper h) {
+        ServerPlayer player = survivalPlayer(h, 4.5, 2.5);
+        player.setYRot(0);
+        player.setXRot(90);
+        var level = h.getLevel();
+        var commands = level.getServer().getCommands();
+        commands.performPrefixedCommand(player.createCommandSourceStack(), "maggot dance");
+        var stage = player.getBoundingBox().inflate(4);
+        List<MaggotEntity> pair = level.getEntitiesOfClass(MaggotEntity.class, stage, MaggotEntity::isDancing);
+        h.assertTrue(pair.size() == 2 && pair.getFirst().isWild() != pair.getLast().isWild(),
+                "Dance summons one of each variant");
+        Vec3 a = pair.getFirst().position();
+        Vec3 b = pair.getLast().position();
+        h.assertTrue(Math.abs(a.z - b.z) < 0.01 && a.z > player.getZ() && Math.abs(a.x - b.x) > 1,
+                "Dancers stand side by side in front even when looking straight down");
+        commands.performPrefixedCommand(player.createCommandSourceStack(), "maggot dance");
+        h.assertTrue(level.getEntitiesOfClass(MaggotEntity.class, stage, MaggotEntity::isDancing).size() == 2,
+                "Repeated command cannot stack dancers");
+        h.runAfterDelay(155, () -> {
+            for (MaggotEntity dancer : pair) {
+                h.assertTrue(dancer.isAlive() && !dancer.shouldBeSaved() && !dancer.isPushable(),
+                        "Performers stay temporary and cannot be pushed");
+                h.assertTrue(dancer.isSilent(), "Performers stay quiet for recording");
+                h.assertTrue("animation.maggot.dance".equals(dancer.resolveActiveAnimationName(true)),
+                        "Dance overrides locomotion for both models");
+                h.assertTrue(dancer.getLookAngle().z < -0.99, "Both still face the camera");
+            }
+            h.assertTrue(a.distanceTo(pair.getFirst().position()) < 0.01 && b.distanceTo(pair.getLast().position()) < 0.01,
+                    "Neither performer wandered off");
+        });
+        h.runAfterDelay(185, () -> {
+            h.assertTrue(pair.stream().allMatch(MaggotEntity::isRemoved), "Both performers leave after the final pose");
+            h.succeed();
+        });
+    }
+
     @GameTest(maxTicks = 80)
     public void wildTamingWashBeautyBowAndAnimationResolutionWork(GameTestHelper h) {
         ServerPlayer player = survivalPlayer(h, 4.5, 4.5);

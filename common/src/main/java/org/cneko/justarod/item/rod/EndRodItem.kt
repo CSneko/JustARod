@@ -22,9 +22,11 @@ import net.minecraft.world.InteractionHand
 import net.minecraft.core.BlockPos
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.level.Level
+import net.minecraft.server.level.ServerLevel
 import org.cneko.justarod.JRAttributes
 import org.cneko.justarod.damage.JRDamageTypes
 import org.cneko.justarod.effect.JREffects
+import org.cneko.justarod.entity.Insertable
 import org.cneko.justarod.entity.Powerable
 import org.cneko.justarod.item.JRComponents
 import org.cneko.toneko.common.mod.items.BazookaItem.Ammunition
@@ -89,17 +91,23 @@ abstract class OtherUsedItem(properties: Properties):EndRodItem(properties), Oth
     override fun useOnOther(stack: ItemStack, world: Level?, user: Player, target: LivingEntity):InteractionResult{
         // 插入其它实体
         if (getInstruction() == EndRodInstructions.USE_ON_OTHER_INSERT){
+            if (world?.isClientSide == true) return InteractionResult.SUCCESS
             // 从手上减少这根末地烛
-            if (!user.isCreative()) {
+            if (!user.hasInfiniteMaterials()) {
                 stack.shrink(1)
             }
-            target.hurt(JRDamageTypes.grass(user), 3f)
+            if (world is ServerLevel) {
+                target.hurtServer(world, JRDamageTypes.grass(user), 3f)
+            }
             // TODO : 实现目标实体插入判断逻辑和取出的逻辑
-            (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.translatable("item.justarod.end_rod.insert_success"))
+            user.sendSystemMessage(Component.translatable("item.justarod.end_rod.insert_success"))
             return InteractionResult.SUCCESS
         }else if (getInstruction() == EndRodInstructions.USE_ON_OTHER_ATTACK){
+            if (world?.isClientSide == true) return InteractionResult.SUCCESS
             // 攻击其它实体
-            target.hurt(JRDamageTypes.grass(user), 1f)
+            if (world is ServerLevel) {
+                target.hurtServer(world, JRDamageTypes.grass(user), 1f)
+            }
             return InteractionResult.SUCCESS
         }
         return InteractionResult.PASS
@@ -186,19 +194,35 @@ abstract class BothUsedItem(properties: Properties) : EndRodItem(properties),Sel
         adder.accept(Component.translatable("item.justarod.end_rod.hint_both").withStyle(ChatFormatting.DARK_GRAY))
     }
     override fun useOnOther(stack: ItemStack, world: Level?, user: Player, target: LivingEntity):InteractionResult{
+        val instruction = getInstruction()
         // 插入其它实体
-        if (getInstruction() == EndRodInstructions.SELF_AND_OTHER_INSERT){
-            // 从手上减少这根末地烛
-            if (!user.isCreative()){
+        if (instruction == EndRodInstructions.SELF_AND_OTHER_INSERT || instruction == EndRodInstructions.USE_ON_OTHER_INSERT){
+            if (target !is Insertable) return InteractionResult.PASS
+            if (world?.isClientSide == true) return InteractionResult.SUCCESS
+            if (target.hasRodInside()) {
+                user.sendOverlayMessage(
+                    Component.translatable("item.justarod.insertion_pedestal.already_has_rod")
+                        .withStyle(ChatFormatting.RED)
+                )
+                return InteractionResult.FAIL
+            }
+            target.rodInside = stack.copyWithCount(1)
+            if (!user.hasInfiniteMaterials()) {
                 stack.shrink(1)
             }
-            target.hurt(user.damageSources().generic(), 3f)
-            // TODO : 实现目标实体插入判断逻辑和取出的逻辑
-            (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.translatable("item.justarod.end_rod.insert_success"))
+            if (world is ServerLevel) {
+                target.hurtServer(world, user.damageSources().generic(), 3f)
+            }
+            user.sendOverlayMessage(Component.translatable("item.justarod.end_rod.insert_success").withStyle(ChatFormatting.GREEN))
+            (target as? Player)?.sendSystemMessage(Component.translatable("item.justarod.insertion_pedestal.insert_rod"))
             return InteractionResult.SUCCESS
-        }else if (getInstruction() == EndRodInstructions.USE_ON_OTHER_ATTACK){
+        }else if (instruction == EndRodInstructions.SELF_AND_OTHER_ATTACK || instruction == EndRodInstructions.USE_ON_OTHER_ATTACK){
+            if (world?.isClientSide == true) return InteractionResult.SUCCESS
             // 攻击其它实体
-            target.hurt(user.damageSources().generic(), 1f)
+            if (world is ServerLevel) {
+                target.hurtServer(world, user.damageSources().generic(), 1f)
+            }
+            onUse(stack, world, user, -1, true, 1)
             return InteractionResult.SUCCESS
         }
         return InteractionResult.PASS
@@ -404,7 +428,11 @@ enum class EndRodInstructions{
  * 用引用比较：ItemStack.equals 只比较物品与组件，背包里另一颗相同的烛也会被判为 true。
  */
 fun isHeldInOffhand(entity: LivingEntity, stack: ItemStack): Boolean {
-    return entity.getItemInHand(InteractionHand.OFF_HAND) === stack
+    if (entity.getItemInHand(InteractionHand.OFF_HAND) !== stack) return false
+    val mainHand = entity.getItemInHand(InteractionHand.MAIN_HAND)
+    if (mainHand.item is org.cneko.justarod.item.InsertionPedestalItem && !mainHand.has(JRComponents.ROD_INSIDE)) return false
+    if (mainHand.item is org.cneko.justarod.item.electric.RemoteControlItem) return false
+    return true
 }
 
 

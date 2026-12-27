@@ -158,6 +158,10 @@ class JRItems {
             .component(DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.2f).build()))
         val ASCARIS_MOLT = org.cneko.justarod.item.medical.AscarisMoltItem(JRIds.itemProps("ascaris_molt"))
         val ASCARIS_BELL = AscarisBellItem(JRIds.itemProps("ascaris_bell").stacksTo(1))
+        // ===== 蟑螂娘（曲奇 × 绯缎）整活三件套 =====
+        val BLUE_WHITE_SLIPPER = org.cneko.justarod.roach.BlueWhiteSlipperItem(JRIds.itemProps("blue_white_slipper").stacksTo(1).durability(64))
+        val INSECTICIDE_SPRAY = org.cneko.justarod.roach.InsecticideSprayItem(JRIds.itemProps("insecticide_spray").stacksTo(1).durability(24))
+        val AMBER_CHITIN_PLATE = Item(JRIds.itemProps("amber_chitin_plate").stacksTo(64))
         val ABDOMEN_SCANNER = AbdomenScannerItem(JRIds.itemProps("abdomen_scanner").stacksTo(1))
         // ===== 粉白/野生蛆娘双形态系统 =====
         val MAGGOT_EGG = org.cneko.justarod.maggot.MaggotEggItem(JRIds.itemProps("maggot_egg").stacksTo(16))
@@ -294,6 +298,9 @@ class JRItems {
             Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_skillet_roast"), MAGGOT_SKILLET_ROAST)
             Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_live_sashimi"), MAGGOT_LIVE_SASHIMI)
             Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "maggot_onsen_pudding"), MAGGOT_ONSEN_PUDDING)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "blue_white_slipper"), BLUE_WHITE_SLIPPER)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "insecticide_spray"), INSECTICIDE_SPRAY)
+            Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MODID, "amber_chitin_plate"), AMBER_CHITIN_PLATE)
             // 注册物品组
             JR_ITEM_GROUP_KEY = ResourceKey.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MODID, "item_group"))
             JR_ITEM_GROUP = FabricCreativeModeTab.builder()
@@ -421,6 +428,11 @@ class JRItems {
                 entries.accept(MAGGOT_SKILLET_ROAST)
                 entries.accept(MAGGOT_LIVE_SASHIMI)
                 entries.accept(MAGGOT_ONSEN_PUDDING)
+                // 蟑螂娘整活三件套与掉落
+                entries.accept(BLUE_WHITE_SLIPPER)
+                entries.accept(INSECTICIDE_SPRAY)
+                entries.accept(org.cneko.justarod.block.JRBlocks.ROACH_GLUE_TRAP.asItem())
+                entries.accept(AMBER_CHITIN_PLATE)
             }
         }
     }

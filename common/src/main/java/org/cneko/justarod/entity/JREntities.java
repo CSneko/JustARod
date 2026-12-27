@@ -143,6 +143,33 @@ public class JREntities {
                     .build(MAGGOT_KEY)
     );
 
+    // ===== 蟑螂娘双形态（曲奇 × 绯缎） =====
+    public static final Identifier COCKROACH_ID = Identifier.fromNamespaceAndPath(MODID, "cockroach");
+    public static final ResourceKey<EntityType<?>> COCKROACH_KEY = ResourceKey.create(Registries.ENTITY_TYPE, COCKROACH_ID);
+    public static final EntityType<org.cneko.justarod.roach.CockroachEntity> COCKROACH = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            COCKROACH_ID,
+            EntityType.Builder.of(org.cneko.justarod.roach.CockroachEntity::new, MobCategory.CREATURE)
+                    .sized(0.54f, 1.30f)
+                    .eyeHeight(1.06f)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build(COCKROACH_KEY)
+    );
+
+    // ===== 飞掷的蓝白人字拖投掷物 =====
+    public static final Identifier THROWN_SLIPPER_ID = Identifier.fromNamespaceAndPath(MODID, "thrown_slipper");
+    public static final ResourceKey<EntityType<?>> THROWN_SLIPPER_KEY = ResourceKey.create(Registries.ENTITY_TYPE, THROWN_SLIPPER_ID);
+    public static final EntityType<org.cneko.justarod.roach.ThrownSlipperEntity> THROWN_SLIPPER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            THROWN_SLIPPER_ID,
+            EntityType.Builder.<org.cneko.justarod.roach.ThrownSlipperEntity>of(org.cneko.justarod.roach.ThrownSlipperEntity::new, MobCategory.MISC)
+                    .sized(0.35f, 0.35f)
+                    .clientTrackingRange(6)
+                    .updateInterval(2)
+                    .build(THROWN_SLIPPER_KEY)
+    );
+
     public static void init(){
         FabricDefaultAttributeRegistry.register(PET_OWNER_NEKO, NekoEntity.createNekoAttributes());
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.PLAINS),
@@ -153,6 +180,8 @@ public class JREntities {
         FabricDefaultAttributeRegistry.register(ASCARIS, org.cneko.justarod.ascaris.AscarisEntity.createAscarisAttributes());
         // 蛆娘（野外沼泽/红树林沼泽/黑森林会自然刷新野生灰白蛆娘）
         FabricDefaultAttributeRegistry.register(MAGGOT, org.cneko.justarod.maggot.MaggotEntity.createMaggotAttributes());
+        // 蟑螂娘（主要经由基地暗箱自然滋生）
+        FabricDefaultAttributeRegistry.register(COCKROACH, org.cneko.justarod.roach.CockroachEntity.createCockroachAttributes());
         BiomeModifications.addSpawn(
                 BiomeSelectors.includeByKey(
                         net.minecraft.world.level.biome.Biomes.SWAMP,

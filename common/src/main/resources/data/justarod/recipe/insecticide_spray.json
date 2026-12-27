@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "IRI",
+    "ILI"
+  ],
+  "key": {
+    "B": "minecraft:stone_button",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "L": "minecraft:lime_dye"
+  },
+  "result": {
+    "id": "justarod:insecticide_spray",
+    "count": 1
+  }
+}

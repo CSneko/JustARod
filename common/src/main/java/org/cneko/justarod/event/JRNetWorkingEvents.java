@@ -29,6 +29,7 @@ import java.util.UUID;
 
 public class JRNetWorkingEvents {
     public static void init(){
+        org.cneko.justarod.property.BodyStatsController.registerServerReceivers();
         ServerPlayNetworking.registerGlobalReceiver(FullHeatPayload.ID, (payload,context) -> {
             // 消耗体力
             Player player = context.player();

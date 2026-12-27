@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "baited=false": {
+      "model": "justarod:block/roach_glue_trap"
+    },
+    "baited=true": {
+      "model": "justarod:block/roach_glue_trap_baited"
+    }
+  }
+}

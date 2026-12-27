@@ -12,7 +12,9 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
+import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.level.Level
 import org.cneko.justarod.effect.JREffects
@@ -26,9 +28,25 @@ class GiantRodItem: OtherUsedItem(JRIds.itemProps("giant_rod").stacksTo(1).durab
         return entity.type.equals(EntityType.ENDER_DRAGON)
     }
 
+    override fun interactLivingEntity(
+        stack: ItemStack,
+        user: Player,
+        entity: LivingEntity,
+        hand: InteractionHand
+    ): InteractionResult {
+        if (!canAcceptEntity(stack, entity)) {
+            if (!user.level().isClientSide) {
+                user.sendOverlayMessage(Component.translatable("item.justarod.giant_rod.too_big").withStyle(ChatFormatting.RED))
+            }
+            return InteractionResult.FAIL
+        }
+        return useOnOther(stack, user.level(), user, entity)
+    }
+
     override fun useOnOther(stack: ItemStack, world: Level?, user: Player, target: LivingEntity): InteractionResult {
+        if (world?.isClientSide == true) return InteractionResult.SUCCESS
         if (super.useOnOther(stack, world, user, target) == InteractionResult.FAIL) {
-            (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.translatable("item.justarod.giant_rod.too_big"))
+            user.sendOverlayMessage(Component.translatable("item.justarod.giant_rod.too_big").withStyle(ChatFormatting.RED))
             return InteractionResult.FAIL
         }
         // 给目标实体高潮效果
@@ -38,7 +56,9 @@ class GiantRodItem: OtherUsedItem(JRIds.itemProps("giant_rod").stacksTo(1).durab
             target.addEffect(orgasm)
         }
         // 掉一颗龙蛋
-        target.spawnItemAtLocation(Items.DRAGON_EGG)
+        if (world?.isClientSide == false) {
+            target.spawnItemAtLocation(Items.DRAGON_EGG)
+        }
         return InteractionResult.SUCCESS
     }
 

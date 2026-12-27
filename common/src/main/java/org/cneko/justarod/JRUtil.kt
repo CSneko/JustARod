@@ -79,12 +79,9 @@ class JRUtil {
             return Identifier.fromNamespaceAndPath(MODID, path)
         }
 
-        fun ItemStack.containsEnchantment(enchantment: ResourceKey<Enchantment>): Boolean{
+        fun ItemStack.containsEnchantment(enchantment: ResourceKey<Enchantment>): Boolean {
             return this.isEnchanted && this.enchantments.entrySet().any { e ->
-                if(e.key.isBound){
-                    return e.key.value().equals(enchantment.registryKey())
-                }
-                return false
+                e.key.isBound && e.key.`is`(enchantment)
             }
         }
         fun ItemStack.getEnchantmentLevel(world: Level, enchantment: ResourceKey<Enchantment>): Int {

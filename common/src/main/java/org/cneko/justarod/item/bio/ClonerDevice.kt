@@ -13,6 +13,8 @@ import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.component.CustomData
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.Level
 import org.cneko.justarod.JREnchantments
 import org.cneko.justarod.JRUtil.Companion.getEnchantmentLevel
@@ -33,18 +35,22 @@ class ClonerDevice: Item(JRIds.itemProps("cloner_device").stacksTo(1)) {
         if (entity is Player) return InteractionResult.PASS
 
         user as INeko
-        if (user.nekoEnergy>=30){
-            user.nekoEnergy-=30
-        } else {
-            (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("§c能量不足，无法使用克隆装置。"))
-            return InteractionResult.PASS
-        }
         val stack = user.getItemInHand(hand)
         val state = stack.get(JRComponents.CLONER_STATE)?.let { ClonerState.valueOf(it) } ?: ClonerState.EMPTY
         val storedType = stack.get(JRComponents.ENTITY_TYPE)
 
+        fun tryConsumeEnergy(): Boolean {
+            if (user.nekoEnergy >= 30) {
+                user.nekoEnergy -= 30
+                return true
+            }
+            user.sendOverlayMessage(Component.literal("§c能量不足，无法使用克隆装置。"))
+            return false
+        }
+
         val handled = when (state) {
             ClonerState.EMPTY -> {
+                if (!tryConsumeEnergy()) return InteractionResult.FAIL
                 // 采集细胞
                 // 26.x：addAdditionalSaveData 为 protected 且签名改为 ValueOutput；
                 // 改用 TagValueOutput 桥接 saveWithoutId 拿到完整实体 NBT
@@ -57,25 +63,26 @@ class ClonerDevice: Item(JRIds.itemProps("cloner_device").stacksTo(1)) {
                 stack.set(JRComponents.CLONER_TRANSFERRED, false)
                 stack.set(JRComponents.CLONER_STATE, ClonerState.COLLECTED.name)
 
-                (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("§a已采集细胞（卵细胞+体细胞）。"))
+                user.sendSystemMessage(Component.literal("§a已采集细胞（卵细胞+体细胞）。"))
                 true
             }
 
             ClonerState.COLLECTED -> {
-                // 已采集但未转移，普通右键不做任何操作
-                false
+                user.sendOverlayMessage(Component.literal("§e已采集细胞，请潜行右键空气尝试细胞核转移。"))
+                return InteractionResult.FAIL
             }
 
             ClonerState.TRANSFERRED -> {
                 if (storedType == null || storedType != entity.type) {
-                    (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("§c目标不是同类生物，无法产生后代。"))
+                    user.sendSystemMessage(Component.literal("§c目标不是同类生物，无法产生后代。"))
                     true
                 } else {
+                    if (!tryConsumeEnergy()) return InteractionResult.FAIL
                     if (entity is Pregnant && entity.isFemale) {
                         entity.setChildrenType(storedType)
                         entity.setPregnant(20 * 60 * 5) // 5分钟怀孕
                         clearData(stack)
-                        (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("§a成功将细胞注入，目标已怀孕。"))
+                        user.sendSystemMessage(Component.literal("§a成功将细胞注入，目标已怀孕。"))
                         true
                     } else {
                         val world = entity.level()
@@ -105,7 +112,7 @@ class ClonerDevice: Item(JRIds.itemProps("cloner_device").stacksTo(1)) {
                                 baby.setPos(entity.x, entity.y, entity.z)
                                 world.addFreshEntity(baby)
                                 clearData(stack)
-                                (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("§a成功生成幼崽！"))
+                                user.sendSystemMessage(Component.literal("§a成功生成幼崽！"))
                                 true
                             } else false
                         } else false
@@ -140,10 +147,12 @@ class ClonerDevice: Item(JRIds.itemProps("cloner_device").stacksTo(1)) {
             if (success) {
                 stack.set(JRComponents.CLONER_TRANSFERRED, true)
                 stack.set(JRComponents.CLONER_STATE, ClonerState.TRANSFERRED.name) // ✅ 同步状态
-                (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("§a细胞核转移成功！"))
+                world.playSound(null, user.x, user.y, user.z, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8f, 1.2f)
+                user.sendSystemMessage(Component.literal("§a细胞核转移成功！"))
             } else {
                 clearData(stack)
-                (user as? net.minecraft.world.entity.player.Player)?.sendSystemMessage(Component.literal("§c细胞核转移失败。"))
+                world.playSound(null, user.x, user.y, user.z, SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, 0.7f, 1.0f)
+                user.sendSystemMessage(Component.literal("§c细胞核转移失败。"))
             }
             return InteractionResult.SUCCESS
         }

@@ -9,7 +9,7 @@ import org.cneko.justarod.item.JRComponents
  */
 class AdvancedElectricRodItem:MultiModeSelfUsedElectricRodItem(JRIds.itemProps("advanced_electric_rod").component(JRComponents.USED_TIME_MARK,0).durability(100000).component(JRComponents.SPEED,20).component(JRComponents.MODE,"zako")) {
     override fun getModes(stack: ItemStack): List<String> {
-        return listOf("zako","normal","quick")
+        return listOf(MODE_OFF,"zako","normal","quick")
     }
 
     override fun getDefaultMode(stack: ItemStack): String {
@@ -18,6 +18,7 @@ class AdvancedElectricRodItem:MultiModeSelfUsedElectricRodItem(JRIds.itemProps("
 
     override fun getRodSpeed(stack: ItemStack?): Int {
         return when (stack?.let { getMode(it) }){
+            MODE_OFF -> 0
             "zako" -> 5
             "normal" -> 15
             "quick" -> 25

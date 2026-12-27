@@ -90,6 +90,9 @@ class JRComponents{
         val CLONER_STATE: DataComponentType<String> =
             register("cloner_state", DataComponentType.builder<String>().persistent(Codec.STRING).build())
 
+        val BOUND_ITEM_ID: DataComponentType<Identifier> =
+            register("bound_item_id", DataComponentType.builder<Identifier>().persistent(Identifier.CODEC).build())
+
         private fun <T : Any> register(id: String, type: DataComponentType<T>): DataComponentType<T> {
             return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath(MODID, id), type)
         }

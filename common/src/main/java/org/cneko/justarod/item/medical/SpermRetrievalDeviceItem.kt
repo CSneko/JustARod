@@ -1,5 +1,6 @@
 package org.cneko.justarod.item.medical
 
+import net.minecraft.ChatFormatting
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
@@ -232,24 +233,23 @@ open class SpermRetrievalDeviceItem(val lifeTime: Int, settings: Properties) : M
                 adder.accept(Component.literal("§c已腐坏"))
             }
         }
+        adder.accept(Component.translatable("item.justarod.sperm_retrieval_device.hint").withStyle(ChatFormatting.DARK_GRAY))
     }
 
-    // --- 食用逻辑 ---
+    // --- 食用/自用逻辑 ---
     override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResult {
-        val stack = user.getItemInHand(hand)
-
-        return if (user.isShiftKeyDown()) {
-            super.use(world, user, hand)
-        } else {
-            // 非潜行 → 食用逻辑，但只有有精液时才允许饮用
-            if (stack.has(JRComponents.ENTITY_TYPE)) {
-                user.startUsingItem(hand)
-                InteractionResult.CONSUME
-            } else {
-                // 没有 entityType → 不可饮用
-                InteractionResult.PASS
-            }
+        if (!user.isShiftKeyDown) {
+            return InteractionResult.PASS
         }
+        val stack = user.getItemInHand(hand)
+        if (!stack.has(JRComponents.ENTITY_TYPE)) {
+            return super.use(world, user, hand)
+        }
+        if (user is Pregnant && user.isFemale && !user.isPregnant && user.menstruationCycle == Pregnant.MenstruationCycle.OVULATION) {
+            return super.use(world, user, hand)
+        }
+        user.startUsingItem(hand)
+        return InteractionResult.CONSUME
     }
 
 

@@ -53,6 +53,9 @@ public final class MaggotCommand {
         root.then(Commands.literal("pair")
                 .executes(ctx -> spawnPair(ctx.getSource().getPlayerOrException())));
 
+        root.then(Commands.literal("dance")
+                .executes(ctx -> dance(ctx.getSource().getPlayerOrException())));
+
         // /maggot cling <head|back|left_thigh|right_thigh|lap|clear|all4>
         root.then(Commands.literal("cling")
                 .then(Commands.literal("head").executes(ctx -> clingNearest(ctx.getSource().getPlayerOrException(), MaggotEntity.CLING_HEAD)))
@@ -205,6 +208,35 @@ public final class MaggotCommand {
         level.addFreshEntity(wild);
         player.sendSystemMessage(Component.literal("§d已并排召唤「人工粉白蛆娘」与「野生灰白蛆娘」双形态对照！"));
         return 1;
+    }
+
+    private static int dance(ServerPlayer player) {
+        ServerLevel level = (ServerLevel) player.level();
+        Vec3 forward = Vec3.directionFromRotation(0, player.getYRot());
+        Vec3 center = player.position().add(forward.scale(2.6));
+        Vec3 side = new Vec3(-forward.z, 0, forward.x).scale(0.7);
+        MaggotEntity art = JREntities.MAGGOT.create(level, EntitySpawnReason.COMMAND);
+        MaggotEntity wild = JREntities.MAGGOT.create(level, EntitySpawnReason.COMMAND);
+        if (art == null || wild == null) return 0;
+
+        art.configureAsArtificial();
+        wild.configureAsWild();
+        float yaw = player.getYRot() + 180f;
+        long start = level.getGameTime() + 10;
+        art.prepareDance(center.subtract(side), yaw, start);
+        wild.prepareDance(center.add(side), yaw, start);
+        if (!level.noCollision(art) || !level.noCollision(wild)
+                || !level.getEntitiesOfClass(MaggotEntity.class,
+                art.getBoundingBox().minmax(wild.getBoundingBox()), MaggotEntity::isDancing).isEmpty()) {
+            player.sendOverlayMessage(Component.literal("§e前方舞台被占用了，请留出一片空地。"));
+            return 0;
+        }
+        if (!level.addFreshEntity(art)) return 0;
+        if (!level.addFreshEntity(wild)) {
+            art.discard();
+            return 0;
+        }
+        return 2;
     }
 
     private static int clingNearest(ServerPlayer player, int slot) {
@@ -572,7 +604,7 @@ public final class MaggotCommand {
 
     private static MaggotEntity findNearest(ServerPlayer player) {
         ServerLevel level = (ServerLevel) player.level();
-        return level.getEntitiesOfClass(MaggotEntity.class, player.getBoundingBox().inflate(24.0))
+        return level.getEntitiesOfClass(MaggotEntity.class, player.getBoundingBox().inflate(24.0), m -> !m.isDancing())
                 .stream()
                 .min(Comparator.comparingDouble(m -> m.distanceToSqr(player)))
                 .orElse(null);

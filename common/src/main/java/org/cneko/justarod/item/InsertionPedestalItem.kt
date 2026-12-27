@@ -5,6 +5,7 @@ import org.cneko.justarod.spawnItemAtLocation
 
 import net.minecraft.ChatFormatting
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.SlotAccess
@@ -38,17 +39,22 @@ class InsertionPedestalItem:Item(JRIds.itemProps("insertion_pedestal").stacksTo(
     private fun canLoadRod(candidate: ItemStack): Boolean =
         !candidate.isEmpty && candidate.item is SelfUsedItemInterface
 
-    private fun tryUnloadToPlayer(player: Player, usingStack: ItemStack): Boolean {
-        val givingStack = usingStack.getOrDefault(JRComponents.ROD_INSIDE, ItemStack.EMPTY)
-        if (givingStack.isEmpty) return false
-        val copy = givingStack.copy()
-        usingStack.remove(JRComponents.ROD_INSIDE)
-        if (!player.addItem(copy)) {
-            player.spawnItemAtLocation(copy)
+    private fun tryInsertIntoSelf(level: Level, player: Player, usingStack: ItemStack): InteractionResult {
+        if (player !is Insertable) return InteractionResult.PASS
+        if (level.isClientSide) return InteractionResult.SUCCESS
+        if (player.hasRodInside()) {
+            player.sendOverlayMessage(
+                Component.translatable("item.justarod.insertion_pedestal.already_has_rod")
+                    .withStyle(ChatFormatting.RED)
+            )
+            return InteractionResult.FAIL
         }
-        player.playSound(SoundEvents.BUNDLE_REMOVE_ONE, 0.8f, 1.0f)
-        return true
+        player.insertRod(player, usingStack)
+        level.playSound(null, player.x, player.y, player.z, SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.9f, 1.0f)
+        return InteractionResult.SUCCESS
     }
+
+    override fun isFoil(stack: ItemStack): Boolean = stack.has(JRComponents.ROD_INSIDE)
 
     /** 背包里右键叠放装填/取出：拿着自用型末地烛右键点底座装入；空光标右键点已装填底座取出。 */
     override fun overrideOtherStackedOnMe(
@@ -101,12 +107,29 @@ class InsertionPedestalItem:Item(JRIds.itemProps("insertion_pedestal").stacksTo(
             player.playSound(SoundEvents.BUNDLE_REMOVE_ONE, 0.8f, 1.0f)
             return true
         }
-        if (current.isEmpty && canLoadRod(target) && slot.mayPickup(player)) {
-            val taken = slot.safeTake(1, 1, player)
-            if (!taken.isEmpty) {
-                stack.set(JRComponents.ROD_INSIDE, taken)
+        if (canLoadRod(target) && slot.mayPickup(player)) {
+            if (current.isEmpty) {
+                val taken = slot.safeTake(1, 1, player)
+                if (!taken.isEmpty) {
+                    stack.set(JRComponents.ROD_INSIDE, taken)
+                    player.playSound(SoundEvents.BUNDLE_INSERT, 0.8f, 1.0f)
+                    return true
+                }
+            } else if (target.count == 1 && slot.mayPlace(current)) {
+                slot.set(current.copy())
+                stack.set(JRComponents.ROD_INSIDE, target.copy())
                 player.playSound(SoundEvents.BUNDLE_INSERT, 0.8f, 1.0f)
                 return true
+            } else {
+                val taken = slot.safeTake(1, 1, player)
+                if (!taken.isEmpty) {
+                    stack.set(JRComponents.ROD_INSIDE, taken)
+                    if (!player.addItem(current.copy())) {
+                        player.drop(current.copy(), false)
+                    }
+                    player.playSound(SoundEvents.BUNDLE_INSERT, 0.8f, 1.0f)
+                    return true
+                }
             }
         }
         return false
@@ -114,26 +137,42 @@ class InsertionPedestalItem:Item(JRIds.itemProps("insertion_pedestal").stacksTo(
 
     // 26.x：参数改为非空
     override fun interactLivingEntity(stack: ItemStack, user: Player, entity: LivingEntity, hand: InteractionHand): InteractionResult {
-        if (entity is Insertable && !user.level().isClientSide){
-            // 已经在里面了哇，塞不进去啦
-            if(entity.hasRodInside()){
-                user.sendSystemMessage(Component.translatable("item.justarod.insertion_pedestal.already_has_rod"))
-                return InteractionResult.FAIL
+        if (entity !is Insertable) {
+            return super.interactLivingEntity(stack, user, entity, hand)
+        }
+        val rod: ItemStack = stack.getOrDefault(JRComponents.ROD_INSIDE, ItemStack.EMPTY)
+        if (rod.isEmpty) {
+            if (!user.level().isClientSide) {
+                user.sendOverlayMessage(
+                    Component.translatable("item.justarod.insertion_pedestal.no_rod")
+                        .withStyle(ChatFormatting.RED)
+                )
             }
-            val rod: ItemStack = stack.getOrDefault(JRComponents.ROD_INSIDE, ItemStack.EMPTY)
-            if (rod.isEmpty){
-                // 什么也没有呢...
-                user.sendSystemMessage(Component.translatable("item.justarod.insertion_pedestal.no_rod"))
-                return InteractionResult.FAIL
-            }
-            // 插入
-            entity.insertRod(user, stack)
+            return InteractionResult.FAIL
+        }
+        if (user.level().isClientSide) {
             return InteractionResult.SUCCESS
         }
-        return super.interactLivingEntity(stack, user, entity, hand)
+        // 已经在里面了哇，塞不进去啦
+        if (entity.hasRodInside()) {
+            user.sendOverlayMessage(
+                Component.translatable("item.justarod.insertion_pedestal.already_has_rod")
+                    .withStyle(ChatFormatting.RED)
+            )
+            return InteractionResult.FAIL
+        }
+        val rodName = rod.hoverName.copy()
+        // 插入
+        entity.insertRod(user, stack)
+        entity.level().playSound(null, entity.x, entity.y, entity.z, SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.9f, 0.9f)
+        user.sendOverlayMessage(
+            Component.translatable("item.justarod.insertion_pedestal.insert_success", rodName, entity.displayName)
+                .withStyle(ChatFormatting.GREEN)
+        )
+        return InteractionResult.SUCCESS
     }
 
-    /** 潜行右键空气或副手持末地烛装入/取出，不再局限于必须对着方块。 */
+    /** 副手持自用末地烛右键装入；已装填时潜行右键对自己插入。 */
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResult {
         val usingStack = player.getItemInHand(hand)
         if (hand == InteractionHand.MAIN_HAND) {
@@ -154,10 +193,7 @@ class InsertionPedestalItem:Item(JRIds.itemProps("insertion_pedestal").stacksTo(
             }
         }
         if (player.isShiftKeyDown && usingStack.has(JRComponents.ROD_INSIDE)) {
-            if (!level.isClientSide) {
-                tryUnloadToPlayer(player, usingStack)
-            }
-            return InteractionResult.SUCCESS
+            return tryInsertIntoSelf(level, player, usingStack)
         }
         return super.use(level, player, hand)
     }
@@ -166,10 +202,7 @@ class InsertionPedestalItem:Item(JRIds.itemProps("insertion_pedestal").stacksTo(
         val player = context.player
         val usingStack = context.itemInHand
         if (player != null && player.isShiftKeyDown && usingStack.has(JRComponents.ROD_INSIDE)) {
-            if (!context.level.isClientSide) {
-                tryUnloadToPlayer(player, usingStack)
-            }
-            return InteractionResult.SUCCESS
+            return tryInsertIntoSelf(context.level, player, usingStack)
         }
         return super.useOn(context)
     }
@@ -194,8 +227,8 @@ class InsertionPedestalItem:Item(JRIds.itemProps("insertion_pedestal").stacksTo(
     }
 
     override fun hitOnEntity(shooter: LivingEntity?, target: LivingEntity?, bazooka: ItemStack?, ammo: ItemStack?) {
-        if (target is Insertable && shooter is Player && !target.level().isClientSide){
-            interactLivingEntity(ammo!!, shooter, target!!, InteractionHand.MAIN_HAND)
+        if (ammo != null && target is Insertable && shooter is Player && !target.level().isClientSide) {
+            interactLivingEntity(ammo, shooter, target, InteractionHand.MAIN_HAND)
         }
     }
 
@@ -223,8 +256,8 @@ fun ServerPlayer.hasRodInside(): Boolean{
 }
 fun <T> T.insertRod(player: Player,pedestal: ItemStack): InteractionResult
         where T : LivingEntity, T : Insertable {
-    this.rodInside = pedestal.getOrDefault(JRComponents.ROD_INSIDE, ItemStack.EMPTY)
-    if (!player.isCreative) {
+    this.rodInside = pedestal.getOrDefault(JRComponents.ROD_INSIDE, ItemStack.EMPTY).copy()
+    if (!player.hasInfiniteMaterials()) {
         pedestal.remove(JRComponents.ROD_INSIDE)
     }
     // 受伤（26.x：Entity#hurt(DamageSource,float) 移除，改用 hurtServer）

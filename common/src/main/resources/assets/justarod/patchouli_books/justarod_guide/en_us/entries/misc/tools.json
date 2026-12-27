@@ -12,17 +12,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "justarod:retriever",
-      "text": "$(item)Retriever$() — «Pull it out, then put it back in.» Use on a creature with a rod inside to retrieve that rod."
-    },
-    {
-      "type": "patchouli:spotlight",
-      "item": "justarod:insertion_pedestal",
       "text": "$(item)Retriever$() — «Pull it out, then put it back in.» Right-click a creature with a rod inside to retrieve it ($(#FF69B4)sneak-use in air$() to retrieve from yourself)."
     },
     {
       "type": "patchouli:spotlight",
       "item": "justarod:insertion_pedestal",
-      "text": "$(item)Insertion Pedestal$() — $(#FF69B4)right-click with a self-use rod in inventory$() (or offhand) to load, right-click an insertable target to install, and sneak-use in air to unload."
+      "text": "$(item)Insertion Pedestal$() — $(#FF69B4)right-click with a self-use rod in inventory$() (or offhand) to load, right-click an insertable target to install, $(#FF69B4)sneak-use for self$(), and empty-cursor right-click in inventory to unload."
     },
     {
       "type": "patchouli:spotlight",

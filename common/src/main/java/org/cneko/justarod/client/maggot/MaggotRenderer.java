@@ -48,6 +48,7 @@ public class MaggotRenderer extends GeoEntityRenderer<MaggotEntity, MaggotRender
     public static final class State extends EntityRenderState implements GeoRenderState {
         private final Map<DataTicket<?>, Object> data = new Reference2ObjectOpenHashMap<>();
         boolean wild = false;
+        boolean dancing;
         float visualScale = 1.0f;
         float tailPlumpScale = 1.0f;
         float tailBounceY = 0f;
@@ -152,6 +153,7 @@ public class MaggotRenderer extends GeoEntityRenderer<MaggotEntity, MaggotRender
     public void captureDefaultRenderState(MaggotEntity animatable, Void unused, State state, float partialTick) {
         super.captureDefaultRenderState(animatable, unused, state, partialTick);
         state.wild = animatable.isWild();
+        state.dancing = animatable.isDancing();
         state.visualScale = animatable.getEffectiveScale();
         state.reactorDuty = animatable.isOnReactorDuty();
 
@@ -194,6 +196,7 @@ public class MaggotRenderer extends GeoEntityRenderer<MaggotEntity, MaggotRender
     public void adjustModelBonesForRender(RenderPassInfo<State> renderPassInfo, BoneSnapshots snapshots) {
         super.adjustModelBonesForRender(renderPassInfo, snapshots);
         State state = renderPassInfo.renderState();
+        if (state.dancing) return; // 舞蹈已包含尾巴、呆毛和表情的关键帧
 
         // 反应堆集群/中远距轻量化骨骼快速路径：完整保留原版 32/35 骨高精度模型与 GeckoLib 主动画，
         // 仅省略每帧数十次字符串查表与次级微表情/弹簧/胃波脚本（洗净隐藏飞虫仍照常生效）
@@ -666,6 +669,7 @@ public class MaggotRenderer extends GeoEntityRenderer<MaggotEntity, MaggotRender
         private static final Identifier MODEL_WILD = Identifier.fromNamespaceAndPath(Justarod.MODID, "entity/maggot_wild");
         private static final Identifier ANIM_ART = Identifier.fromNamespaceAndPath(Justarod.MODID, "entity/maggot");
         private static final Identifier ANIM_WILD = Identifier.fromNamespaceAndPath(Justarod.MODID, "entity/maggot_wild");
+        private static final Identifier ANIM_DANCE = Identifier.fromNamespaceAndPath(Justarod.MODID, "entity/maggot_dance");
         private static final Identifier TEX_ART = Identifier.fromNamespaceAndPath(Justarod.MODID, "textures/entity/maggot.png");
         private static final Identifier TEX_WILD = Identifier.fromNamespaceAndPath(Justarod.MODID, "textures/entity/maggot_wild.png");
 
@@ -681,6 +685,7 @@ public class MaggotRenderer extends GeoEntityRenderer<MaggotEntity, MaggotRender
 
         @Override
         public Identifier getAnimationResource(MaggotEntity animatable) {
+            if (animatable.isDancing()) return ANIM_DANCE;
             return animatable.isWild() ? ANIM_WILD : ANIM_ART;
         }
     }

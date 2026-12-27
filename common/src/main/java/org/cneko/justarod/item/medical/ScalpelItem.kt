@@ -176,7 +176,6 @@ class ScalpelItem(properties: Properties) : MedicalItem(JRIds.itemProps("scalpel
                 }
                 target.hurt(target.level().damageSources().generic(), 1000f)
             }
-            consumeItem(user, target, stack, hand)
             return
         }
 
@@ -265,7 +264,10 @@ class ScalpelItem(properties: Properties) : MedicalItem(JRIds.itemProps("scalpel
      * 消耗手术刀的耐久度
      */
     override fun consumeItem(user: Player, target: LivingEntity, stack: ItemStack, hand: InteractionHand) {
-        stack.hurtAndBreak(1, user, EquipmentSlot.MAINHAND)
+        if (!user.hasInfiniteMaterials()) {
+            val slot = if (hand == InteractionHand.MAIN_HAND) EquipmentSlot.MAINHAND else EquipmentSlot.OFFHAND
+            stack.hurtAndBreak(1, user, slot)
+        }
     }
 
     /**

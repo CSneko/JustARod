@@ -71,6 +71,8 @@
     "client.ZombieErosionRenderMixin",
     "client.ZombieShakingMixin",
     "client.ZombieErosionModelMixin",
-    "client.OrgasmShakeMixin"
+    "client.OrgasmShakeMixin",
+    "client.ChestRoachLidMixin",
+    "client.CockroachCameraMixin"
   ]
 }

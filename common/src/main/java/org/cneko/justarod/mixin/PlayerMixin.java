@@ -73,6 +73,8 @@ public abstract class PlayerMixin implements Powerable, Pregnant, BDSMable {
     @Unique
     private int menstruationComfort = 0;
     @Unique
+    private Pregnant.MenstruationCycle currentCycle = Pregnant.MenstruationCycle.NONE;
+    @Unique
     private boolean sterilization = false;
     @Unique
     private boolean ectopicPregnancy = false;
@@ -278,6 +280,16 @@ public abstract class PlayerMixin implements Powerable, Pregnant, BDSMable {
     @Override
     public int getMenstruationComfort() {
         return menstruationComfort;
+    }
+
+    @Override
+    public Pregnant.MenstruationCycle getCurrentCycle() {
+        return currentCycle;
+    }
+
+    @Override
+    public void setCurrentCycle(Pregnant.MenstruationCycle currentCycle) {
+        this.currentCycle = currentCycle != null ? currentCycle : Pregnant.MenstruationCycle.NONE;
     }
 
     @Override

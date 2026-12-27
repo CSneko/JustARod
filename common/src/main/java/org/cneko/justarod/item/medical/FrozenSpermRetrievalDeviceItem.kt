@@ -63,14 +63,4 @@ class FrozenSpermRetrievalDeviceItem(properties: Properties) : SpermRetrievalDev
     }
 
     override fun getUseAnimation(stack: ItemStack): ItemUseAnimation = ItemUseAnimation.DRINK
-
-    override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResult {
-        val stack = user.getItemInHand(hand)
-        // 只有有精液时才能饮用
-        return if (stack.has(JRComponents.ENTITY_TYPE)) {
-            super.use(world, user, hand)
-        } else {
-            InteractionResult.PASS
-        }
-    }
 }

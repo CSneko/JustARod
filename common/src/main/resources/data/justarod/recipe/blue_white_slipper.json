@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LWL",
+    " B "
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "W": "minecraft:white_wool",
+    "B": "minecraft:blue_dye"
+  },
+  "result": {
+    "id": "justarod:blue_white_slipper",
+    "count": 1
+  }
+}

@@ -6,8 +6,10 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.SlotAccess
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.ClickAction
@@ -16,7 +18,8 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.Level
-import org.cneko.toneko.common.mod.misc.ToNekoComponents
+import org.cneko.justarod.entity.Insertable
+import org.cneko.justarod.item.JRComponents
 
 /*
 被别人远控会怎么样呢... 虽然咱没有过...
@@ -26,7 +29,8 @@ class RemoteControlItem(properties: Properties): Item(JRIds.itemProps("remote_co
     private fun bindRod(remote: ItemStack, rodStack: ItemStack, player: Player): Boolean {
         val rodItem = rodStack.item as? MultiModeSelfUsedElectricRodItem ?: return false
         val id = BuiltInRegistries.ITEM.getKey(rodItem)
-        remote.set(ToNekoComponents.ITEM_ID_COMPONENT, id)
+        remote.set(JRComponents.BOUND_ITEM_ID, id)
+        remote.set(JRComponents.MODE, rodItem.getMode(rodStack))
         player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.7f, 1.3f)
         if (player is ServerPlayer) {
             player.sendOverlayMessage(Component.translatable(
@@ -74,7 +78,7 @@ class RemoteControlItem(properties: Properties): Item(JRIds.itemProps("remote_co
             }
         }
 
-        val id = stack.get(ToNekoComponents.ITEM_ID_COMPONENT)
+        val id = stack.get(JRComponents.BOUND_ITEM_ID)
         val item = id?.let { BuiltInRegistries.ITEM.getValue(it) } as? MultiModeSelfUsedElectricRodItem
         if (item == null) {
             if (!world.isClientSide && user is ServerPlayer) {
@@ -97,22 +101,41 @@ class RemoteControlItem(properties: Properties): Item(JRIds.itemProps("remote_co
             return InteractionResult.SUCCESS
         } else {
             if (!world.isClientSide) {
-                val players = world.players().filter { user.distanceTo(it) < 10f }
+                val targetMode = item.getMode(stack)
+                val targets = world.getEntitiesOfClass(
+                    LivingEntity::class.java,
+                    user.boundingBox.inflate(10.0)
+                ) { user.distanceTo(it) <= 10f }
                 var switched = 0
-                players.forEach { target ->
-                    val offhand = target.getItemInHand(InteractionHand.OFF_HAND)
-                    if (offhand.item == item) {
-                        item.switchMode(offhand)
-                        switched++
+                targets.forEach { target ->
+                    val inside = (target as? Insertable)?.rodInside
+                    if (inside != null && !inside.isEmpty && inside.item == item) {
+                        if (item.setMode(inside, targetMode)) switched++
                     }
+                    if (target !== user) {
+                        val offhand = target.getItemInHand(InteractionHand.OFF_HAND)
+                        if (!offhand.isEmpty && offhand.item == item) {
+                            if (item.setMode(offhand, targetMode)) switched++
+                        }
+                    }
+                }
+                if (switched > 0) {
+                    world.playSound(null, user.x, user.y, user.z, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.7f, 1.3f)
                 }
                 if (user is ServerPlayer) {
                     if (switched > 0) {
-                        user.sendOverlayMessage(Component.translatable("item.justarod.remote_control.triggered", switched)
-                            .withStyle(ChatFormatting.LIGHT_PURPLE))
+                        user.sendOverlayMessage(
+                            Component.translatable(
+                                "item.justarod.remote_control.triggered",
+                                switched,
+                                item.getTranslatableMode(targetMode)
+                            ).withStyle(ChatFormatting.LIGHT_PURPLE)
+                        )
                     } else {
-                        user.sendOverlayMessage(Component.translatable("item.justarod.remote_control.no_target")
-                            .withStyle(ChatFormatting.GRAY))
+                        user.sendOverlayMessage(
+                            Component.translatable("item.justarod.remote_control.no_target")
+                                .withStyle(ChatFormatting.GRAY)
+                        )
                     }
                 }
             }
@@ -127,7 +150,7 @@ class RemoteControlItem(properties: Properties): Item(JRIds.itemProps("remote_co
         adder: java.util.function.Consumer<Component>,
         type: TooltipFlag
     ) {
-        val item = stack.get(ToNekoComponents.ITEM_ID_COMPONENT)?.let {
+        val item = stack.get(JRComponents.BOUND_ITEM_ID)?.let {
             BuiltInRegistries.ITEM.getValue(it)
         }
         if (item is MultiModeSelfUsedElectricRodItem){

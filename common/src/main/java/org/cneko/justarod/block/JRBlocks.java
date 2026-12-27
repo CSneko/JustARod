@@ -432,6 +432,18 @@ public class JRBlocks {
             block -> new org.cneko.justarod.maggot.MaggotCryoCoolerBlock.Item(block, JRIds.itemProps("maggot_cryo_cooler"))
     );
 
+    /** 甜点粘虫板（蟑螂屋）：放甜食激活诱饵粘住野生蟑螂娘，若粘住曲奇会引来绯缎飞扑撕板救妹！ */
+    public static final Block ROACH_GLUE_TRAP = registerWithTooltip(
+            new org.cneko.justarod.roach.RoachGlueTrapBlock(JRIds.blockProps("roach_glue_trap")
+                    .mapColor(MapColor.SAND)
+                    .strength(0.3f, 0.5f)
+                    .noCollision()
+                    .noOcclusion()
+                    .sound(SoundType.SLIME_BLOCK)),
+            "roach_glue_trap",
+            "block.justarod.roach_glue_trap.hint"
+    );
+
     private static Block playerTissue(String name, MapColor color, int light) {
         return register(new Block(JRIds.blockProps(name).mapColor(color)
                 .strength(0.85f, 2.0f).sound(SoundType.SHROOMLIGHT).lightLevel(state -> light)), name, true);

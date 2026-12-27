@@ -48,6 +48,16 @@ public class JRClientNetworkingEvents {
                 }
             });
         });
+        ClientPlayNetworking.registerGlobalReceiver(BodyStatsOpenPayload.ID, (payload, context) -> {
+            context.client().execute(() -> {
+                Minecraft mc = context.client();
+                if (mc.screen instanceof org.cneko.justarod.client.screen.JRSyncScreen syncScreen) {
+                    syncScreen.applySnapshot(payload);
+                } else if (payload.openIfClosed()) {
+                    mc.setScreen(new org.cneko.justarod.client.screen.JRSyncScreen(payload));
+                }
+            });
+        });
         ClientPlayNetworking.registerGlobalReceiver(BDSMPayload.ID, (payload, context) -> {
             UUID uuid = UUID.fromString(payload.uuid());
             Player player = Minecraft.getInstance().player;

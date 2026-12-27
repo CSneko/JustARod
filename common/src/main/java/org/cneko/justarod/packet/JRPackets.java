@@ -15,6 +15,9 @@ public class JRPackets {
         PayloadTypeRegistry.clientboundPlay().register(FrictionPayload.ID, FrictionPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(FullHeatPayload.ID, FullHeatPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(JRSyncPayload.ID, JRSyncPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(BodyStatsRequestPayload.ID, BodyStatsRequestPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(BodyStatsOpenPayload.ID, BodyStatsOpenPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(BodyStatsEditPayload.ID, BodyStatsEditPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(MatePayload.ID, MatePayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(PassiveMatingPayload.ID, PassiveMatingPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(RavennPassiveMatingPayload.ID,RavennPassiveMatingPayload.CODEC);
@@ -38,5 +41,7 @@ public class JRPackets {
         // ===== 蛆娘第一人称感官入侵与贴贴管理 =====
         PayloadTypeRegistry.clientboundPlay().register(MaggotVisualEventPayload.ID, MaggotVisualEventPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(MaggotActionPayload.ID, MaggotActionPayload.CODEC);
+        // ===== 蟑螂娘箱缝露触角与跳脸演出 =====
+        PayloadTypeRegistry.clientboundPlay().register(CockroachVisualEventPayload.ID, CockroachVisualEventPayload.CODEC);
     }
 }

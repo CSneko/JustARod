@@ -825,7 +825,7 @@ public class MaggotThermoReactorBlockEntity extends BlockEntity implements JREne
     private List<MaggotEntity> findLiveMaggotsInChamber(ServerLevel sl) {
         if (bounds == null) return List.of();
         return sl.getEntitiesOfClass(MaggotEntity.class, bounds.innerBox(worldPosition.getY()),
-                m -> m.isAlive() && !m.isClinging() && !m.isBeingCooked());
+                m -> m.isAlive() && !m.isDancing() && !m.isClinging() && !m.isBeingCooked());
     }
 
     private void updateLiveSwarmStats(List<MaggotEntity> inside, BlockPos core, MultiblockBounds b) {

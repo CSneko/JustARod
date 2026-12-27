@@ -41,6 +41,8 @@ neoforge/  NeoForge 加载器入口（运行时由 Forgified Fabric API 提供 F
 
 # 如何使用
 
+录制蛆娘双人舞时，站在平地上，面向一片空地输入 `/maggot dance`。人工粉白和野生灰白蛆娘会在前方约 2.6 格并排面向你，半秒后同步跳舞 8 秒，定格半秒后自动退场。演出不播放音乐。
+
 身体拆卸玩法、按键与拍摄指令见 [身体拆卸说明](docs/body-disassembly.md)。
 
 反向驯服玩法、荒诞感配置和临时拍摄指令见 [反向驯服说明](docs/reverse-taming.md)。

@@ -169,6 +169,9 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
     private static final DustParticleOptions FLESH_RED_DUST = new DustParticleOptions(0x8C1E22, 0.95f);
     private static final DustParticleOptions WARM_STEAM_DUST = new DustParticleOptions(0xFFD6B8, 0.85f);
 
+    private static final int DANCE_TICKS = 8 * 20;
+    private static final RawAnimation DANCE = RawAnimation.begin().thenPlayAndHold("animation.maggot.dance");
+
     // ===== GeckoLib 5.5 人工版动画缓存 =====
     private static final RawAnimation ART_REST = RawAnimation.begin().thenLoop("animation.maggot.rest");
     private static final RawAnimation ART_IDLE = RawAnimation.begin().thenLoop("animation.maggot.idle");
@@ -242,6 +245,8 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
             SynchedEntityData.defineId(MaggotEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_REACTOR_DUTY =
             SynchedEntityData.defineId(MaggotEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Long> DATA_DANCE_START =
+            SynchedEntityData.defineId(MaggotEntity.class, EntityDataSerializers.LONG);
 
     private final AnimatableInstanceCache animCache = GeckoLibUtil.createInstanceCache(this);
     private final MaggotBackpackContainer backpack = new MaggotBackpackContainer(this);
@@ -384,6 +389,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
         builder.define(DATA_COOK_MODE, COOK_MODE_NONE);
         builder.define(DATA_COOK_PROGRESS, 0);
         builder.define(DATA_REACTOR_DUTY, false);
+        builder.define(DATA_DANCE_START, -1L);
     }
 
     @Override
@@ -558,12 +564,21 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<MaggotEntity>("main", 4, state ->
-                state.setAndContinue(resolveMainAnimation(state.isMoving()))));
+        controllers.add(new AnimationController<MaggotEntity>("main", 4, state -> {
+            RawAnimation animation = resolveMainAnimation(state.isMoving());
+            state.setAnimation(animation);
+            if (animation == DANCE) {
+                // 两位舞者共用世界时钟，镜头移开再回来时也能接上同一拍。
+                state.controller().setTransitionTicks(0);
+                double ticks = danceTicks() + state.renderState().getPartialTick();
+                state.controller().setAnimationTime(Mth.clamp(ticks, 0.0, DANCE_TICKS) / 20.0);
+            }
+            return PlayState.CONTINUE;
+        }));
 
         controllers.add(new AnimationController<MaggotEntity>("blink", 2, state -> {
             int mood = this.getMoodState();
-            if (this.isOnReactorDuty()
+            if (isDancing() || this.isOnReactorDuty()
                     || this.getPoseState().blocksBlink() || mood == MOOD_CREEPY_STARE || mood == MOOD_FEAST
                     || mood == MOOD_PUPATING || mood == MOOD_LIQUEFYING
                     || mood == MOOD_COOKING_STRUGGLE || mood == MOOD_COOKING_ONSEN) {
@@ -574,6 +589,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
     }
 
     public RawAnimation resolveMainAnimation(boolean controllerMoving) {
+        if (isDancing()) return DANCE;
         boolean wild = this.isWild();
         MaggotPoseState pose = this.getPoseState();
         if (this.isBeingCooked()) {
@@ -688,22 +704,52 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
         level.playSound(null, blockPosition(), SoundEvents.SLIME_SQUISH, SoundSource.NEUTRAL, 0.75f, 0.85f);
     }
 
+    /** 仅由 /maggot dance 在生成临时舞者时调用。 */
+    public void prepareDance(Vec3 pos, float yaw, long start) {
+        entityData.set(DATA_DANCE_START, start);
+        snapTo(pos, yaw, 0);
+        setYHeadRot(yaw);
+        setYBodyRot(yaw);
+        setNoAi(true);
+        setNoGravity(true);
+        setInvulnerable(true);
+        setSilent(true);
+    }
+
+    public boolean isDancing() {
+        return entityData.get(DATA_DANCE_START) >= 0;
+    }
+
+    private long danceTicks() {
+        return level().getGameTime() - entityData.get(DATA_DANCE_START);
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+        return !isDancing() && super.shouldBeSaved();
+    }
+
+    @Override
+    public boolean isPickable() {
+        return !isDancing() && super.isPickable();
+    }
+
     // ===== 贴贴挂件时禁用推挤碰撞 =====
 
     @Override
     public boolean isPushable() {
-        return !isClinging() && !isBeingCooked() && !isOnReactorDuty() && super.isPushable();
+        return !isDancing() && !isClinging() && !isBeingCooked() && !isOnReactorDuty() && super.isPushable();
     }
 
     @Override
     protected void doPush(Entity entity) {
-        if (isClinging() || isBeingCooked() || isOnReactorDuty()) return;
+        if (isDancing() || isClinging() || isBeingCooked() || isOnReactorDuty()) return;
         super.doPush(entity);
     }
 
     @Override
     public void push(Entity entity) {
-        if (isClinging() || isBeingCooked() || isOnReactorDuty()) return;
+        if (isDancing() || isClinging() || isBeingCooked() || isOnReactorDuty()) return;
         super.push(entity);
     }
 
@@ -711,7 +757,12 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
 
     @Override
     public void tick() {
+        if (isDancing()) setDeltaMovement(Vec3.ZERO);
         super.tick();
+        if (isDancing()) {
+            if (!level().isClientSide() && danceTicks() >= DANCE_TICKS + 10) discard();
+            return;
+        }
         if (!level().isClientSide() && this.reactorDutyTicks > 0) {
             this.reactorDutyTicks--;
             if (this.reactorDutyTicks == 0 && entityData.get(DATA_REACTOR_DUTY)) {

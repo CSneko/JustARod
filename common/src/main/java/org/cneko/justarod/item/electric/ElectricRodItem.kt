@@ -75,6 +75,7 @@ abstract class ElectricRodItem(properties: Properties) : EndRodItem(properties) 
 
     override fun damage(stack: ItemStack, amount: Int, world: Level?) {
         super.damage(stack, amount, world)
+        stack.damageValue = stack.damageValue.coerceAtMost(stack.maxDamage)
         this.setStoredEnergy(stack, (stack.maxDamage - stack.damageValue).toLong())
     }
 
@@ -116,7 +117,7 @@ abstract class SelfUsedElectricRodItem(properties: Properties) : ElectricRodItem
         super.inventoryTick(stack, world, entity, slot)
 
         // 如果耐久为0或者实体不是LivingEntity，则不处理
-        if(stack.damageValue == stack.maxDamage || entity !is LivingEntity) return
+        if (stack.damageValue >= stack.maxDamage || entity !is LivingEntity) return
 
         // 只在服务端执行使用逻辑（效果/伤害/移动由服务端决定并同步给客户端）
         if (world.isClientSide) return
@@ -125,11 +126,21 @@ abstract class SelfUsedElectricRodItem(properties: Properties) : ElectricRodItem
 
         // 只有副手这一份才触发；用引用比较，避免背包里组件相同的另一颗也被判成「手上这份」
         if (isHeldInOffhand(e, stack)) {
+            if (this is MultiModeSelfUsedElectricRodItem && getMode(stack) == MultiModeSelfUsedElectricRodItem.MODE_OFF) return
             // 减少一点耐久 (即使没耐久也不损坏)
-            stack.damageValue++
+            stack.damageValue = (stack.damageValue + 1).coerceAtMost(stack.maxDamage)
             // 执行
             useOnSelf(stack, world, e, slot?.ordinal ?: -1, true)
         }
+    }
+
+    /** 已插入体内：由 Insertable 每 tick 调用。 */
+    override fun tickInserted(stack: ItemStack, world: Level?, entity: LivingEntity) {
+        if (world?.isClientSide == true) return
+        if (stack.damageValue >= stack.maxDamage) return
+        if (this is MultiModeSelfUsedElectricRodItem && getMode(stack) == MultiModeSelfUsedElectricRodItem.MODE_OFF) return
+        stack.damageValue = (stack.damageValue + 1).coerceAtMost(stack.maxDamage)
+        useOnSelf(stack, world, entity, -1, true)
     }
     override fun getInstruction(): EndRodInstructions {
         return EndRodInstructions.USE_ON_SELF

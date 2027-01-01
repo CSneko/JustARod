@@ -19,7 +19,7 @@ public record JRSyncPayload(List<Object> values) implements CustomPacketPayload 
     // 写入：遍历注册表，取出对应的值写入 Buf
     @SuppressWarnings("unchecked")
     private void write(RegistryFriendlyByteBuf buf) {
-        List<JRProperty<?>> properties = JRRegistry.INSTANCE.getPROPERTIES();
+        List<JRProperty<?>> properties = JRRegistry.PROPERTIES;
         for (int i = 0; i < properties.size(); i++) {
             JRProperty<Object> prop = (JRProperty<Object>) properties.get(i);
             Object value = values.get(i);
@@ -30,7 +30,7 @@ public record JRSyncPayload(List<Object> values) implements CustomPacketPayload 
     // 读取：遍历注册表，从 Buf 按顺序读取值存入 List
     private static JRSyncPayload read(RegistryFriendlyByteBuf buf) {
         List<Object> decodedValues = new ArrayList<>();
-        for (JRProperty<?> prop : JRRegistry.INSTANCE.getPROPERTIES()) {
+        for (JRProperty<?> prop : JRRegistry.PROPERTIES) {
             decodedValues.add(prop.readFromBuf(buf));
         }
         return new JRSyncPayload(decodedValues);

@@ -477,7 +477,7 @@ public final class MaggotCookingController {
 
     /** 温泉泡澡反转彩蛋完成：她毫发无伤胖嘟嘟跳出锅外，还留下一碗顶级温泉奶冻（同样参与开锅抽卡！） */
     private static void finishOnsenBath(ServerLevel level, MaggotEntity maggot, BlockPos pos, @Nullable Player watcher) {
-        ItemStack pudding = MaggotDishItem.createDish(JRItems.Companion.getMAGGOT_ONSEN_PUDDING(), maggot, MaggotDishItem.METHOD_ONSEN);
+        ItemStack pudding = MaggotDishItem.createDish(JRItems.MAGGOT_ONSEN_PUDDING, maggot, MaggotDishItem.METHOD_ONSEN);
         MaggotCulinaryGacha.Rarity rarity = MaggotCulinaryGacha.readRarity(pudding);
         Player chef = resolveChefOrWatcher(level, maggot, watcher);
         deliverFinishedDish(level, pos, pudding);
@@ -510,8 +510,8 @@ public final class MaggotCookingController {
         String method = (mode == MaggotEntity.COOK_MODE_SKILLET) ? MaggotDishItem.METHOD_SKILLET : MaggotDishItem.METHOD_SIMMER;
         ItemStack dish = MaggotDishItem.createDish(
                 mode == MaggotEntity.COOK_MODE_SKILLET
-                        ? JRItems.Companion.getMAGGOT_SKILLET_ROAST()
-                        : JRItems.Companion.getMAGGOT_SIMMER_SOUP(),
+                        ? JRItems.MAGGOT_SKILLET_ROAST
+                        : JRItems.MAGGOT_SIMMER_SOUP,
                 maggot, method);
         MaggotCulinaryGacha.Rarity rarity = MaggotCulinaryGacha.readRarity(dish);
         Player chef = resolveChefOrWatcher(level, maggot, watcher);
@@ -541,7 +541,7 @@ public final class MaggotCookingController {
         BlockPos pos = maggot.getCookingPotPos() != null ? maggot.getCookingPotPos() : maggot.blockPosition();
         maggot.setCookingChefUuid(player.getUUID());
         ItemStack sashimi = MaggotDishItem.createDish(
-                JRItems.Companion.getMAGGOT_LIVE_SASHIMI(), maggot, MaggotDishItem.METHOD_SASHIMI);
+                JRItems.MAGGOT_LIVE_SASHIMI, maggot, MaggotDishItem.METHOD_SASHIMI);
         MaggotCulinaryGacha.Rarity rarity = MaggotCulinaryGacha.readRarity(sashimi);
 
         dropBackpackSafely(level, maggot, pos);

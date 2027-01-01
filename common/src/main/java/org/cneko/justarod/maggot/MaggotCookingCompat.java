@@ -151,7 +151,7 @@ public final class MaggotCookingCompat {
     /** 判断物品是否为厨刀 / 手术刀 / 切片利器（支持农夫乐事刀具标签、本模组手术刀及剑类） */
     public static boolean isCulinaryKnife(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        if (stack.is(JRItems.Companion.getSCALPEL())) return true;
+        if (stack.is(JRItems.SCALPEL)) return true;
         if (stack.is(FD_KNIVES) || stack.is(COMMON_KNIVES) || stack.is(ItemTags.SWORDS)) return true;
         Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String path = id.getPath().toLowerCase(Locale.ROOT);
@@ -171,7 +171,7 @@ public final class MaggotCookingCompat {
         if (stack.is(Items.CARROT) || stack.is(Items.POTATO) || stack.is(Items.BAKED_POTATO)
                 || stack.is(Items.BEETROOT) || stack.is(Items.BROWN_MUSHROOM) || stack.is(Items.RED_MUSHROOM)
                 || stack.is(Items.EGG) || stack.is(Items.KELP)) return "veggie";
-        if (stack.is(JRItems.Companion.getMAGGOT_NUTRIENT_GEL())) return "gel";
+        if (stack.is(JRItems.MAGGOT_NUTRIENT_GEL)) return "gel";
 
         // 软兼容农夫乐事等模组的常见农作物/蔬菜/乳制品/香辛料
         Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());

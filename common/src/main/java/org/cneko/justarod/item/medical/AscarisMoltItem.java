@@ -51,7 +51,7 @@ public class AscarisMoltItem extends Item {
         player.removeEffect(MobEffects.HUNGER);
         player.removeEffect(MobEffects.NAUSEA);
         player.removeEffect(MobEffects.WITHER);
-        player.addEffect(new MobEffectInstance(JREffects.Companion.getWARM_BELLY_EFFECT(), 3600, 0, false, true, true));
+        player.addEffect(new MobEffectInstance(JREffects.WARM_BELLY_EFFECT, 3600, 0, false, true, true));
         player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 600, 0, false, true, true));
         player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 900, 0, false, true, true));
         player.getCooldowns().addCooldown(stack, 20);

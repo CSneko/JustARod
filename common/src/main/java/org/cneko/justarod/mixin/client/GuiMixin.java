@@ -43,7 +43,7 @@ package org.cneko.justarod.mixin.client;
 //         int h = graphics.guiHeight();
 // 
 //         // 微睡/晕倒：眼前一黑
-//         var faintHolder = JREffects.Companion.getFAINT_EFFECT();
+//         var faintHolder = JREffects.FAINT_EFFECT;
 //         if (player.hasEffect(faintHolder)) {
 //             graphics.fill(0, 0, w, h, 0xE60A0612);
 //             graphics.drawCenteredString(mc.font, Component.nullToEmpty("§d(睡着了……)"), w / 2, h / 2 - mc.font.lineHeight / 2, 0xFFFFFFFF);

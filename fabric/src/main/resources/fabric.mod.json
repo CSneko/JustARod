@@ -34,7 +34,6 @@
     "fabricloader": ">=0.19.4",
     "fabric-api": "*",
     "minecraft": ">=${minecraft_version}",
-    "fabric-language-kotlin": "*",
     "java": ">=25",
     "geckolib": "*",
     "toneko": ">=2.0.0"

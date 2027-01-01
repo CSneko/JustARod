@@ -79,14 +79,14 @@ public class MaggotEnergyCellBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new MaggotEnergyCellBlockEntity(JRBlockEntities.INSTANCE.getMAGGOT_ENERGY_CELL(), pos, state);
+        return new MaggotEnergyCellBlockEntity(JRBlockEntities.MAGGOT_ENERGY_CELL, pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide()) return null;
-        return createTickerHelper(type, JRBlockEntities.INSTANCE.getMAGGOT_ENERGY_CELL(), MaggotEnergyCellBlockEntity::serverTick);
+        return createTickerHelper(type, JRBlockEntities.MAGGOT_ENERGY_CELL, MaggotEnergyCellBlockEntity::serverTick);
     }
 
     @Override

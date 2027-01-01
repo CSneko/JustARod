@@ -67,14 +67,14 @@ public class MaggotReactorPortBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new MaggotReactorPortBlockEntity(JRBlockEntities.INSTANCE.getMAGGOT_REACTOR_PORT(), pos, state);
+        return new MaggotReactorPortBlockEntity(JRBlockEntities.MAGGOT_REACTOR_PORT, pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide()) return null;
-        return createTickerHelper(type, JRBlockEntities.INSTANCE.getMAGGOT_REACTOR_PORT(), MaggotReactorPortBlockEntity::serverTick);
+        return createTickerHelper(type, JRBlockEntities.MAGGOT_REACTOR_PORT, MaggotReactorPortBlockEntity::serverTick);
     }
 
     @Override

@@ -103,14 +103,14 @@ public class MaggotCookingPotBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new MaggotCookingPotBlockEntity(JRBlockEntities.INSTANCE.getMAGGOT_COOKING_POT(), pos, state);
+        return new MaggotCookingPotBlockEntity(JRBlockEntities.MAGGOT_COOKING_POT, pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide()) return null;
-        return createTickerHelper(type, JRBlockEntities.INSTANCE.getMAGGOT_COOKING_POT(), MaggotCookingPotBlockEntity::serverTick);
+        return createTickerHelper(type, JRBlockEntities.MAGGOT_COOKING_POT, MaggotCookingPotBlockEntity::serverTick);
     }
 
     @Override

@@ -96,7 +96,7 @@ public class SlimeInteractMixin {
         }
 
         // ===== 信任满后用铃铛确认驯服 =====
-        if (stack.is(JRItems.Companion.getSLIME_BELL())) {
+        if (stack.is(JRItems.SLIME_BELL)) {
             if (self.level().isClientSide()) {
                 cir.setReturnValue(InteractionResult.SUCCESS);
                 return;

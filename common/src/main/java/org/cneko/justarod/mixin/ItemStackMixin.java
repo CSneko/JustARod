@@ -76,7 +76,7 @@ public class ItemStackMixin {
             return;
         }
 
-        if (stack.is(JRItems.Companion.getSHENBAO())) {
+        if (stack.is(JRItems.SHENBAO)) {
             // 肾宝提神：消除一部分疲劳
             if (pregnant.getFatigue() > 0) {
                 pregnant.setFatigue(pregnant.getFatigue() - JRConfig.getShenbaoReliefTicks());
@@ -88,7 +88,7 @@ public class ItemStackMixin {
             // 如果有HPV且在3天内
             if (pregnant.getHPV() > 0 && pregnant.getHPV() < 20L * 60 * 20 * 3) {
                 pregnant.setHPV(0);
-                player.removeEffect(JREffects.Companion.getHPV_EFFECT());
+                player.removeEffect(JREffects.HPV_EFFECT);
             }
         }
 
@@ -96,7 +96,7 @@ public class ItemStackMixin {
             // 如果有HPV且在6天内
             if (pregnant.getHPV() > 0 && pregnant.getHPV() < 20L * 60 * 20 * 6) {
                 pregnant.setHPV(0);
-                player.removeEffect(JREffects.Companion.getHPV_EFFECT());
+                player.removeEffect(JREffects.HPV_EFFECT);
             }
         }
     }

@@ -505,7 +505,7 @@ public class MaggotThermoReactorBlockEntity extends BlockEntity implements JREne
 
     public static int substrateValueFor(ItemStack stack) {
         if (stack.isEmpty()) return 0;
-        if (stack.is(JRItems.Companion.getMAGGOT_NUTRIENT_GEL())) return 1400;
+        if (stack.is(JRItems.MAGGOT_NUTRIENT_GEL)) return 1400;
         if (stack.is(Items.HONEY_BOTTLE) || stack.is(Items.HONEYCOMB)) return 800;
         if (stack.is(Items.GLOW_BERRIES)) return 650;
         if (stack.is(Items.ROTTEN_FLESH)) return 500;

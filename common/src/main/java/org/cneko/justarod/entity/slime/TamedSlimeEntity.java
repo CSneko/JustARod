@@ -2451,12 +2451,12 @@ public class TamedSlimeEntity extends Slime implements VisualSized {
 
         // (1) 分解催化物：开启一个分解任务（26.x 的 Item#interactLivingEntity 只在命名牌/刷怪蛋上被调用，
         //     所以物品对实体的右键逻辑必须写在 mobInteract 里）
-        if (stack.is(JRItems.Companion.getDECOMPOSE_CATALYST())) {
+        if (stack.is(JRItems.DECOMPOSE_CATALYST)) {
             return this.useCatalyst(player, stack);
         }
 
         // (2) 手持史莱姆铃铛：绑定铃铛（并召回）
-        if (stack.is(JRItems.Companion.getSLIME_BELL())) {
+        if (stack.is(JRItems.SLIME_BELL)) {
             if (this.isOwner(player)) {
                 org.cneko.justarod.item.slime.SlimeBellItem.bindSlime(stack, this);
                 if (this.distanceToSqr(player) <= 36.0) {
@@ -2542,7 +2542,7 @@ public class TamedSlimeEntity extends Slime implements VisualSized {
                     .withStyle(ChatFormatting.RED));
             return InteractionResult.CONSUME;
         }
-        if (stack.isEmpty() || !stack.is(JRItems.Companion.getDECOMPOSE_CATALYST())) {
+        if (stack.isEmpty() || !stack.is(JRItems.DECOMPOSE_CATALYST)) {
             player.sendOverlayMessage(Component.translatable("justarod.slime.decompose.need_catalyst")
                     .withStyle(ChatFormatting.YELLOW));
             return InteractionResult.CONSUME;

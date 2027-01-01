@@ -45,8 +45,6 @@ dependencies {
 
     // toNeko 26.1.2 本地构建产物：仅用于开发运行时；正式发布时作为前置由玩家自行安装
     runtimeOnly files("$rootProject.rootDir/libs/toneko-fabric-2.0.0.jar")
-    // Kotlin 运行时由 Fabric Language Kotlin 提供，不打包进 mod
-    runtimeOnly files("$rootProject.rootDir/libs/fabric-language-kotlin-1.11.0+kotlin.2.0.0.jar")
 
     // ModMenu（可选，提供配置屏幕入口）
     compileOnly "com.terraformersmc:modmenu:$rootProject.modmenu_version"
@@ -54,9 +52,6 @@ dependencies {
     // TeamReborn Energy 5.x (26.1 标准 Fabric 能量 API，与外部科技模组互通并打入 JiJ)
     implementation "teamreborn:energy:5.0.0"
     include "teamreborn:energy:5.0.0"
-
-    // Kotlin stdlib 仅用于编译期；运行时由 Fabric Language Kotlin 提供，不打包进 mod
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$rootProject.kotlin_version"
 }
 
 processResources {

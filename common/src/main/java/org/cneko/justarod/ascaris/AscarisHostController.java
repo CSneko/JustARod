@@ -143,7 +143,7 @@ public final class AscarisHostController {
 
         if (prevWild > 0) {
             p.setAscaris(0);
-            host.removeEffect(org.cneko.justarod.effect.JREffects.Companion.getASCARIS_INFECTION_EFFECT());
+            host.removeEffect(org.cneko.justarod.effect.JREffects.ASCARIS_INFECTION_EFFECT);
             BodyAscarisBridge.despawnForHost(level.getServer(), host.getUUID());
             evictWildIntruderVisual(host, prevWild >= AscarisInfectionController.STAGE_2_TICKS);
         }
@@ -326,7 +326,7 @@ public final class AscarisHostController {
             }
         } else {
             // 早期生食虫卵被强行顶出：吐出一粒失活虫卵/粉白粒子团
-            var drop = host.spawnAtLocation(level, new ItemStack(JRItems.Companion.getASCARIS_EGG_CAPSULE()), 0.5f);
+            var drop = host.spawnAtLocation(level, new ItemStack(JRItems.ASCARIS_EGG_CAPSULE), 0.5f);
             if (drop != null) {
                 drop.setDeltaMovement(fwd.x * 0.45, 0.25, fwd.z * 0.45);
                 drop.setPickUpDelay(35);

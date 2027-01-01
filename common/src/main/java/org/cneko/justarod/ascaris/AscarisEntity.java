@@ -1173,8 +1173,8 @@ public class AscarisEntity extends TamableAnimal implements GeoEntity, VisualSiz
         }
 
         // 若已进化出高哌嗪耐药性 (>= 70%)，且对方仅拿着宝塔糖（未持阿苯达唑）：不再害怕缩团！
-        boolean holdsAlbendazole = holder.getMainHandItem().is(JRItems.Companion.getALBENDAZOLE())
-                || holder.getOffhandItem().is(JRItems.Companion.getALBENDAZOLE());
+        boolean holdsAlbendazole = holder.getMainHandItem().is(JRItems.ALBENDAZOLE)
+                || holder.getOffhandItem().is(JRItems.ALBENDAZOLE);
         if (!holdsAlbendazole && piperazineResistance >= 70) {
             dewormerStareTicks = 0;
             if (JRConfig.isAscarisYandereEnabled() && isTame() && isOwnedBy(holder)) {
@@ -1301,7 +1301,7 @@ public class AscarisEntity extends TamableAnimal implements GeoEntity, VisualSiz
     }
 
     public static boolean isDewormer(ItemStack stack) {
-        return stack.is(JRItems.Companion.getPAGODA_CANDY()) || stack.is(JRItems.Companion.getALBENDAZOLE());
+        return stack.is(JRItems.PAGODA_CANDY) || stack.is(JRItems.ALBENDAZOLE);
     }
 
     public static boolean isSweetTreat(ItemStack stack) {
@@ -1782,7 +1782,7 @@ public class AscarisEntity extends TamableAnimal implements GeoEntity, VisualSiz
         }
 
         // 2. 摇响蛔虫小金铃：Shift+右键钻回体内共生寄宿；休眠时右键轻摇唤醒；普通右键触发/取消尾巴缠绕！
-        if (stack.is(JRItems.Companion.getASCARIS_BELL()) && isTame() && isOwnedBy(player)) {
+        if (stack.is(JRItems.ASCARIS_BELL) && isTame() && isOwnedBy(player)) {
             if (player.isShiftKeyDown() && player instanceof ServerPlayer sp) {
                 AscarisHostController.enterHostBody(this, sp, "manual");
                 return InteractionResult.SUCCESS;
@@ -1804,7 +1804,7 @@ public class AscarisEntity extends TamableAnimal implements GeoEntity, VisualSiz
         // 3. 对蛔虫娘使用驱虫药（含硬核哌嗪耐药性演化：反复喂宝塔糖会从软倒→抗拒→完全免疫甚至病娇反扑；阿苯达唑仍具强效！）
         if (isDewormer(stack)) {
             if (!player.isCreative()) stack.shrink(1);
-            boolean harsh = stack.is(JRItems.Companion.getALBENDAZOLE());
+            boolean harsh = stack.is(JRItems.ALBENDAZOLE);
 
             // 宝塔糖（枸橼酸哌嗪）耐药性阶梯判定（非体内原住民驱虫场景时生效）
             if (!harsh && bodyHostUuid == null) {
@@ -2204,9 +2204,9 @@ public class AscarisEntity extends TamableAnimal implements GeoEntity, VisualSiz
             this.spawnAtLocation(level, carriedFetchItem.copy());
             carriedFetchItem = ItemStack.EMPTY;
         }
-        this.spawnAtLocation(level, new ItemStack(JRItems.Companion.getASCARIS_MOLT(), 1 + random.nextInt(2)));
+        this.spawnAtLocation(level, new ItemStack(JRItems.ASCARIS_MOLT, 1 + random.nextInt(2)));
         if (random.nextFloat() < 0.45f) {
-            this.spawnAtLocation(level, new ItemStack(JRItems.Companion.getASCARIS_BELL(), 1));
+            this.spawnAtLocation(level, new ItemStack(JRItems.ASCARIS_BELL, 1));
         }
     }
 
@@ -2581,7 +2581,7 @@ public class AscarisEntity extends TamableAnimal implements GeoEntity, VisualSiz
         }
 
         // 在身旁产出 1 份新鲜「粉白虫蜕」
-        var drop = this.spawnAtLocation(level, new ItemStack(JRItems.Companion.getASCARIS_MOLT(), 1), 0.35f);
+        var drop = this.spawnAtLocation(level, new ItemStack(JRItems.ASCARIS_MOLT, 1), 0.35f);
         if (drop != null) {
             drop.setDeltaMovement((random.nextDouble() - 0.5) * 0.14, 0.22, (random.nextDouble() - 0.5) * 0.14);
         }

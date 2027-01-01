@@ -49,6 +49,6 @@ public abstract class NekoEntityMixin {
     }
     @Inject(method = "createNekoAttributes",at = @At("RETURN"))
     private static void createNekoAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-        cir.getReturnValue().add(JRAttributes.Companion.getPLAYER_LUBRICATING(), 1);
+        cir.getReturnValue().add(JRAttributes.PLAYER_LUBRICATING, 1);
     }
 }

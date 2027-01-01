@@ -368,7 +368,7 @@ public final class PetController {
     }
 
     private static ItemStack fish(Mob npc) {
-        return new ItemStack(npc instanceof NekoEntity ? JRItems.Companion.getDRIED_FISH() : Items.COD);
+        return new ItemStack(npc instanceof NekoEntity ? JRItems.DRIED_FISH : Items.COD);
     }
 
     /** Cosmetic equipment packets never put props into inventories, saves or death drops. */
@@ -470,7 +470,7 @@ public final class PetController {
         }
         if (!close(p, npc) || p.tickCount < s.pausedUntil) return;
         if (p.tickCount >= s.nextInstinct && (GESTURES.containsKey(npc.getUUID())
-                || npc.getMainHandItem().is(Items.COD) || npc.getMainHandItem().is(JRItems.Companion.getDRIED_FISH()))) {
+                || npc.getMainHandItem().is(Items.COD) || npc.getMainHandItem().is(JRItems.DRIED_FISH))) {
             broadcast(p, 1); s.nextInstinct = p.tickCount + 200;
         }
         if (p.tickCount >= s.nextInteraction && p.distanceToSqr(npc) < 6.25 && p.getRandom().nextInt(12) == 0)

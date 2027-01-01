@@ -38,7 +38,7 @@ public class ThrownSlipperEntity extends ThrowableItemProjectile {
 
     @Override
     protected Item getDefaultItem() {
-        return JRItems.Companion.getBLUE_WHITE_SLIPPER();
+        return JRItems.BLUE_WHITE_SLIPPER;
     }
 
     @Override
@@ -79,7 +79,7 @@ public class ThrownSlipperEntity extends ThrowableItemProjectile {
         }
         ItemStack dropped = this.getItem().copy();
         if (dropped.isEmpty()) {
-            dropped = new ItemStack(JRItems.Companion.getBLUE_WHITE_SLIPPER());
+            dropped = new ItemStack(JRItems.BLUE_WHITE_SLIPPER);
         }
         if (dropped.isDamageableItem()) {
             dropped.setDamageValue(dropped.getDamageValue() + 1);

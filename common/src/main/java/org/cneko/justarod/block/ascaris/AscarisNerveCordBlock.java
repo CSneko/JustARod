@@ -101,7 +101,7 @@ public class AscarisNerveCordBlock extends RotatedPillarBlock {
                     return InteractionResult.SUCCESS;
                 }
             }
-            if (stack.is(JRItems.Companion.getASCARIS_MOLT())) {
+            if (stack.is(JRItems.ASCARIS_MOLT)) {
                 if (!level.isClientSide() && player instanceof ServerPlayer sp) {
                     excite(level, pos, state);
                     if (AscarisBodyInteractions.trySelfHealFromNerveRing(sp, pos, stack)) {

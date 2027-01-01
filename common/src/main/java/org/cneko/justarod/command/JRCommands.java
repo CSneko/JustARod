@@ -19,10 +19,10 @@ public class JRCommands {
                     org.cneko.justarod.director.TemporaryDirectorCommand.register(dispatcher);
                 }
         );
-        ImpartCommand.Companion.init();
-        MateCommand.Companion.init();
-        PregnantCommand.Companion.init();
-        BDSMCommand.Companion.init();
+        ImpartCommand.init();
+        MateCommand.init();
+        PregnantCommand.init();
+        BDSMCommand.init();
 
     }
 }

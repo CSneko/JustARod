@@ -594,7 +594,7 @@ public final class MaggotCommand {
             dummy.getCookingSeasonings().add("gold");
         }
         dummy.setCookingChefUuid(player.getUUID());
-        ItemStack dish = MaggotDishItem.createDish(JRItems.Companion.getMAGGOT_SIMMER_SOUP(), dummy, MaggotDishItem.METHOD_SIMMER, rarity);
+        ItemStack dish = MaggotDishItem.createDish(JRItems.MAGGOT_SIMMER_SOUP, dummy, MaggotDishItem.METHOD_SIMMER, rarity);
         MaggotCulinaryGacha.playOpenPotReveal(level, player.blockPosition(), rarity, dish, player);
         if (!player.getInventory().add(dish)) {
             player.drop(dish, false);

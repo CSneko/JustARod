@@ -283,14 +283,14 @@ public class CockroachGameTests {
         h.getLevel().addFreshEntity(cookie);
         h.getLevel().addFreshEntity(ribbon);
 
-        ItemStack slipper = new ItemStack(JRItems.Companion.getBLUE_WHITE_SLIPPER());
+        ItemStack slipper = new ItemStack(JRItems.BLUE_WHITE_SLIPPER);
         player.setItemInHand(InteractionHand.MAIN_HAND, slipper);
         slipper.getItem().hurtEnemy(slipper, cookie, player);
         h.assertTrue(cookie.isAlive() && cookie.getHealth() >= 1.0f && cookie.isSquashed(),
                 "Slipper squashes cookie flat without killing her");
         h.assertTrue(ribbon.isFlying(), "Nearby Ribbon takes off to defend Cookie");
         List<ItemEntity> chitin = h.getLevel().getEntitiesOfClass(ItemEntity.class,
-                cookie.getBoundingBox().inflate(2.0), e -> e.getItem().is(JRItems.Companion.getAMBER_CHITIN_PLATE()));
+                cookie.getBoundingBox().inflate(2.0), e -> e.getItem().is(JRItems.AMBER_CHITIN_PLATE));
         h.assertTrue(!chitin.isEmpty(), "Slapping shakes loose an Amber Chitin Plate");
 
         // 拿拖鞋点露触角的箱子：首次死按盖子，二次才炸毛飞出
@@ -320,7 +320,7 @@ public class CockroachGameTests {
         cookie.setPos(player.getX() + 2.0, player.getY(), player.getZ());
         h.getLevel().addFreshEntity(cookie);
 
-        ItemStack stack = new ItemStack(JRItems.Companion.getBLUE_WHITE_SLIPPER());
+        ItemStack stack = new ItemStack(JRItems.BLUE_WHITE_SLIPPER);
         ThrownSlipperEntity proj = new ThrownSlipperEntity(h.getLevel(), player, stack);
         proj.setPos(cookie.getX(), cookie.getY() + 0.5, cookie.getZ());
         h.getLevel().addFreshEntity(proj);
@@ -328,7 +328,7 @@ public class CockroachGameTests {
 
         h.assertTrue(cookie.isSquashed() && cookie.isAlive(), "Thrown slipper squashes cockroach");
         List<ItemEntity> dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class,
-                cookie.getBoundingBox().inflate(2.0), e -> e.getItem().is(JRItems.Companion.getBLUE_WHITE_SLIPPER()));
+                cookie.getBoundingBox().inflate(2.0), e -> e.getItem().is(JRItems.BLUE_WHITE_SLIPPER));
         h.assertTrue(!dropped.isEmpty(), "Thrown slipper drops back onto the ground for pickup");
         h.succeed();
     }
@@ -560,7 +560,7 @@ public class CockroachGameTests {
 
         h.assertTrue(cookie.isFamily() && ribbon.isFamily(), "Both sisters reached BOND_FAMILY stage");
         float initialHp = cookie.getHealth();
-        ItemStack slipper = new ItemStack(JRItems.Companion.getBLUE_WHITE_SLIPPER());
+        ItemStack slipper = new ItemStack(JRItems.BLUE_WHITE_SLIPPER);
         player.setItemInHand(InteractionHand.MAIN_HAND, slipper);
         slipper.getItem().hurtEnemy(slipper, cookie, player);
         h.assertTrue(cookie.getHealth() == initialHp && !cookie.isSquashed(),

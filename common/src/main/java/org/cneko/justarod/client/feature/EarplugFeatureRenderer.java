@@ -55,7 +55,7 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 //         matrices.scale(0.7F, 0.7F, 0.7F);
 // 
 //         Minecraft.getInstance().getItemRenderer().renderStatic(
-//                 JRItems.Companion.getEARPLUG().getDefaultInstance(),
+//                 JRItems.EARPLUG.getDefaultInstance(),
 //                 ItemDisplayContext.FIXED,
 //                 light,
 //                 OverlayTexture.NO_OVERLAY,

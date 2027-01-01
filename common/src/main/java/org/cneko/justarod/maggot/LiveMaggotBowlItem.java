@@ -40,7 +40,7 @@ public class LiveMaggotBowlItem extends Item {
     }
 
     public static ItemStack captureFrom(MaggotEntity maggot) {
-        ItemStack stack = new ItemStack(JRItems.Companion.getLIVE_MAGGOT_BOWL());
+        ItemStack stack = new ItemStack(JRItems.LIVE_MAGGOT_BOWL);
         CompoundTag tag = new CompoundTag();
         tag.putInt("Variant", maggot.getVariant());
         tag.putInt("Flavor", maggot.getFlavorType());

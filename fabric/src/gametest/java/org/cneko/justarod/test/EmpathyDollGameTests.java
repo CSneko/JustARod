@@ -63,7 +63,7 @@ public class EmpathyDollGameTests {
         var d = new EmpathyDollEntity(JREntities.EMPATHY_DOLL, h.getLevel());
         d.setPos(operator.position().add(0, 0, 1.5));
         d.setNoGravity(true);
-        var stack = new ItemStack(JRItems.Companion.getEMPATHY_DOLL());
+        var stack = new ItemStack(JRItems.EMPATHY_DOLL);
         EmpathyDollItem.bind(stack, target);
         d.setDollStack(stack);
         h.getLevel().addFreshEntity(d);
@@ -73,7 +73,7 @@ public class EmpathyDollGameTests {
     @GameTest
     public void bindPlaceSaveAndRecoverSkinProfile(GameTestHelper h) {
         var p = player(h, 2);
-        var item = JRItems.Companion.getEMPATHY_DOLL();
+        var item = JRItems.EMPATHY_DOLL;
         var stack = new ItemStack(item);
         p.setItemInHand(InteractionHand.MAIN_HAND, stack);
         p.setShiftKeyDown(true);
@@ -126,8 +126,8 @@ public class EmpathyDollGameTests {
                 h.assertTrue(Math.abs(target.getHealth() - expectedHealth) < 0.001 && target.getAttributeValue(Attributes.SCALE) == scale,
                         "Only cactus deals a small half-point of damage; scale is unchanged");
                 if (kind == EmpathyReaction.TICKLE) h.assertTrue(target.getDeltaMovement().y >= 0.32, "Tickling produces a real small hop");
-                if (kind == EmpathyReaction.END_ROD) h.assertTrue(target.hasEffect(JREffects.Companion.getORGASM_EFFECT())
-                        && target.getEffect(JREffects.Companion.getORGASM_EFFECT()).getDuration() == kind.duration,
+                if (kind == EmpathyReaction.END_ROD) h.assertTrue(target.hasEffect(JREffects.ORGASM_EFFECT)
+                        && target.getEffect(JREffects.ORGASM_EFFECT).getDuration() == kind.duration,
                         "End rod contact grants the actual orgasm effect for the reaction duration");
             });
         }
@@ -226,7 +226,7 @@ public class EmpathyDollGameTests {
         var cow = h.spawnWithNoFreeWill(EntityType.COW, 3, 12, 3);
         cow.setNoGravity(true);
         while (observer.channel().readOutbound() != null) { }
-        cow.addEffect(new MobEffectInstance(JREffects.Companion.getORGASM_EFFECT(), 40, 0));
+        cow.addEffect(new MobEffectInstance(JREffects.ORGASM_EFFECT, 40, 0));
         int initialHearts = 0;
         Object initialPacket;
         while ((initialPacket = observer.channel().readOutbound()) != null) {
@@ -237,7 +237,7 @@ public class EmpathyDollGameTests {
             }
         }
         h.assertTrue(initialHearts == 40, "Applying orgasm immediately broadcasts a visible burst, even before the first effect tick");
-        cow.addEffect(new MobEffectInstance(JREffects.Companion.getORGASM_EFFECT(), 80, 0));
+        cow.addEffect(new MobEffectInstance(JREffects.ORGASM_EFFECT, 80, 0));
         h.assertTrue(observer.channel().readOutbound() == null, "Refreshing an existing effect does not repeat the initial burst");
         h.runAfterDelay(12, () -> {
             int hearts = 0;
@@ -250,7 +250,7 @@ public class EmpathyDollGameTests {
                 }
             }
             h.assertTrue(hearts >= 100, "Orgasm broadcasts a sustained dense stream, independent of any doll; count=" + hearts);
-            h.assertTrue(cow.hasEffect(JREffects.Companion.getORGASM_EFFECT()), "The effect continues ticking after emitting hearts");
+            h.assertTrue(cow.hasEffect(JREffects.ORGASM_EFFECT), "The effect continues ticking after emitting hearts");
             h.succeed();
         });
     }

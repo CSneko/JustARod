@@ -6,7 +6,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import org.cneko.justarod.JRUtilKt;
+import org.cneko.justarod.JRUtil;
 import org.cneko.justarod.entity.BDSMable;
 import org.cneko.justarod.entity.Powerable;
 import org.cneko.justarod.entity.Pregnant;
@@ -32,7 +32,7 @@ public final class BodyStatsController {
     public static boolean canEdit(ServerPlayer player) {
         if (player == null) return false;
         var source = player.createCommandSourceStack();
-        return JRUtilKt.hasPermissionLevel(source, 2) || PermissionUtil.has(source, "command.justarod");
+        return JRUtil.hasPermissionLevel(source, 2) || PermissionUtil.has(source, "command.justarod");
     }
 
     /**
@@ -40,10 +40,10 @@ public final class BodyStatsController {
      */
     @SuppressWarnings("unchecked")
     public static List<Object> collectValues(Pregnant target) {
-        List<JRProperty<?>> properties = JRRegistry.INSTANCE.getPROPERTIES();
+        List<JRProperty<?>> properties = JRRegistry.PROPERTIES;
         List<Object> values = new ArrayList<>(properties.size());
         for (JRProperty<?> prop : properties) {
-            Object val = ((JRProperty<Object>) prop).getGetter().invoke(target);
+            Object val = ((JRProperty<Object>) prop).getGetter().apply(target);
             values.add(val);
         }
         return values;
@@ -145,7 +145,7 @@ public final class BodyStatsController {
 
         switch (payload.actionType()) {
             case APPLY_CHANGES -> {
-                List<JRProperty<?>> properties = JRRegistry.INSTANCE.getPROPERTIES();
+                List<JRProperty<?>> properties = JRRegistry.PROPERTIES;
                 int applied = 0;
                 for (BodyStatsEditPayload.PropertyChange change : payload.changes()) {
                     int idx = change.propertyIndex();
@@ -155,7 +155,7 @@ public final class BodyStatsController {
                     if (prop.getRequiresBdsm() && !(target instanceof BDSMable)) continue;
                     if (prop.getRequiresPower() && !(target instanceof Powerable)) continue;
                     Object clamped = prop.clampValue(change.value());
-                    prop.getSetter().invoke(pregnant, clamped);
+                    prop.getSetter().accept(pregnant, clamped);
                     applied++;
                 }
                 if (applied > 0) {

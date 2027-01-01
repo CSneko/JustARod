@@ -35,7 +35,7 @@ public final class EmpathyDollEntity extends Entity {
 
     public ItemStack getDollStack() {
         ItemStack stack = entityData.get(STACK);
-        return stack.isEmpty() ? new ItemStack(JRItems.Companion.getEMPATHY_DOLL()) : stack.copy();
+        return stack.isEmpty() ? new ItemStack(JRItems.EMPATHY_DOLL) : stack.copy();
     }
 
     public void setDollStack(ItemStack stack) { entityData.set(STACK, stack.copyWithCount(1)); }
@@ -93,7 +93,7 @@ public final class EmpathyDollEntity extends Entity {
     }
 
     @Override protected void readAdditionalSaveData(ValueInput input) {
-        setDollStack(input.read("doll", ItemStack.CODEC).orElseGet(() -> new ItemStack(JRItems.Companion.getEMPATHY_DOLL())));
+        setDollStack(input.read("doll", ItemStack.CODEC).orElseGet(() -> new ItemStack(JRItems.EMPATHY_DOLL)));
     }
     @Override protected void addAdditionalSaveData(ValueOutput output) { output.store("doll", ItemStack.CODEC, getDollStack()); }
 }

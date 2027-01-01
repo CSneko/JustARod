@@ -35,14 +35,6 @@ versionRange = "*"
 ordering = "NONE"
 side = "BOTH"
 
-# Kotlin 运行时（Kotlin for Forge）
-[[dependencies.justarod]]
-modId = "kotlinforforge"
-type = "required"
-versionRange = "*"
-ordering = "NONE"
-side = "BOTH"
-
 [[dependencies.justarod]]
 modId = "geckolib"
 type = "required"

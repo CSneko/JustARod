@@ -45,17 +45,17 @@ public final class NeoForgeEnergyBridge {
     public static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
                 Capabilities.Energy.BLOCK,
-                JRBlockEntities.INSTANCE.getMAGGOT_THERMO_REACTOR(),
+                JRBlockEntities.MAGGOT_THERMO_REACTOR,
                 BlockEnergyHandler::new
         );
         event.registerBlockEntity(
                 Capabilities.Energy.BLOCK,
-                JRBlockEntities.INSTANCE.getMAGGOT_REACTOR_PORT(),
+                JRBlockEntities.MAGGOT_REACTOR_PORT,
                 BlockEnergyHandler::new
         );
         event.registerBlockEntity(
                 Capabilities.Energy.BLOCK,
-                JRBlockEntities.INSTANCE.getMAGGOT_ENERGY_CELL(),
+                JRBlockEntities.MAGGOT_ENERGY_CELL,
                 BlockEnergyHandler::new
         );
 
@@ -63,9 +63,9 @@ public final class NeoForgeEnergyBridge {
                 Capabilities.Energy.ITEM,
                 (stack, access) -> stack.getItem() instanceof ElectricRodItem rod
                         ? new ElectricRodEnergyHandler(rod, access) : null,
-                JRItems.Companion.getBASIC_ELECTRIC_ROD(),
-                JRItems.Companion.getADVANCED_ELECTRIC_ROD(),
-                JRItems.Companion.getINDUSTRIAL_ROD()
+                JRItems.BASIC_ELECTRIC_ROD,
+                JRItems.ADVANCED_ELECTRIC_ROD,
+                JRItems.INDUSTRIAL_ROD
         );
 
         event.registerItem(

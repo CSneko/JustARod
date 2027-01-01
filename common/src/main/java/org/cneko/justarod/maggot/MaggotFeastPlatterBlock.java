@@ -112,9 +112,9 @@ public class MaggotFeastPlatterBlock extends Block {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, Math.round(1600 * rarity.durationMultiplier), Math.min(2, amp + 1)));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, baseDur, Math.min(3, amp + 1)));
             player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, baseDur, amp));
-            player.addEffect(new MobEffectInstance(JREffects.Companion.getWARM_BELLY_EFFECT(), baseDur, 0));
+            player.addEffect(new MobEffectInstance(JREffects.WARM_BELLY_EFFECT, baseDur, 0));
 
-            ItemStack previewDish = new ItemStack(JRItems.Companion.getMAGGOT_SIMMER_SOUP());
+            ItemStack previewDish = new ItemStack(JRItems.MAGGOT_SIMMER_SOUP);
             MaggotCulinaryGacha.applyGachaToDish(previewDish, rarity, traits);
             MaggotCulinaryGacha.playOpenPotReveal(sl, pos, rarity, previewDish, player);
             String traitNotes = MaggotCulinaryGacha.applyTraitsOnConsume(sl, player, traits);

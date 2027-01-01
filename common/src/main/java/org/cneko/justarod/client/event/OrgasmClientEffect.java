@@ -30,7 +30,7 @@ public final class OrgasmClientEffect {
                 return;
             }
             prevWeight = currWeight;
-            MobEffectInstance inst = client.player.getEffect(JREffects.Companion.getORGASM_EFFECT());
+            MobEffectInstance inst = client.player.getEffect(JREffects.ORGASM_EFFECT);
             if (inst != null) {
                 if (currWeight <= 0.004f) {
                     shakeSeed = client.player.getRandom().nextFloat() * 100.0f;

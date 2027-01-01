@@ -43,7 +43,7 @@ public record BodyStatsEditPayload(
         buf.writeVarInt(targetEntityId);
         buf.writeEnum(actionType);
         if (actionType == ActionType.APPLY_CHANGES) {
-            List<JRProperty<?>> properties = JRRegistry.INSTANCE.getPROPERTIES();
+            List<JRProperty<?>> properties = JRRegistry.PROPERTIES;
             buf.writeVarInt(changes.size());
             for (PropertyChange change : changes) {
                 buf.writeVarInt(change.propertyIndex());
@@ -58,7 +58,7 @@ public record BodyStatsEditPayload(
         ActionType action = buf.readEnum(ActionType.class);
         List<PropertyChange> changes = new ArrayList<>();
         if (action == ActionType.APPLY_CHANGES) {
-            List<JRProperty<?>> properties = JRRegistry.INSTANCE.getPROPERTIES();
+            List<JRProperty<?>> properties = JRRegistry.PROPERTIES;
             int count = Math.min(buf.readVarInt(), properties.size() + 16);
             for (int i = 0; i < count; i++) {
                 int idx = buf.readVarInt();

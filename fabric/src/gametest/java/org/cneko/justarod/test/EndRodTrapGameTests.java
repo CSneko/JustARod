@@ -55,7 +55,7 @@ public class EndRodTrapGameTests {
     }
 
     private static ItemStack filledRod() {
-        return new ItemStack(JRItems.Companion.getSLIME_ROD());
+        return new ItemStack(JRItems.SLIME_ROD);
     }
 
     /** 把玩家挪到陷阱旁边：模拟玩家真的走到陷阱上（掉落物也要落在已加载的区块里）。 */
@@ -87,7 +87,7 @@ public class EndRodTrapGameTests {
                 player.getMainHandItem(), h.getLevel().getBlockState(pos), h.getLevel(), pos,
                 player, InteractionHand.MAIN_HAND, hit(pos));
         h.assertTrue(result == InteractionResult.SUCCESS, "A rod in the main hand fills the trap, got " + result);
-        h.assertTrue(be.getRod().is(JRItems.Companion.getSLIME_ROD()), "The trap now holds the slime rod");
+        h.assertTrue(be.getRod().is(JRItems.SLIME_ROD), "The trap now holds the slime rod");
         h.assertTrue(player.getMainHandItem().isEmpty(), "Survival players have the rod consumed");
 
         // 空手右键取出，放到主手。
@@ -95,7 +95,7 @@ public class EndRodTrapGameTests {
                 h.getLevel().getBlockState(pos), h.getLevel(), pos, player, hit(pos));
         h.assertTrue(taken == InteractionResult.SUCCESS, "An empty hand takes the rod out");
         h.assertTrue(be.getRod().isEmpty(), "The trap is empty again");
-        h.assertTrue(player.getMainHandItem().is(JRItems.Companion.getSLIME_ROD()), "The rod is back in the main hand");
+        h.assertTrue(player.getMainHandItem().is(JRItems.SLIME_ROD), "The rod is back in the main hand");
         h.succeed();
     }
 
@@ -105,7 +105,7 @@ public class EndRodTrapGameTests {
         BlockPos pos = placeTrap(h);
         EndRodTrapBlockEntity be = be(h, pos);
 
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getGIANT_ROD()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.GIANT_ROD));
         h.assertTrue(trap().useItemOn(player.getMainHandItem(), h.getLevel().getBlockState(pos), h.getLevel(), pos,
                         player, InteractionHand.MAIN_HAND, hit(pos)) != InteractionResult.SUCCESS,
                 "The giant rod cannot be stored");
@@ -133,7 +133,7 @@ public class EndRodTrapGameTests {
         h.assertTrue(r == InteractionResult.SUCCESS, "Stone disguises the trap");
         BlockState disguise = be.getDisguise();
         h.assertTrue(disguise != null && disguise.is(Blocks.STONE), "The disguise is stone, got " + disguise);
-        h.assertTrue(h.getLevel().getBlockState(pos).getValue(EndRodTrapBlock.Companion.getMIMICKED()),
+        h.assertTrue(h.getLevel().getBlockState(pos).getValue(EndRodTrapBlock.MIMICKED),
                 "The block state switches to mimicked so the dispenser model is hidden");
         h.assertTrue(player.getMainHandItem().getCount() == 1, "Exactly one stone is consumed");
 
@@ -144,7 +144,7 @@ public class EndRodTrapGameTests {
                 h.getLevel().getBlockState(pos), h.getLevel(), pos, player, hit(pos));
         h.assertTrue(u == InteractionResult.SUCCESS, "Shift + empty hand removes the disguise");
         h.assertTrue(be.getDisguise() == null, "The disguise is cleared");
-        h.assertFalse(h.getLevel().getBlockState(pos).getValue(EndRodTrapBlock.Companion.getMIMICKED()),
+        h.assertFalse(h.getLevel().getBlockState(pos).getValue(EndRodTrapBlock.MIMICKED),
                 "The block state goes back to the dispenser model");
         h.assertTrue(player.getMainHandItem().is(Items.STONE), "The disguise block is handed back");
         h.succeed();
@@ -162,7 +162,7 @@ public class EndRodTrapGameTests {
         trap().stepOn(h.getLevel(), pos, h.getLevel().getBlockState(pos), player);
 
         h.assertTrue(be.getRod().isEmpty(), "The trap is emptied after triggering");
-        h.assertTrue(player.getOffhandItem().is(JRItems.Companion.getSLIME_ROD()),
+        h.assertTrue(player.getOffhandItem().is(JRItems.SLIME_ROD),
                 "The rod lands in the off hand, got " + player.getOffhandItem());
         h.assertTrue(player.getMainHandItem().isEmpty(), "The main hand is untouched");
         h.succeed();
@@ -184,7 +184,7 @@ public class EndRodTrapGameTests {
             }
         }
 
-        int rods = countItem(player, JRItems.Companion.getSLIME_ROD());
+        int rods = countItem(player, JRItems.SLIME_ROD);
         h.assertTrue(rods == 1, "Standing on the trap must only ever hand out one rod, got " + rods
                 + " offhand=" + player.getOffhandItem());
         h.succeed();
@@ -204,23 +204,23 @@ public class EndRodTrapGameTests {
 
         // 空手取出：得到一根
         trap().useWithoutItem(state, h.getLevel(), pos, player, hit(pos));
-        h.assertTrue(countItem(player, JRItems.Companion.getSLIME_ROD()) == 1,
-                "Taking the rod out hands out one rod, got " + countItem(player, JRItems.Companion.getSLIME_ROD()));
+        h.assertTrue(countItem(player, JRItems.SLIME_ROD) == 1,
+                "Taking the rod out hands out one rod, got " + countItem(player, JRItems.SLIME_ROD));
 
         // 拿在手上再装回去：创造模式也要扣掉手上那根，不能白送一份进陷阱
         trap().useItemOn(player.getMainHandItem(), state, h.getLevel(), pos, player,
                 InteractionHand.MAIN_HAND, hit(pos));
-        h.assertTrue(countItem(player, JRItems.Companion.getSLIME_ROD()) == 0,
+        h.assertTrue(countItem(player, JRItems.SLIME_ROD) == 0,
                 "Filling consumes the held rod even in creative, got "
-                        + countItem(player, JRItems.Companion.getSLIME_ROD()));
+                        + countItem(player, JRItems.SLIME_ROD));
         h.assertFalse(be.getRod().isEmpty(), "The trap now holds the rod");
 
         // 再取出：整个来回之后净增 0
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         trap().useWithoutItem(state, h.getLevel(), pos, player, hit(pos));
-        h.assertTrue(countItem(player, JRItems.Companion.getSLIME_ROD()) == 1,
+        h.assertTrue(countItem(player, JRItems.SLIME_ROD) == 1,
                 "A full out-in-out cycle still leaves exactly one rod, got "
-                        + countItem(player, JRItems.Companion.getSLIME_ROD()));
+                        + countItem(player, JRItems.SLIME_ROD));
         h.succeed();
     }
 
@@ -236,7 +236,7 @@ public class EndRodTrapGameTests {
         standOnTrap(player, h, pos);
         trap().stepOn(h.getLevel(), pos, h.getLevel().getBlockState(pos), player);
 
-        h.assertTrue(player.getOffhandItem().is(JRItems.Companion.getSLIME_ROD()),
+        h.assertTrue(player.getOffhandItem().is(JRItems.SLIME_ROD),
                 "The rod replaces the off hand item");
         h.assertTrue(player.getInventory().contains(new ItemStack(Items.STICK)),
                 "The stick was moved into a free inventory slot");
@@ -260,7 +260,7 @@ public class EndRodTrapGameTests {
         standOnTrap(player, h, pos);
         trap().stepOn(h.getLevel(), pos, h.getLevel().getBlockState(pos), player);
 
-        h.assertTrue(player.getOffhandItem().is(JRItems.Companion.getSLIME_ROD()),
+        h.assertTrue(player.getOffhandItem().is(JRItems.SLIME_ROD),
                 "The rod still ends up in the off hand, got " + player.getOffhandItem());
         h.assertTrue(player.getInventory().getFreeSlot() == -1, "The inventory is still full");
         java.util.List<ItemEntity> all = new java.util.ArrayList<>();
@@ -289,7 +289,7 @@ public class EndRodTrapGameTests {
         List<ItemEntity> drops = h.getLevel().getEntitiesOfClass(ItemEntity.class,
                 new net.minecraft.world.phys.AABB(pos).inflate(3));
         boolean trapItem = drops.stream().anyMatch(e -> e.getItem().is(JRBlocks.END_ROD_TRAP.asItem()));
-        boolean rodItem = drops.stream().anyMatch(e -> e.getItem().is(JRItems.Companion.getSLIME_ROD()));
+        boolean rodItem = drops.stream().anyMatch(e -> e.getItem().is(JRItems.SLIME_ROD));
         boolean stoneItem = drops.stream().anyMatch(e -> e.getItem().is(Items.STONE));
         h.assertTrue(trapItem, "The trap block itself drops");
         h.assertTrue(rodItem, "The stored rod drops, drops=" + drops.size());

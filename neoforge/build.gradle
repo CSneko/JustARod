@@ -31,10 +31,6 @@ repositories {
     maven {
         url "https://maven.su5ed.dev/releases"
     }
-    maven {
-        name = 'KotlinForForge'
-        url = 'https://thedarkcolour.github.io/KotlinForForge/'
-    }
     maven { url = uri("https://api.modrinth.com/maven") }
 }
 
@@ -51,11 +47,6 @@ dependencies {
 
     // toNeko 26.1.2 本地构建产物：仅用于开发运行时；正式发布时作为前置由玩家自行安装
     runtimeOnly files("$rootProject.rootDir/libs/toneko-neoforge-2.0.0.jar")
-    // Kotlin 运行时由 Kotlin for Forge 提供，不打包进 mod
-    runtimeOnly files("$rootProject.rootDir/libs/kotlinforforge-neoforge-5.12.0.jar")
-
-    // Kotlin stdlib 仅用于编译期；运行时由 Kotlin for Forge 提供，不打包进 mod
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$rootProject.kotlin_version"
 }
 
 processResources {

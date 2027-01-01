@@ -26,8 +26,8 @@ public final class BodyClientEvents {
             if (!world.isClientSide() || hand != InteractionHand.MAIN_HAND || entity == player) {
                 return InteractionResult.PASS;
             }
-            boolean holdingInfiltrator = player.getItemInHand(hand).is(JRItems.Companion.getBODY_INFILTRATOR())
-                    || player.getOffhandItem().is(JRItems.Companion.getBODY_INFILTRATOR());
+            boolean holdingInfiltrator = player.getItemInHand(hand).is(JRItems.BODY_INFILTRATOR)
+                    || player.getOffhandItem().is(JRItems.BODY_INFILTRATOR);
 
             if (entity instanceof Player host) {
                 if (holdingInfiltrator) {

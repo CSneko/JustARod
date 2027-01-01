@@ -90,7 +90,7 @@ public abstract class PlayerRendererMixin {
             ItemStackRenderState itemState = new ItemStackRenderState();
             Minecraft.getInstance().getItemModelResolver().updateForNonLiving(
                     itemState,
-                    JRItems.Companion.getBALL_MOUTH().getDefaultInstance(),
+                    JRItems.BALL_MOUTH.getDefaultInstance(),
                     ItemDisplayContext.FIXED,
                     player
             );

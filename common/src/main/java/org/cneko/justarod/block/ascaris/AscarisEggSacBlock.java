@@ -41,13 +41,13 @@ public class AscarisEggSacBlock extends AscarisTissueBlock {
             return InteractionResult.PASS;
         }
         sl.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-        ItemStack capsule = new ItemStack(JRItems.Companion.getASCARIS_EGG_CAPSULE(), 1);
+        ItemStack capsule = new ItemStack(JRItems.ASCARIS_EGG_CAPSULE, 1);
         if (!sp.getInventory().add(capsule)) {
             Block.popResource(sl, pos, capsule);
         }
         boolean gotMolt = sl.getRandom().nextFloat() < 0.25f;
         if (gotMolt) {
-            ItemStack molt = new ItemStack(JRItems.Companion.getASCARIS_MOLT(), 1);
+            ItemStack molt = new ItemStack(JRItems.ASCARIS_MOLT, 1);
             if (!sp.getInventory().add(molt)) {
                 Block.popResource(sl, pos, molt);
             }

@@ -42,7 +42,7 @@ public class AdvanceProvider extends FabricAdvancementProvider {
 
         AdvancementHolder grassSheep = Advancement.Builder.advancement()
                 .display(
-                        JRItems.Companion.getINSERTION_PEDESTAL(),
+                        JRItems.INSERTION_PEDESTAL,
                         Component.literal("草羊机"),
                         Component.literal("对羊使用插入底座"),
                         Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/adventure.png"),
@@ -54,7 +54,7 @@ public class AdvanceProvider extends FabricAdvancementProvider {
                 .addCriterion("grass_sheep",
                         JRCriteria.ITEM_USED_ON_ENTITY_CRITERION.createCriterion(
                         ItemUsedOnEntityCriterion.create(
-                            ItemPredicate.Builder.item().of(net.minecraft.core.registries.BuiltInRegistries.ITEM, JRItems.Companion.getINSERTION_PEDESTAL()).build(),
+                            ItemPredicate.Builder.item().of(net.minecraft.core.registries.BuiltInRegistries.ITEM, JRItems.INSERTION_PEDESTAL).build(),
                             EntityPredicate.Builder.entity().of(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE, EntityType.SHEEP).build()
                         )
                 ))

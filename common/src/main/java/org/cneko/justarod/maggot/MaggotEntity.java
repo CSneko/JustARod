@@ -1042,7 +1042,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
                 moodTimer = 90;
             }
             setHunger(Math.max(25, getHunger() - 40));
-            storeOutputItem(level, new ItemStack(JRItems.Companion.getMAGGOT_SILK(), 1), true);
+            storeOutputItem(level, new ItemStack(JRItems.MAGGOT_SILK, 1), true);
             level.playSound(null, blockPosition(), JRSounds.MAGGOT_SWARM_WRIGGLE, SoundSource.NEUTRAL, 0.9f, 0.85f);
             level.sendParticles(FLESH_RED_DUST, getX(), getY() + 0.35, getZ(), 18, 0.4, 0.2, 0.4, 0.04);
             level.sendParticles(CREAM_DUST, getX(), getY() + 0.35, getZ(), 16, 0.4, 0.2, 0.4, 0.04);
@@ -1069,7 +1069,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
         setTrust(Math.min(100, getTrust() + 20));
         addTailImpulse(0.7f);
         if (!bySweet) {
-            storeOutputItem(level, new ItemStack(JRItems.Companion.getMAGGOT_SILK(), 2), true);
+            storeOutputItem(level, new ItemStack(JRItems.MAGGOT_SILK, 2), true);
             level.playSound(null, blockPosition(), JRSounds.MAGGOT_SWARM_WRIGGLE, SoundSource.NEUTRAL, 0.85f, 1.1f);
         }
         level.playSound(null, blockPosition(), JRSounds.MAGGOT_PURE_CHIME, SoundSource.NEUTRAL, 0.8f, 1.15f);
@@ -1129,7 +1129,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
             hurtMarked = true;
             level.playSound(null, blockPosition(), SoundEvents.BEE_LOOP_AGGRESSIVE, SoundSource.NEUTRAL, 0.8f, 1.55f);
             level.sendParticles(FLY_SWARM_DUST, getX(), getY() + 0.7, getZ(), 18, 0.4, 0.3, 0.4, 0.06);
-            storeOutputItem(level, new ItemStack(JRItems.Companion.getMAGGOT_SILK(), 1), true);
+            storeOutputItem(level, new ItemStack(JRItems.MAGGOT_SILK, 1), true);
             return;
         }
 
@@ -2154,7 +2154,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
     /** 活体排卵彩蛋：巨型肥尾消化期结束时，从尾尖啵叽产出一颗温热的「无菌粉白蛆卵」（已驯服优先收入小背包） */
     public void tryLayMaggotEgg(ServerLevel level) {
         eggLayCooldown = 1800;
-        ItemStack egg = new ItemStack(JRItems.Companion.getMAGGOT_EGG(), 1);
+        ItemStack egg = new ItemStack(JRItems.MAGGOT_EGG, 1);
         boolean storedInBag = false;
         if (isTame()) {
             ItemStack leftover = storeInBackpack(level, egg, true);
@@ -2383,8 +2383,8 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
         if (digestionPoints >= 3) {
             digestionPoints = 0;
             ItemStack reward = random.nextFloat() < 0.62f
-                    ? new ItemStack(JRItems.Companion.getMAGGOT_NUTRIENT_GEL(), 1)
-                    : new ItemStack(JRItems.Companion.getMAGGOT_SILK(), 1);
+                    ? new ItemStack(JRItems.MAGGOT_NUTRIENT_GEL, 1)
+                    : new ItemStack(JRItems.MAGGOT_SILK, 1);
             // 优先收进蛆娘自己的小背包，装满后再尝试塞给主人背包，最后才掉落，彻底告别满地杂物
             ItemStack leftover = storeInBackpack(level, reward, false);
             if (!leftover.isEmpty() && !inv.add(leftover)) {
@@ -2502,7 +2502,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
         }
 
         // 3. 粉红蝴蝶结铃铛：把洗干净的野生蛆娘打扮成人工粉白小公主（可逆？仅装饰升华！）
-        if (stack.is(JRItems.Companion.getMAGGOT_BEAUTY_BOW())) {
+        if (stack.is(JRItems.MAGGOT_BEAUTY_BOW)) {
             if (!level().isClientSide()) {
                 ServerLevel sl = (ServerLevel) level();
                 if (!isWild()) {
@@ -2652,7 +2652,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
     }
 
     private void handleFeed(ServerLevel level, Player player, ItemStack stack) {
-        boolean isGel = stack.is(JRItems.Companion.getMAGGOT_NUTRIENT_GEL());
+        boolean isGel = stack.is(JRItems.MAGGOT_NUTRIENT_GEL);
         boolean isGarbage = isGarbageFood(stack);
         boolean isGlow = stack.is(Items.GLOW_BERRIES);
         boolean isHoney = stack.is(Items.HONEY_BOTTLE);
@@ -2751,8 +2751,8 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
             if (digestionPoints >= 2) {
                 digestionPoints = 0;
                 ItemStack out = random.nextFloat() < 0.6f
-                        ? new ItemStack(JRItems.Companion.getMAGGOT_NUTRIENT_GEL(), 1)
-                        : new ItemStack(JRItems.Companion.getMAGGOT_SILK(), 1);
+                        ? new ItemStack(JRItems.MAGGOT_NUTRIENT_GEL, 1)
+                        : new ItemStack(JRItems.MAGGOT_SILK, 1);
                 storeOutputItem(level, out, true);
                 level.playSound(null, blockPosition(), JRSounds.MAGGOT_REGURGITATE, SoundSource.NEUTRAL, 0.65f, 1.25f);
             }
@@ -3154,7 +3154,7 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
                 || stack.is(Items.APPLE)
                 || stack.is(Items.BREAD)
                 || stack.is(Items.CHORUS_FRUIT)
-                || stack.is(JRItems.Companion.getMAGGOT_NUTRIENT_GEL());
+                || stack.is(JRItems.MAGGOT_NUTRIENT_GEL);
     }
 
     public static boolean isGarbageFood(ItemStack stack) {
@@ -3169,8 +3169,8 @@ public class MaggotEntity extends TamableAnimal implements GeoEntity, VisualSize
     }
 
     public static boolean isDewormer(ItemStack stack) {
-        return stack.is(JRItems.Companion.getALBENDAZOLE())
-                || stack.is(JRItems.Companion.getPAGODA_CANDY());
+        return stack.is(JRItems.ALBENDAZOLE)
+                || stack.is(JRItems.PAGODA_CANDY);
     }
 
     public static boolean isBackpackOpenItem(ItemStack stack) {

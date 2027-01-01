@@ -22,8 +22,8 @@ public class ServerPlayerMixin {
         if (hosted != null && !hosted.isEmpty()) {
             ((org.cneko.justarod.entity.Pregnant) (Object) player).setHostedAscarisNbt(hosted.copy());
         }
-        var oldScale = oldPlayer.getAttribute(org.cneko.justarod.JRAttributes.Companion.getPLAYER_CUTE_SCALE());
-        var newScale = player.getAttribute(org.cneko.justarod.JRAttributes.Companion.getPLAYER_CUTE_SCALE());
+        var oldScale = oldPlayer.getAttribute(org.cneko.justarod.JRAttributes.PLAYER_CUTE_SCALE);
+        var newScale = player.getAttribute(org.cneko.justarod.JRAttributes.PLAYER_CUTE_SCALE);
         if (oldScale != null && newScale != null && Math.abs(oldScale.getBaseValue() - 1.0) > 0.001) {
             newScale.setBaseValue(oldScale.getBaseValue());
         }

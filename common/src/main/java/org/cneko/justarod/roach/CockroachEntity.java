@@ -2698,7 +2698,7 @@ public class CockroachEntity extends TamableAnimal implements GeoEntity, VisualS
         if (chitinDropCooldown <= 0) {
             chitinDropCooldown = 600;
             ItemEntity drop = new ItemEntity(level, getX(), getY() + 0.35, getZ(),
-                    new ItemStack(JRItems.Companion.getAMBER_CHITIN_PLATE()));
+                    new ItemStack(JRItems.AMBER_CHITIN_PLATE));
             drop.setDefaultPickUpDelay();
             level.addFreshEntity(drop);
         }
@@ -3509,7 +3509,7 @@ public class CockroachEntity extends TamableAnimal implements GeoEntity, VisualS
                 ItemStack main = owner.getMainHandItem();
                 ItemStack off = owner.getOffhandItem();
                 boolean threatening = ChestRoachController.isSlipperItem(main) || ChestRoachController.isSlipperItem(off)
-                        || main.is(JRItems.Companion.getINSECTICIDE_SPRAY()) || off.is(JRItems.Companion.getINSECTICIDE_SPRAY());
+                        || main.is(JRItems.INSECTICIDE_SPRAY) || off.is(JRItems.INSECTICIDE_SPRAY);
                 if (threatening) {
                     this.setOrderedToSit(false);
                     this.getLookControl().setLookAt(owner, 30.0f, 30.0f);
@@ -3752,7 +3752,7 @@ public class CockroachEntity extends TamableAnimal implements GeoEntity, VisualS
                 return InteractionResult.SUCCESS;
             }
             boolean holdCarryItem = stack.is(Items.FEATHER)
-                    || stack.is(JRItems.Companion.getAMBER_CHITIN_PLATE());
+                    || stack.is(JRItems.AMBER_CHITIN_PLATE);
             boolean airborneEmptyHand = stack.isEmpty() && !player.isShiftKeyDown() && !player.isCrouching()
                     && (!player.onGround() || isFlying());
             if (holdCarryItem || airborneEmptyHand) {

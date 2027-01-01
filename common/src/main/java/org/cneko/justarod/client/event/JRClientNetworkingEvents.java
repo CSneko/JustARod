@@ -34,7 +34,7 @@ public class JRClientNetworkingEvents {
             context.client().execute(() -> {
                 if (context.client().player instanceof Pregnant clientPregnant) {
                     List<Object> values = payload.values();
-                    List<JRProperty<?>> properties = JRRegistry.INSTANCE.getPROPERTIES();
+                    List<JRProperty<?>> properties = JRRegistry.PROPERTIES;
 
                     // 自动将收到的数据塞回客户端玩家体内
                     for (int i = 0; i < properties.size(); i++) {
@@ -42,8 +42,8 @@ public class JRClientNetworkingEvents {
                         JRProperty<Object> prop = (JRProperty<Object>) properties.get(i);
                         Object value = values.get(i);
 
-                        // 调用 Kotlin 中的 setter
-                        prop.getSetter().invoke(clientPregnant, value);
+                        // 调用属性的 setter BiConsumer
+                        prop.getSetter().accept(clientPregnant, value);
                     }
                 }
             });

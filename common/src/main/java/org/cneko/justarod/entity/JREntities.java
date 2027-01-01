@@ -69,7 +69,7 @@ public class JREntities {
             BuiltInRegistries.ENTITY_TYPE,
             ROD_ID,
           //  FabricEntityType.Builder.createMob(RodEntity::new,SpawnGroup.CREATURE,
-            //        builder -> builder.defaultAttributes(RodEntity.Companion::createRodAttribute))
+            //        builder -> builder.defaultAttributes(RodEntity::createRodAttribute))
             EntityType.Builder.of(RodEntity::new, MobCategory.CREATURE)
             .sized(0.5f,0.5f).eyeHeight(0.4f)
                     .build(ROD_KEY)

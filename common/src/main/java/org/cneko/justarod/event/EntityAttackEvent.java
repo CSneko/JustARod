@@ -33,13 +33,13 @@ public class EntityAttackEvent {
             if (playerEntity instanceof ServerPlayer sp) {
                 JRCriteria.ITEM_USED_ON_ENTITY_CRITERION.trigger(sp, playerEntity.getItemInHand(hand), entity);
                 ItemStack stack = playerEntity.getItemInHand(hand);
-                if (entity instanceof EnderDragonPart ede&& stack.is(JRItems.Companion.getFREE_MATING())){
-                    JRItems.Companion.getFREE_MATING().interactLivingEntity(stack,playerEntity,ede.parentMob,hand);
+                if (entity instanceof EnderDragonPart ede&& stack.is(JRItems.FREE_MATING)){
+                    JRItems.FREE_MATING.interactLivingEntity(stack,playerEntity,ede.parentMob,hand);
                 }
                 if (entity instanceof LivingEntity living){
                     if (stack.getItem() instanceof ClonerDevice cloner) {
-                        boolean hasData = stack.has(JRComponents.Companion.getENTITY_TYPE());
-                        boolean transferred = stack.getOrDefault(JRComponents.Companion.getCLONER_TRANSFERRED(),false);
+                        boolean hasData = stack.has(JRComponents.ENTITY_TYPE);
+                        boolean transferred = stack.getOrDefault(JRComponents.CLONER_TRANSFERRED,false);
                         if (hasData && transferred) {
                             return cloner.interactLivingEntity(stack, playerEntity,living, hand);
                         }
@@ -74,7 +74,7 @@ public class EntityAttackEvent {
                 }
                 // 快拔出来吧... 求求了...
                 entity.hurt(player.damageSources().playerAttack(player), 5);
-                org.cneko.justarod.JRUtilKt.spawnItemAtLocation((net.minecraft.world.entity.LivingEntity) entity, Items.DRAGON_EGG);
+                org.cneko.justarod.JRUtil.spawnItemAtLocation((net.minecraft.world.entity.LivingEntity) entity, Items.DRAGON_EGG);
                 // 啊好像... 呜啊...♡
                 return InteractionResult.SUCCESS;
             }else {
@@ -83,7 +83,7 @@ public class EntityAttackEvent {
         }
 
         if (BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equalsIgnoreCase("end_rod") && entity instanceof LivingEntity e){
-            MobEffectInstance orgasm = new MobEffectInstance(JREffects.Companion.getORGASM_EFFECT(), 20, 1);
+            MobEffectInstance orgasm = new MobEffectInstance(JREffects.ORGASM_EFFECT, 20, 1);
             e.addEffect(orgasm);
         }
         return InteractionResult.PASS;

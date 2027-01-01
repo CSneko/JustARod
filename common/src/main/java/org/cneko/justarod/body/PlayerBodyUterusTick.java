@@ -377,14 +377,14 @@ public final class PlayerBodyUterusTick {
         if (!st.initialized && host != null) {
             st.initialized = true;
             Pregnant p = (Pregnant) (Object) host;
-            if (host.hasEffect(JREffects.Companion.getLUBRICATING_EFFECT())) {
+            if (host.hasEffect(JREffects.LUBRICATING_EFFECT)) {
                 st.moisture = 68f;
             } else if (p.hasUterus() && p.getCurrentCycle() == Pregnant.MenstruationCycle.OVULATION) {
                 st.moisture = 48f;
             } else if (p.getVaginalAtrophy() > 0) {
                 st.moisture = 8f;
             }
-            if (host.hasEffect(JREffects.Companion.getESTRUS_EFFECT())) {
+            if (host.hasEffect(JREffects.ESTRUS_EFFECT)) {
                 st.arousal = 45f;
                 st.moisture = Math.max(st.moisture, 55f);
             }
@@ -783,7 +783,7 @@ public final class PlayerBodyUterusTick {
             visitor.heal(3.0f);
             visitor.getFoodData().eat(3, 0.4f);
             visitor.addEffect(new MobEffectInstance(
-                    JREffects.Companion.getWARM_BELLY_EFFECT(), 3600, 0, false, true, true));
+                    JREffects.WARM_BELLY_EFFECT, 3600, 0, false, true, true));
 
             // 深度回胎 + 夜晚/雨天：安心胎内安眠，直接跳过主世界黑夜与风雨并双人满状态回复！
             ServerLevel overworld = level.getServer().overworld();
@@ -883,10 +883,10 @@ public final class PlayerBodyUterusTick {
         PlayerBodyReproductive.syncLiveSecretionAndSpots(level, slot, 100, 100, true);
 
         // 联动宿主原生高潮与润滑状态
-        if (!host.hasEffect(JREffects.Companion.getORGASM_EFFECT())) {
-            host.addEffect(new MobEffectInstance(JREffects.Companion.getORGASM_EFFECT(), 120, 0, false, true, true));
+        if (!host.hasEffect(JREffects.ORGASM_EFFECT)) {
+            host.addEffect(new MobEffectInstance(JREffects.ORGASM_EFFECT, 120, 0, false, true, true));
         }
-        host.addEffect(new MobEffectInstance(JREffects.Companion.getLUBRICATING_EFFECT(), 400, 1, false, true, true));
+        host.addEffect(new MobEffectInstance(JREffects.LUBRICATING_EFFECT, 400, 1, false, true, true));
 
         level.playSound(null, visitor.blockPosition(), JRSounds.BODY_WOMB_CONTRACTION, SoundSource.AMBIENT, 0.95f, 1.08f);
         ServerPlayNetworking.send(visitor, new AscarisVisualEventPayload(
@@ -983,15 +983,15 @@ public final class PlayerBodyUterusTick {
 
         // 5. 反向联动：外界宿主的发情 / 润滑 / 高潮状态实时传入体内！
         if (ticks % 20 == 0) {
-            if (host.hasEffect(JREffects.Companion.getORGASM_EFFECT()) && st.surgeTicks <= 0 && st.afterglowTicks <= 0) {
+            if (host.hasEffect(JREffects.ORGASM_EFFECT) && st.surgeTicks <= 0 && st.afterglowTicks <= 0) {
                 triggerClimaxSurge(level, slot, visitor, host, st);
             }
-            if (host.hasEffect(JREffects.Companion.getESTRUS_EFFECT())) {
+            if (host.hasEffect(JREffects.ESTRUS_EFFECT)) {
                 st.arousal = Mth.clamp(st.arousal + 2.5f, 0f, 95f);
                 st.moisture = Mth.clamp(st.moisture + 3.0f, 0f, 100f);
                 st.glandSprayTicks = Math.max(st.glandSprayTicks, 30);
             }
-            if (host.hasEffect(JREffects.Companion.getLUBRICATING_EFFECT())) {
+            if (host.hasEffect(JREffects.LUBRICATING_EFFECT)) {
                 st.moisture = Mth.clamp(st.moisture + 3.5f, 0f, 100f);
                 st.glandSprayTicks = Math.max(st.glandSprayTicks, 30);
             }
@@ -1117,7 +1117,7 @@ public final class PlayerBodyUterusTick {
                 level.sendParticles(ParticleTypes.SPLASH, visitor.getX(), visitor.getY() + 0.35, visitor.getZ(),
                         5, 0.35, 0.2, 0.35, 0.03);
             }
-            if (host.hasEffect(JREffects.Companion.getVAGINITIS_EFFECT())
+            if (host.hasEffect(JREffects.VAGINITIS_EFFECT)
                     && gameTime >= VAGINITIS_WARN_COOLDOWNS.getOrDefault(visitor.getUUID(), 0L)) {
                 VAGINITIS_WARN_COOLDOWNS.put(visitor.getUUID(), gameTime + 240L);
                 visitor.sendOverlayMessage(Component.literal("§e检测到宿主正患有阴道炎，分泌物略显浑浊发涩……"));
@@ -1625,7 +1625,7 @@ public final class PlayerBodyUterusTick {
         if ((Object) host instanceof Sexual sexual) {
             sexual.increaseSexualDesire(desireDelta);
         }
-        host.addEffect(new MobEffectInstance(JREffects.Companion.getLUBRICATING_EFFECT(), lubTicks, lubAmp, true, false, true));
+        host.addEffect(new MobEffectInstance(JREffects.LUBRICATING_EFFECT, lubTicks, lubAmp, true, false, true));
     }
 
     private static void syncCervixAutoClose(ServerLevel level, long slot, long gameTime) {

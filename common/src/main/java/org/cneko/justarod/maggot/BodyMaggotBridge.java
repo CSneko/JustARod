@@ -34,7 +34,7 @@ public final class BodyMaggotBridge {
         List<MaggotEntity> clinging = hostLevel.getEntitiesOfClass(MaggotEntity.class,
                 host.getBoundingBox().inflate(4.0),
                 m -> m.isAlive() && m.isClinging() && m.getClingHostId() == host.getId());
-        boolean hasEgg = host.getInventory().countItem(JRItems.Companion.getMAGGOT_EGG()) > 0;
+        boolean hasEgg = host.getInventory().countItem(JRItems.MAGGOT_EGG) > 0;
         boolean hasRotten = host.getInventory().countItem(Items.ROTTEN_FLESH) > 0;
         if (clinging.isEmpty() && !hasEgg && !hasRotten) {
             return;

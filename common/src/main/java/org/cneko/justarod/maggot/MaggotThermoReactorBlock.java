@@ -84,14 +84,14 @@ public class MaggotThermoReactorBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new MaggotThermoReactorBlockEntity(JRBlockEntities.INSTANCE.getMAGGOT_THERMO_REACTOR(), pos, state);
+        return new MaggotThermoReactorBlockEntity(JRBlockEntities.MAGGOT_THERMO_REACTOR, pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide()) return null;
-        return createTickerHelper(type, JRBlockEntities.INSTANCE.getMAGGOT_THERMO_REACTOR(), MaggotThermoReactorBlockEntity::serverTick);
+        return createTickerHelper(type, JRBlockEntities.MAGGOT_THERMO_REACTOR, MaggotThermoReactorBlockEntity::serverTick);
     }
 
     @Override
@@ -121,7 +121,7 @@ public class MaggotThermoReactorBlock extends BaseEntityBlock {
         }
 
         // 1. 活体碗装蛆娘 -> 直接把真实活体 MaggotEntity 放进玻璃反应舱！
-        if (stack.is(JRItems.Companion.getLIVE_MAGGOT_BOWL())) {
+        if (stack.is(JRItems.LIVE_MAGGOT_BOWL)) {
             if (!level.isClientSide() && level instanceof ServerLevel sl) {
                 be.revalidateStructure(sl);
                 double[] spawnPos = be.getSpawnTargetCoords();
@@ -148,7 +148,7 @@ public class MaggotThermoReactorBlock extends BaseEntityBlock {
         }
 
         // 2. 无菌粉白蛆卵 -> 直接在反应舱中孵出一只真实活体粉白蛆娘！
-        if (stack.is(JRItems.Companion.getMAGGOT_EGG())) {
+        if (stack.is(JRItems.MAGGOT_EGG)) {
             if (!level.isClientSide() && level instanceof ServerLevel sl) {
                 be.revalidateStructure(sl);
                 double[] spawnPos = be.getSpawnTargetCoords();

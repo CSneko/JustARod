@@ -5,8 +5,8 @@
 
 你需要在 `Minecraft 26.1.2` 运行本模组，支持以下加载器：
 
-- **Fabric**：需要安装 [Fabric API](https://modrinth.com/mod/fabric-api)、[Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) 以及 [toNeko](https://modrinth.com/mod/tonekomod) 作为前置哦
-- **NeoForge**：需要安装 [Forgified Fabric API](https://modrinth.com/mod/forgified-fabric-api)、[Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge) 以及 toNeko 的 NeoForge 版本作为前置哦（构建说明见下方）
+- **Fabric**：需要安装 [Fabric API](https://modrinth.com/mod/fabric-api) 以及 [toNeko](https://modrinth.com/mod/tonekomod) 作为前置哦
+- **NeoForge**：需要安装 [Forgified Fabric API](https://modrinth.com/mod/forgified-fabric-api) 以及 toNeko 的 NeoForge 版本作为前置哦（构建说明见下方）
 
 喜欢这个模组的话记得把star点上(｢・ω・)｢
 

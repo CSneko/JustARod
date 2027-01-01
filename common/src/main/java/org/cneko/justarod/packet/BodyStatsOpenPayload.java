@@ -39,7 +39,7 @@ public record BodyStatsOpenPayload(
         buf.writeBoolean(supportsBdsm);
         buf.writeBoolean(supportsPower);
         buf.writeBoolean(openIfClosed);
-        List<JRProperty<?>> properties = JRRegistry.INSTANCE.getPROPERTIES();
+        List<JRProperty<?>> properties = JRRegistry.PROPERTIES;
         for (int i = 0; i < properties.size(); i++) {
             JRProperty<Object> prop = (JRProperty<Object>) properties.get(i);
             prop.writeToBuf(buf, values.get(i));
@@ -54,7 +54,7 @@ public record BodyStatsOpenPayload(
         boolean supportsPower = buf.readBoolean();
         boolean openIfClosed = buf.readBoolean();
         List<Object> decoded = new ArrayList<>();
-        for (JRProperty<?> prop : JRRegistry.INSTANCE.getPROPERTIES()) {
+        for (JRProperty<?> prop : JRRegistry.PROPERTIES) {
             decoded.add(prop.readFromBuf(buf));
         }
         return new BodyStatsOpenPayload(entityId, name, canEdit, supportsBdsm, supportsPower, openIfClosed, decoded);

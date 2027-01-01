@@ -149,7 +149,7 @@ public class MaggotGameTests {
         h.assertTrue(wild.getCleanliness() == 100 && !wild.hasActiveFlies(), "Washing clears dirt and hides flies");
 
         // 戴上粉红蝴蝶结铃铛 -> 换装为人工粉白蛆娘并切换动画命名空间
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getMAGGOT_BEAUTY_BOW(), 1));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.MAGGOT_BEAUTY_BOW, 1));
         wild.mobInteract(player, InteractionHand.MAIN_HAND);
         h.assertTrue(!wild.isWild(), "Beauty bow transforms washed wild maggot to artificial look");
         h.assertTrue(wild.resolveActiveAnimationName(false).startsWith("animation.maggot."),
@@ -200,8 +200,8 @@ public class MaggotGameTests {
         maggots[1].tickAutoGarbageDigester(h.getLevel(), player);
         maggots[1].tickAutoGarbageDigester(h.getLevel(), player);
         maggots[1].tickAutoGarbageDigester(h.getLevel(), player);
-        boolean produced = maggots[1].countBackpackItem(JRItems.Companion.getMAGGOT_NUTRIENT_GEL()) > 0
-                || maggots[1].countBackpackItem(JRItems.Companion.getMAGGOT_SILK()) > 0;
+        boolean produced = maggots[1].countBackpackItem(JRItems.MAGGOT_NUTRIENT_GEL) > 0
+                || maggots[1].countBackpackItem(JRItems.MAGGOT_SILK) > 0;
         h.assertTrue(produced, "Back-clinging maggot digests rotten flesh into her small backpack");
         h.succeed();
     }
@@ -565,11 +565,11 @@ public class MaggotGameTests {
         h.runAfterDelay(78, () -> {
             h.assertTrue(player.getHealth() > 12.0f, "Delayed heal restores owner health above initial");
             h.assertTrue(!maggot.isHyperBloated(), "Hyper-bloat finishes");
-            h.assertTrue(maggot.countBackpackItem(JRItems.Companion.getMAGGOT_EGG()) > 0,
+            h.assertTrue(maggot.countBackpackItem(JRItems.MAGGOT_EGG) > 0,
                     "Post-bloat digestion stores laid maggot egg into small backpack");
             var groundEggs = h.getLevel().getEntitiesOfClass(ItemEntity.class,
                     maggot.getBoundingBox().inflate(4.0),
-                    it -> it.getItem().is(JRItems.Companion.getMAGGOT_EGG()));
+                    it -> it.getItem().is(JRItems.MAGGOT_EGG));
             h.assertTrue(groundEggs.isEmpty(), "Laid maggot egg does not litter ground when backpack has space");
             h.succeed();
         });
@@ -595,7 +595,7 @@ public class MaggotGameTests {
         h.assertTrue(!maggot.isLiquefying() && maggot.getMoodState() == MaggotEntity.MOOD_NORMAL,
                 "Empty-hand interaction peels open pupal shell and rescues maggot");
         h.assertTrue(maggot.getTrust() >= 90, "Rescuing from liquefaction deepens trust");
-        h.assertTrue(maggot.countBackpackItem(JRItems.Companion.getMAGGOT_SILK()) >= 2,
+        h.assertTrue(maggot.countBackpackItem(JRItems.MAGGOT_SILK) >= 2,
                 "Peeling pupal shell stores maggot silk cleanly in small backpack");
 
         // 2. 创口寄居清创会话 + 胃内容物可视化状态
@@ -693,8 +693,8 @@ public class MaggotGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.ROTTEN_FLESH, 4));
         maggot.mobInteract(player, InteractionHand.MAIN_HAND);
         maggot.mobInteract(player, InteractionHand.MAIN_HAND);
-        int storedRewards = maggot.countBackpackItem(JRItems.Companion.getMAGGOT_NUTRIENT_GEL())
-                + maggot.countBackpackItem(JRItems.Companion.getMAGGOT_SILK());
+        int storedRewards = maggot.countBackpackItem(JRItems.MAGGOT_NUTRIENT_GEL)
+                + maggot.countBackpackItem(JRItems.MAGGOT_SILK);
         h.assertTrue(storedRewards >= 1, "Feeding garbage stores digestion output in maggot backpack");
         List<ItemEntity> groundBefore = h.getLevel().getEntitiesOfClass(ItemEntity.class,
                 maggot.getBoundingBox().inflate(4.0));
@@ -843,7 +843,7 @@ public class MaggotGameTests {
         MaggotCookingPotBlockEntity potBe = (MaggotCookingPotBlockEntity) h.getLevel().getBlockEntity(potPos);
         h.assertTrue(potBe != null && !potBe.getFinishedDish().isEmpty(), "Pot stores finished dish");
         ItemStack dish = potBe.takeFinishedDish();
-        h.assertTrue(dish.is(JRItems.Companion.getMAGGOT_SIMMER_SOUP()), "Produces simmered maggot soup");
+        h.assertTrue(dish.is(JRItems.MAGGOT_SIMMER_SOUP), "Produces simmered maggot soup");
         h.assertTrue(dish.getHoverName().getString().contains("小粉"), "Dish preserves pet custom name");
         h.assertTrue(MaggotDishItem.getStarRating(dish) >= 4, "Clean honey-flavored artificial maggot earns high stars");
 
@@ -862,7 +862,7 @@ public class MaggotGameTests {
         m2.setCookingTicks(m2.getCookingDuration() - 1);
         MaggotCookingController.tickCookingMaggot(h.getLevel(), m2);
         h.assertTrue(m2.isAlive() && !m2.isBeingCooked(), "Onsen maggot survives happily and hops out");
-        h.assertTrue(potBe.takeFinishedDish().is(JRItems.Companion.getMAGGOT_ONSEN_PUDDING()),
+        h.assertTrue(potBe.takeFinishedDish().is(JRItems.MAGGOT_ONSEN_PUDDING),
                 "Onsen bath yields onsen milk pudding");
 
         // 5. 潜行 + 空碗活捉 -> LiveMaggotBowlItem 保留属性并可重新放回
@@ -871,7 +871,7 @@ public class MaggotGameTests {
         m2.mobInteract(player, InteractionHand.MAIN_HAND);
         h.assertTrue(m2.isRemoved(), "Live bowl capture stores entity");
         ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
-        h.assertTrue(held.is(JRItems.Companion.getLIVE_MAGGOT_BOWL()), "Player receives live maggot bowl");
+        h.assertTrue(held.is(JRItems.LIVE_MAGGOT_BOWL), "Player receives live maggot bowl");
         MaggotEntity spawned = LiveMaggotBowlItem.spawnFromBowl(h.getLevel(), held, player.getX(), player.getY(), player.getZ(), player);
         h.assertTrue(spawned != null && spawned.isAlive() && spawned.isTame(), "Live bowl spawns back tamed maggot");
 
@@ -881,14 +881,14 @@ public class MaggotGameTests {
         m3.configureAsArtificial();
         m3.setFlavorType(MaggotEntity.FLAVOR_HONEY);
         m3.setCookingChefUuid(player.getUUID());
-        ItemStack urDish = MaggotDishItem.createDish(JRItems.Companion.getMAGGOT_SIMMER_SOUP(), m3,
+        ItemStack urDish = MaggotDishItem.createDish(JRItems.MAGGOT_SIMMER_SOUP, m3,
                 MaggotDishItem.METHOD_SIMMER, MaggotCulinaryGacha.Rarity.UR);
         h.assertTrue(MaggotCulinaryGacha.readRarity(urDish) == MaggotCulinaryGacha.Rarity.UR, "UR rarity persisted");
         h.assertTrue(Boolean.TRUE.equals(urDish.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE)), "UR dish has glint");
         h.assertTrue(MaggotCulinaryGacha.readTraits(urDish).size() == 3, "UR dish rolls 3 distinct gacha traits");
 
         urDish.finishUsingItem(h.getLevel(), player);
-        MobEffectInstance warm = player.getEffect(JREffects.Companion.getWARM_BELLY_EFFECT());
+        MobEffectInstance warm = player.getEffect(JREffects.WARM_BELLY_EFFECT);
         h.assertTrue(warm != null && warm.getDuration() >= 10000, "UR soup grants very long warm belly duration");
         MobEffectInstance abs = player.getEffect(MobEffects.ABSORPTION);
         h.assertTrue(abs != null && abs.getDuration() >= 20000, "UR soup grants 20-min mega absorption");
@@ -1157,7 +1157,7 @@ public class MaggotGameTests {
             h.getLevel().addFreshEntity(m);
         }
 
-        ItemStack jar = new ItemStack(JRItems.Companion.getMAGGOT_SWARM_JAR());
+        ItemStack jar = new ItemStack(JRItems.MAGGOT_SWARM_JAR);
         int scooped = MaggotSwarmJarItem.scoopNearby(h.getLevel(), jar, clusterPos, player);
         h.assertTrue(scooped == 6 && MaggotSwarmJarItem.getCount(jar) == 6,
                 "Swarm jar scoops all 6 nearby maggots in one click");
@@ -1309,7 +1309,7 @@ public class MaggotGameTests {
         h.assertTrue(menu != null && menu.getEnergy() == 500_000L && menu.getCapacity() == 1_000_000L,
                 "Energy cell UI menu opens and syncs exact 1M FE data");
 
-        ItemStack emptyRod = new ItemStack(JRItems.Companion.getBASIC_ELECTRIC_ROD());
+        ItemStack emptyRod = new ItemStack(JRItems.BASIC_ELECTRIC_ROD);
         ElectricRodItem rodItem = (ElectricRodItem) emptyRod.getItem();
         rodItem.setStoredEnergy(emptyRod, 0L);
         h.assertTrue(menu.getSlot(0).mayPlace(emptyRod), "Charging UI slot accepts ElectricRodItem");

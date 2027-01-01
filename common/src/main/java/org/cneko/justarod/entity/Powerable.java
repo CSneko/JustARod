@@ -39,12 +39,12 @@ public interface Powerable{
         // 如果能量低于0了，晕倒
         if (entity.getPower() <= 0) {
             entity.setPower(0);
-            entity.addEffect(new MobEffectInstance(JREffects.Companion.getFAINT_EFFECT(), 1000, 1));
+            entity.addEffect(new MobEffectInstance(JREffects.FAINT_EFFECT, 1000, 1));
         }
     }
 
     static <E extends LivingEntity & Powerable> double getMaxPower(@NotNull E entity) {
-        return entity.getAttributeValue(JRAttributes.Companion.getGENERIC_MAX_POWER());
+        return entity.getAttributeValue(JRAttributes.GENERIC_MAX_POWER);
     }
 
     static <E extends LivingEntity & Powerable> void powerUp(E e,double amount) {

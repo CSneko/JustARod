@@ -39,24 +39,24 @@ public final class FabricEnergyBridge {
         // 1. 注册方块能量端（蛆团温差反应堆核心 + 匠魂式边缘端口 + 生物凝胶蓄电舱）
         EnergyStorage.SIDED.registerForBlockEntity(
                 (be, side) -> new BlockEnergyAdapter(be, side),
-                JRBlockEntities.INSTANCE.getMAGGOT_THERMO_REACTOR()
+                JRBlockEntities.MAGGOT_THERMO_REACTOR
         );
         EnergyStorage.SIDED.registerForBlockEntity(
                 (be, side) -> new BlockEnergyAdapter(be, side),
-                JRBlockEntities.INSTANCE.getMAGGOT_REACTOR_PORT()
+                JRBlockEntities.MAGGOT_REACTOR_PORT
         );
         EnergyStorage.SIDED.registerForBlockEntity(
                 (be, side) -> new BlockEnergyAdapter(be, side),
-                JRBlockEntities.INSTANCE.getMAGGOT_ENERGY_CELL()
+                JRBlockEntities.MAGGOT_ENERGY_CELL
         );
 
         // 2. 注册物品能量端（三档电动末地烛 + 便携蓄电舱）
         EnergyStorage.ITEM.registerForItems(
                 (stack, ctx) -> stack.getItem() instanceof ElectricRodItem rod
                         ? new ElectricRodEnergyAdapter(rod, ctx) : null,
-                JRItems.Companion.getBASIC_ELECTRIC_ROD(),
-                JRItems.Companion.getADVANCED_ELECTRIC_ROD(),
-                JRItems.Companion.getINDUSTRIAL_ROD()
+                JRItems.BASIC_ELECTRIC_ROD,
+                JRItems.ADVANCED_ELECTRIC_ROD,
+                JRItems.INDUSTRIAL_ROD
         );
         EnergyStorage.ITEM.registerForItems(
                 (stack, ctx) -> new PortableCellEnergyAdapter(ctx),

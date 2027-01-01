@@ -30,8 +30,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.cneko.justarod.JRAttributes.Companion;
-
 @SuppressWarnings({"AddedMixinMembersNamePattern", "DataFlowIssue"})
 @Mixin(Player.class)
 public abstract class PlayerMixin implements Powerable, Pregnant, BDSMable {
@@ -888,7 +886,7 @@ public abstract class PlayerMixin implements Powerable, Pregnant, BDSMable {
 
     @Override
     public boolean isYuri() {
-        return ((INeko)this).hasQuirk(JRQuirks.Companion.getYURI_QUIRK());
+        return ((INeko)this).hasQuirk(JRQuirks.YURI_QUIRK);
     }
 
     @Override
@@ -929,9 +927,9 @@ public abstract class PlayerMixin implements Powerable, Pregnant, BDSMable {
         List<Object> currentValues = new ArrayList<>();
 
         // 自动采集所有数据
-        for (JRProperty<?> prop : JRRegistry.INSTANCE.getPROPERTIES()) {
-            // 在 Kotlin 里声明的 (Pregnant) -> T ，在 Java 里会被编译为 invoke()
-            Object value = ((JRProperty<Object>) prop).getGetter().invoke((Pregnant) player);
+        for (JRProperty<?> prop : JRRegistry.PROPERTIES) {
+            // 调用属性的 getter Function
+            Object value = ((JRProperty<Object>) prop).getGetter().apply((Pregnant) player);
             currentValues.add(value);
         }
 
@@ -993,9 +991,9 @@ public abstract class PlayerMixin implements Powerable, Pregnant, BDSMable {
     @Inject(method = "createAttributes", at = @At("RETURN"))
     private static void createPlayerAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
         cir.getReturnValue()
-                .add(Companion.getPLAYER_LUBRICATING())
-                .add(Companion.getGENERIC_MAX_POWER())
-                .add(Companion.getPLAYER_CUTE_SCALE());
+                .add(org.cneko.justarod.JRAttributes.PLAYER_LUBRICATING)
+                .add(org.cneko.justarod.JRAttributes.GENERIC_MAX_POWER)
+                .add(org.cneko.justarod.JRAttributes.PLAYER_CUTE_SCALE);
     }
 
 }

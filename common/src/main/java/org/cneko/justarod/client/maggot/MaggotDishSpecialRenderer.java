@@ -70,10 +70,10 @@ public final class MaggotDishSpecialRenderer implements SpecialModelRenderer<Mag
     }
 
     private static int resolveKind(ItemStack stack) {
-        if (stack.is(JRItems.Companion.getMAGGOT_SIMMER_SOUP())) return MaggotDish3DModel.KIND_SIMMER_SOUP;
-        if (stack.is(JRItems.Companion.getMAGGOT_SKILLET_ROAST())) return MaggotDish3DModel.KIND_SKILLET_ROAST;
-        if (stack.is(JRItems.Companion.getMAGGOT_LIVE_SASHIMI())) return MaggotDish3DModel.KIND_LIVE_SASHIMI;
-        if (stack.is(JRItems.Companion.getMAGGOT_ONSEN_PUDDING())) return MaggotDish3DModel.KIND_ONSEN_PUDDING;
+        if (stack.is(JRItems.MAGGOT_SIMMER_SOUP)) return MaggotDish3DModel.KIND_SIMMER_SOUP;
+        if (stack.is(JRItems.MAGGOT_SKILLET_ROAST)) return MaggotDish3DModel.KIND_SKILLET_ROAST;
+        if (stack.is(JRItems.MAGGOT_LIVE_SASHIMI)) return MaggotDish3DModel.KIND_LIVE_SASHIMI;
+        if (stack.is(JRItems.MAGGOT_ONSEN_PUDDING)) return MaggotDish3DModel.KIND_ONSEN_PUDDING;
         return MaggotDish3DModel.KIND_LIVE_BOWL;
     }
 

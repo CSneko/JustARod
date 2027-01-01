@@ -421,7 +421,7 @@ public final class AscarisBodyInteractions {
         visitor.removeEffect(MobEffects.MINING_FATIGUE);
         visitor.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0, true, false));
         visitor.addEffect(new MobEffectInstance(
-                JREffects.Companion.getWARM_BELLY_EFFECT(), nightOrStorm ? 3600 : 2400, 0, false, true, true));
+                JREffects.WARM_BELLY_EFFECT, nightOrStorm ? 3600 : 2400, 0, false, true, true));
 
         if (visitor instanceof Pregnant p) {
             if (p.getFatigue() > 0) p.setFatigue(0);
@@ -612,7 +612,7 @@ public final class AscarisBodyInteractions {
         BodyRegionData.Visit visit = BodyRegionData.get(server).visit(visitor.getUUID());
         if (visit == null || !visit.isAscaris()) return false;
 
-        boolean harsh = stack.is(org.cneko.justarod.item.JRItems.Companion.getALBENDAZOLE());
+        boolean harsh = stack.is(org.cneko.justarod.item.JRItems.ALBENDAZOLE);
         if (!visitor.isCreative()) {
             stack.shrink(1);
         }

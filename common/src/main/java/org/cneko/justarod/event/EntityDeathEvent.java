@@ -32,7 +32,7 @@ public class EntityDeathEvent {
                     && !bindingCurseFlag
                     && !rodInside.isEmpty()
             ){//这个是死亡掉落,看情况决定要不要
-                org.cneko.justarod.JRUtilKt.spawnItemAtLocation(entity, rodInside);
+                org.cneko.justarod.JRUtil.spawnItemAtLocation(entity, rodInside);
                 insertable.setRodInside(ItemStack.EMPTY);//我试过null,但是在tick那边会npe,看了看发现有empty.我提议另一个也得改
             }
         }

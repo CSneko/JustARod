@@ -704,10 +704,10 @@ public interface Pregnant{
             boolean hasPantsu = !legStack.isEmpty() && legStack.getItem() instanceof PantsuItem;
 
             if (hasPantsu) {
-                JRComponents.PantsuState currentState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+                JRComponents.PantsuState currentState = legStack.get(JRComponents.PANTSU_STATE);
                 // 只有干净的时候才染红
                 if (currentState == null || currentState == JRComponents.PantsuState.CLEAN) {
-                    legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.BLOODY);
+                    legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.BLOODY);
                 }
             } else {
                 // 没穿胖
@@ -760,7 +760,7 @@ public interface Pregnant{
             setProstatitis(time);
 
             if (time == 0 && this instanceof Player entity) {
-                entity.removeEffect(JREffects.Companion.getPROSTATITIS_EFFECT());
+                entity.removeEffect(JREffects.PROSTATITIS_EFFECT);
                 if (entity instanceof Player plr4) plr4.sendSystemMessage(Component.nullToEmpty("§a你的前列腺不再疼痛了。"));
             }
         }
@@ -940,9 +940,9 @@ public interface Pregnant{
         // 排出脓液弄脏地面/胖次
         ItemStack legStack = entity.getItemBySlot(EquipmentSlot.LEGS);
         if (!legStack.isEmpty() && legStack.getItem() instanceof PantsuItem) {
-            JRComponents.PantsuState currentState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+            JRComponents.PantsuState currentState = legStack.get(JRComponents.PANTSU_STATE);
             if (currentState == null || currentState == JRComponents.PantsuState.CLEAN) {
-                legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.SOILED);
+                legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.SOILED);
                 if (entity instanceof Player plr7) plr7.sendSystemMessage(Component.nullToEmpty("§c脓液弄脏了胖次..."));
             }
         }
@@ -977,7 +977,7 @@ public interface Pregnant{
             entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 20 * 3, 0));
             entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 20, 2));
             // 掉落一个"奇怪的趾甲"物品
-            org.cneko.justarod.JRUtilKt.spawnItemAtLocation(entity, JRItems.Companion.getMOLE());
+            org.cneko.justarod.JRUtil.spawnItemAtLocation(entity, JRItems.MOLE);
         }
     }
 
@@ -1385,7 +1385,7 @@ public interface Pregnant{
                 gain = Math.max(1, gain / 2);
             }
             // 强壮效果（肾宝）提神：概率性抵消本次积累
-            var strongHolder = JREffects.Companion.getSTRONG_EFFECT();
+            var strongHolder = JREffects.STRONG_EFFECT;
             if (gain > 0 && entity.hasEffect(strongHolder) && entity.getRandom().nextInt(2) == 0) {
                 gain--;
             }
@@ -1465,7 +1465,7 @@ public interface Pregnant{
         // 回光返照期间：虚假的清醒，压制一切困倦症状
         if (world.getOverworldClockTime() < entity.getLucidSpellUntil()) return;
 
-        var fatigueHolder = JREffects.Companion.getFATIGUE_EFFECT();
+        var fatigueHolder = JREffects.FATIGUE_EFFECT;
         // 常驻疲劳效果（短时长持续刷新，等级随阶段加深）
         if (entity.getRandom().nextInt(20) == 0) {
             entity.addEffect(new MobEffectInstance(fatigueHolder, 20 * 6, stage - 1, false, false, true));
@@ -1579,7 +1579,7 @@ public interface Pregnant{
             if (entity.level() instanceof net.minecraft.server.level.ServerLevel sl104) { entity.hurtServer(sl104, JRDamageTypes.of(entity.level(), JRDamageTypes.SLEEP_DEPRIVATION), 1000.0f); }
             return;
         }
-        var faintHolder = JREffects.Companion.getFAINT_EFFECT();
+        var faintHolder = JREffects.FAINT_EFFECT;
         entity.addEffect(new MobEffectInstance(faintHolder, 100, 0, false, false, true));
         if (entity instanceof net.minecraft.server.level.ServerPlayer sp) {
             sp.sendSystemMessage(Component.nullToEmpty("§d你困得眼睛都睁不开了，原地睡了过去……（微睡）"));
@@ -1751,7 +1751,7 @@ public interface Pregnant{
             // 清除怀孕效果（如果有的话）
             pregnant.setEctopicPregnancy(false);
             pregnant.setHydatidiformMole(false);
-            pregnant.removeEffect(JREffects.Companion.getPREGNANT_EFFECT());
+            pregnant.removeEffect(JREffects.PREGNANT_EFFECT);
             return;
         }
         pregnant.updatePregnant();
@@ -1759,12 +1759,12 @@ public interface Pregnant{
             // 清除怀孕效果（如果有的话）
             pregnant.setEctopicPregnancy(false);
             pregnant.setHydatidiformMole(false);
-            pregnant.removeEffect(JREffects.Companion.getPREGNANT_EFFECT());
+            pregnant.removeEffect(JREffects.PREGNANT_EFFECT);
         }else {
             // 设置怀孕效果
-            if (!pregnant.hasEffect(JREffects.Companion.getPREGNANT_EFFECT())) {
+            if (!pregnant.hasEffect(JREffects.PREGNANT_EFFECT)) {
                 pregnant.addEffect(new MobEffectInstance(
-                        JREffects.Companion.getPREGNANT_EFFECT(),
+                        JREffects.PREGNANT_EFFECT,
                         pregnant.getPregnant(),
                         0,
                         false,
@@ -1783,7 +1783,7 @@ public interface Pregnant{
                 }
                 // 1/600的概率掉落奇怪物品
                 if (pregnant.getRandom().nextInt(600) == 0) {
-                    org.cneko.justarod.JRUtilKt.spawnItemAtLocation(pregnant, JRItems.Companion.getMOLE());
+                    org.cneko.justarod.JRUtil.spawnItemAtLocation(pregnant, JRItems.MOLE);
                 }
             }
             if (pregnant.isEctopicPregnancy()) {
@@ -1809,11 +1809,11 @@ public interface Pregnant{
                     }
                     // 1/400概率昏迷
                     if (pregnant.getRandom().nextInt(400) == 0) {
-                        pregnant.addEffect(new MobEffectInstance(JREffects.Companion.getFAINT_EFFECT(), 20*60, 0));
+                        pregnant.addEffect(new MobEffectInstance(JREffects.FAINT_EFFECT, 20*60, 0));
                     }
                 }
             }
-            if (pregnant.hasEffect(JREffects.Companion.getVAGINITIS_EFFECT()) && pregnant.getPregnant() < 20*60*20*3){
+            if (pregnant.hasEffect(JREffects.VAGINITIS_EFFECT) && pregnant.getPregnant() < 20*60*20*3){
                 // 阴道炎&小于3天，有几率早产
                 pregnant.setPregnant(pregnant.getPregnant() + 1);
                 if (pregnant.getRandom().nextInt(500) == 0) {
@@ -1830,7 +1830,7 @@ public interface Pregnant{
             if (pregnant.getAids() > 0) {
                 pregnant.setAids(0);
                 // 顺便移除已有的药水效果
-                pregnant.removeEffect(JREffects.Companion.getAIDS_EFFECT());
+                pregnant.removeEffect(JREffects.AIDS_EFFECT);
             }
             return; // 直接返回，不执行后续 AIDS 逻辑
         }
@@ -1838,7 +1838,7 @@ public interface Pregnant{
         int aids = pregnant.getAids();
         if (aids > 0){
             // 给予效果
-            pregnant.addEffect(new MobEffectInstance(JREffects.Companion.getAIDS_EFFECT(), pregnant.getAids(), 0));
+            pregnant.addEffect(new MobEffectInstance(JREffects.AIDS_EFFECT, pregnant.getAids(), 0));
             if (aids < 20 * 60 * 20){
                 // 1~2天内1/500反胃，缓慢，失明，虚弱
                 if (pregnant.getRandom().nextInt(500) == 0) {
@@ -1872,7 +1872,7 @@ public interface Pregnant{
         int hpv = pregnant.getHPV();
         if (20 * 60 * 20 * 3 <= hpv){
             // 设置效果
-            pregnant.addEffect(new MobEffectInstance(JREffects.Companion.getHPV_EFFECT(), hpv, 0));
+            pregnant.addEffect(new MobEffectInstance(JREffects.HPV_EFFECT, hpv, 0));
         }
         if (20 * 60 * 20 * 3 <= hpv && hpv < 20 * 60 * 20 * 6){
             // 4~6天内1/40低级挖掘疲劳
@@ -1893,7 +1893,7 @@ public interface Pregnant{
             }
             // 1/400晕倒
             if (pregnant.getRandom().nextInt(400) == 0) {
-                pregnant.addEffect(new MobEffectInstance(JREffects.Companion.getFAINT_EFFECT(), 20*30, 0));
+                pregnant.addEffect(new MobEffectInstance(JREffects.FAINT_EFFECT, 20*30, 0));
             }
             // 1/40掉血
             if (pregnant.getRandom().nextInt(40) == 0) {
@@ -1917,10 +1917,10 @@ public interface Pregnant{
         pregnant.updateOvarianCancer();
         int oc = pregnant.getOvarianCancer();
         if (oc <= 0){
-            pregnant.removeEffect(JREffects.Companion.getOVARIAN_CANCER_EFFECT());
+            pregnant.removeEffect(JREffects.OVARIAN_CANCER_EFFECT);
         }
         if (oc > 20*60*20*2){
-            pregnant.addEffect(new MobEffectInstance(JREffects.Companion.getOVARIAN_CANCER_EFFECT(), oc, 0));
+            pregnant.addEffect(new MobEffectInstance(JREffects.OVARIAN_CANCER_EFFECT, oc, 0));
         }
         if (oc >20*60*20*2 && oc <20*60*20*4){
             // 2～4天1/200出现恶心
@@ -1957,7 +1957,7 @@ public interface Pregnant{
         if (bc>20*60*20*2 && bc<20*60*20*4){
             // 1/200分泌物
             if (pregnant.getRandom().nextInt(200) == 0) {
-                org.cneko.justarod.JRUtilKt.spawnItemAtLocation(pregnant, JRItems.Companion.getMOLE().getDefaultInstance());
+                org.cneko.justarod.JRUtil.spawnItemAtLocation(pregnant, JRItems.MOLE.getDefaultInstance());
             }
         }else if (bc>=20*60*20*4){
             // 1/100缓慢
@@ -1989,10 +1989,10 @@ public interface Pregnant{
 
         if (syphilis > 0){
             // 给予效果
-            pregnant.addEffect(new MobEffectInstance(JREffects.Companion.getSYPHILIS_EFFECT(), syphilis, 0));
+            pregnant.addEffect(new MobEffectInstance(JREffects.SYPHILIS_EFFECT, syphilis, 0));
         }else {
             // 移除效果
-            pregnant.removeEffect(JREffects.Companion.getSYPHILIS_EFFECT());
+            pregnant.removeEffect(JREffects.SYPHILIS_EFFECT);
         }
         if (syphilis > midStage) {
             // 中期及以上：每隔一段时间轻微伤害
@@ -2054,7 +2054,7 @@ public interface Pregnant{
 
                 if (hasPantsu) {
                     // 如果有胖次，不会掉落物品，而是弄脏胖次
-                    legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.SOILED);
+                    legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.SOILED);
 
                     if (pregnant instanceof Player plr19) plr19.sendSystemMessage(Component.nullToEmpty("§c糟糕，把胖次弄脏了..."));
                     // 给予更严重的恶心/缓慢效果因为身上有脏东西
@@ -2062,7 +2062,7 @@ public interface Pregnant{
                     pregnant.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * 60, 2));
                 } else {
                     // 没有胖次，正常掉落
-                    org.cneko.justarod.JRUtilKt.spawnItemAtLocation(pregnant, JRItems.Companion.getEXCREMENT());
+                    org.cneko.justarod.JRUtil.spawnItemAtLocation(pregnant, JRItems.EXCREMENT);
                 }
             }
         }
@@ -2096,7 +2096,7 @@ public interface Pregnant{
             pregnant.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * 10, 0, false, false, true));
             // 2. 跳跃能力降低 (JUMP_NERF)
             pregnant.addEffect(new MobEffectInstance(
-                    JREffects.Companion.getJUMP_NERF_EFFECT(),
+                    JREffects.JUMP_NERF_EFFECT,
                     20 * 10,
                     0,
                     false,
@@ -2126,14 +2126,14 @@ public interface Pregnant{
                 ItemStack legStack = pregnant.getItemBySlot(EquipmentSlot.LEGS);
                 if (!legStack.isEmpty() && legStack.getItem() instanceof PantsuItem) {
                     // 如果还没脏，就变成湿的；如果已经脏了，保持脏的状态（假设脏优先级更高）
-                    JRComponents.PantsuState currentState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+                    JRComponents.PantsuState currentState = legStack.get(JRComponents.PANTSU_STATE);
                     if (currentState == null || currentState == JRComponents.PantsuState.CLEAN) {
-                        legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.WET);
+                        legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.WET);
                         if (pregnant instanceof Player plr21) plr21.sendSystemMessage(Component.nullToEmpty("§c胖次湿透了..."));
                     }
                 }
                 pregnant.addEffect(new MobEffectInstance(
-                        JREffects.Companion.getSMEARY_EFFECT(),
+                        JREffects.SMEARY_EFFECT,
                         20 * 60 * 5,
                         0, false, false, true
                 ));
@@ -2224,7 +2224,7 @@ public interface Pregnant{
         // 如果寒气值超过阈值（积累了1天），给予宫寒效果
         if (entity.isUterineCold()) {
             entity.addEffect(new MobEffectInstance(
-                    JREffects.Companion.getUTERINE_COLD_EFFECT(),
+                    JREffects.UTERINE_COLD_EFFECT,
                     20 * 5, // 持续时间短，保持刷新
                     0,
                     false,
@@ -2235,7 +2235,7 @@ public interface Pregnant{
             // 如果寒气非常严重（超过3天），加深效果等级
             if (currentCold > 20 * 60 * 20 * 3) {
                 entity.addEffect(new MobEffectInstance(
-                        JREffects.Companion.getUTERINE_COLD_EFFECT(),
+                        JREffects.UTERINE_COLD_EFFECT,
                         20 * 5,
                         1,
                         false,
@@ -2265,7 +2265,7 @@ public interface Pregnant{
             }
             entity.addEffect(
                     new MobEffectInstance(
-                            JREffects.Companion.getURETHRITIS_EFFECT(),
+                            JREffects.URETHRITIS_EFFECT,
                             time,
                             0,
                             false,
@@ -2284,15 +2284,15 @@ public interface Pregnant{
 
                 if (hasPantsu) {
                     // 如果穿着胖次，直接弄脏（模拟脓性分泌物）
-                    JRComponents.PantsuState currentState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+                    JRComponents.PantsuState currentState = legStack.get(JRComponents.PANTSU_STATE);
                     // 只有当胖次是干净的时候才弄脏，避免覆盖更严重的脏污状态
                     if (currentState == null || currentState == JRComponents.PantsuState.CLEAN) {
-                        legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.SOILED);
+                        legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.SOILED);
                     }
                 } else {
                     // 没穿胖次，分泌物留在大腿上 -> 给予 SMEARY (粘腻) 效果
                     entity.addEffect(new MobEffectInstance(
-                            JREffects.Companion.getSMEARY_EFFECT(),
+                            JREffects.SMEARY_EFFECT,
                             20 * 60 * 5, // 持续5分钟
                             0, false, false, true
                     ));
@@ -2351,7 +2351,7 @@ public interface Pregnant{
         if (time <= 0) return;
 
         entity.addEffect(new MobEffectInstance(
-                JREffects.Companion.getPROSTATITIS_EFFECT(),
+                JREffects.PROSTATITIS_EFFECT,
                 time,
                 0,
                 false,
@@ -2489,7 +2489,7 @@ public interface Pregnant{
                 ItemStack legStack = entity.getItemBySlot(EquipmentSlot.LEGS);
                 if (!legStack.isEmpty() && legStack.getItem() instanceof PantsuItem) {
                     // 弄脏胖次
-                    legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.SOILED);
+                    legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.SOILED);
                     if (entity instanceof Player plr27) plr27.sendSystemMessage(Component.nullToEmpty("§c糟糕，痔疮破裂出血弄脏了胖次..."));
                 } else {
                     if (entity instanceof Player plr28) plr28.sendSystemMessage(Component.nullToEmpty("§c感觉后面流血了..."));
@@ -2504,7 +2504,7 @@ public interface Pregnant{
         if (entity.isAmputated()){
             entity.addEffect(
                     new MobEffectInstance(
-                            JREffects.Companion.getJUMP_NERF_EFFECT(),
+                            JREffects.JUMP_NERF_EFFECT,
                             20,
                             10, // 1秒刷新一次
                             true,
@@ -2690,8 +2690,8 @@ public interface Pregnant{
                 }
 
                 // 3. 疾病清理
-                entity.removeEffect(JREffects.Companion.getUTERINE_COLD_EFFECT());
-                entity.removeEffect(JREffects.Companion.getOVARIAN_CANCER_EFFECT());
+                entity.removeEffect(JREffects.UTERINE_COLD_EFFECT);
+                entity.removeEffect(JREffects.OVARIAN_CANCER_EFFECT);
 
                 // 4. 重置变性状态
                 entity.setUndergoingProtogyny(false);
@@ -2907,9 +2907,9 @@ public interface Pregnant{
                     }
                     ItemStack legStack = entity.getItemBySlot(EquipmentSlot.LEGS);
                     if (!legStack.isEmpty() && legStack.getItem() instanceof PantsuItem) {
-                        JRComponents.PantsuState currentState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+                        JRComponents.PantsuState currentState = legStack.get(JRComponents.PANTSU_STATE);
                         if (currentState == null || currentState == JRComponents.PantsuState.CLEAN) {
-                            legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.BLOODY);
+                            legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.BLOODY);
                         }
                     }
                 }
@@ -2918,9 +2918,9 @@ public interface Pregnant{
                     if (entity.level() instanceof net.minecraft.server.level.ServerLevel sl125) { entity.hurtServer(sl125, entity.damageSources().magic(), 1.0f); }
                     ItemStack legStack = entity.getItemBySlot(EquipmentSlot.LEGS);
                     if (!legStack.isEmpty() && legStack.getItem() instanceof PantsuItem) {
-                        JRComponents.PantsuState currentState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+                        JRComponents.PantsuState currentState = legStack.get(JRComponents.PANTSU_STATE);
                         if (currentState == null || currentState == JRComponents.PantsuState.CLEAN) {
-                            legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.BLOODY);
+                            legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.BLOODY);
                         }
                     }
                 }
@@ -2979,7 +2979,7 @@ public interface Pregnant{
                 if (entity instanceof Player plr40) plr40.sendSystemMessage(Component.nullToEmpty("§c心脏因为药物负荷传来一阵危险的抽痛..."));
             }
             if (entity.getRandom().nextInt(800) == 0) { // 高血压晕厥
-                entity.addEffect(new MobEffectInstance(JREffects.Companion.getFAINT_EFFECT(), 20 * 10, 0));
+                entity.addEffect(new MobEffectInstance(JREffects.FAINT_EFFECT, 20 * 10, 0));
                 if (entity instanceof Player plr41) plr41.sendSystemMessage(Component.nullToEmpty("§c过高的激素引发了高血压，你眼前一黑..."));
             }
 
@@ -3126,9 +3126,9 @@ public interface Pregnant{
         // 只有轻微的尿意/便意可能是某种特殊的"费洛蒙" (癖好加成)
         // 但如果已经失禁 (SOILED/WET)，则大幅扣分
         if (this instanceof LivingEntity living) {
-            if (living.hasEffect(JREffects.Companion.getSMEARY_EFFECT()) ||
-                    living.hasEffect(JREffects.Companion.getAIDS_EFFECT()) ||
-                    living.hasEffect(JREffects.Companion.getSYPHILIS_EFFECT())) {
+            if (living.hasEffect(JREffects.SMEARY_EFFECT) ||
+                    living.hasEffect(JREffects.AIDS_EFFECT) ||
+                    living.hasEffect(JREffects.SYPHILIS_EFFECT)) {
                 score -= 50.0f; // 有病或脏了，没人喜欢
             } else {
                 // 轻微味道加成
@@ -3342,7 +3342,7 @@ public interface Pregnant{
             // 阶段 B: 失血 8 分钟以上 -> 休克昏迷，濒死
             if (current > 20 * 60 * 8) {
                 if (entity.getRandom().nextInt(400) == 0) {
-                    entity.addEffect(new MobEffectInstance(JREffects.Companion.getFAINT_EFFECT(), 20 * 30, 0));
+                    entity.addEffect(new MobEffectInstance(JREffects.FAINT_EFFECT, 20 * 30, 0));
                     if (entity instanceof Player plr48) plr48.sendSystemMessage(Component.nullToEmpty("§c由于大量内出血，你陷入了失血性休克..."));
                 }
                 // 不治疗有极高致死率
@@ -3386,15 +3386,15 @@ public interface Pregnant{
         int criticalUrination = (int) (20 * 60 * 20 * 1.2);
         int criticalExcretion = (int) (20 * 60 * 20 * 0.8);
 
-        boolean entityDirty = entity.hasEffect(JREffects.Companion.getSMEARY_EFFECT()) ||
-                entity.hasEffect(JREffects.Companion.getAIDS_EFFECT()) ||
-                entity.hasEffect(JREffects.Companion.getSYPHILIS_EFFECT()) ||
+        boolean entityDirty = entity.hasEffect(JREffects.SMEARY_EFFECT) ||
+                entity.hasEffect(JREffects.AIDS_EFFECT) ||
+                entity.hasEffect(JREffects.SYPHILIS_EFFECT) ||
                 entity.getUrination() > criticalUrination ||
                 entity.getExcretion() > criticalExcretion;
 
-        boolean partnerDirty = partnerEntity.hasEffect(JREffects.Companion.getSMEARY_EFFECT()) ||
-                partnerEntity.hasEffect(JREffects.Companion.getAIDS_EFFECT()) ||
-                partnerEntity.hasEffect(JREffects.Companion.getSYPHILIS_EFFECT()) ||
+        boolean partnerDirty = partnerEntity.hasEffect(JREffects.SMEARY_EFFECT) ||
+                partnerEntity.hasEffect(JREffects.AIDS_EFFECT) ||
+                partnerEntity.hasEffect(JREffects.SYPHILIS_EFFECT) ||
                 partner.getUrination() > criticalUrination ||
                 partner.getExcretion() > criticalExcretion;
 
@@ -3403,7 +3403,7 @@ public interface Pregnant{
             // 只要双方干净健康，每次扫描到就赋予 200 tick (10秒) 的百合花香效果
             // 这样只要贴在一起，Buff 就会不断刷新
             entity.addEffect(new MobEffectInstance(
-                    JREffects.Companion.getLILY_PHEROMONE_EFFECT(),
+                    JREffects.LILY_PHEROMONE_EFFECT,
                     200,
                     0,
                     false,
@@ -3462,9 +3462,9 @@ public interface Pregnant{
                 // 弄湿胖次 (复用你的排泄弄脏逻辑)
                 ItemStack legStack = entity.getItemBySlot(EquipmentSlot.LEGS);
                 if (!legStack.isEmpty() && legStack.getItem() instanceof PantsuItem) {
-                    JRComponents.PantsuState currentState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+                    JRComponents.PantsuState currentState = legStack.get(JRComponents.PANTSU_STATE);
                     if (currentState == null || currentState == JRComponents.PantsuState.CLEAN) {
-                        legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.WET);
+                        legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.WET);
                     }
                 }
             }
@@ -3537,19 +3537,19 @@ public interface Pregnant{
 
             if (hasDiaper) {
                 // 漏进尿布
-                legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.SOILED);
+                legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.SOILED);
                 if (entity instanceof Player plr52) plr52.sendSystemMessage(Component.nullToEmpty("§e啊...尿布湿透了..."));
             } else if (hasPantsu) {
                 // 弄湿胖次
-                JRComponents.PantsuState currentState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+                JRComponents.PantsuState currentState = legStack.get(JRComponents.PANTSU_STATE);
                 if (currentState == null || currentState == JRComponents.PantsuState.CLEAN) {
-                    legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.WET);
+                    legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.WET);
                     if (entity instanceof Player plr53) plr53.sendSystemMessage(Component.nullToEmpty("§e没忍住...漏出来把胖次弄湿了..."));
                 }
             } else {
                 // 光着身子漏尿，流到腿上
                 entity.addEffect(new MobEffectInstance(
-                        JREffects.Companion.getSMEARY_EFFECT(),
+                        JREffects.SMEARY_EFFECT,
                         20 * 60 * 2, 0, false, false, true
                 ));
             }
@@ -3632,14 +3632,14 @@ public interface Pregnant{
 
         // --- 1. 无活动感染时的诱因检测 ---
         if (current <= 0) {
-            entity.removeEffect(JREffects.Companion.getPARONYCHIA_EFFECT());
+            entity.removeEffect(JREffects.PARONYCHIA_EFFECT);
             // 如果趾甲缺失，甲床仍然脆弱，但没有活动感染时就是健康的
             return;
         }
 
         // --- 2. 给予甲沟炎状态效果图标 ---
         entity.addEffect(new MobEffectInstance(
-                JREffects.Companion.getPARONYCHIA_EFFECT(),
+                JREffects.PARONYCHIA_EFFECT,
                 current, 0, false, false, true
         ));
 
@@ -3712,7 +3712,7 @@ public interface Pregnant{
         }
 
         if (current <= 0) {
-            entity.removeEffect(JREffects.Companion.getPARONYCHIA_EFFECT());
+            entity.removeEffect(JREffects.PARONYCHIA_EFFECT);
             if (entity instanceof Player plr58) plr58.sendSystemMessage(Component.nullToEmpty("§a你的甲沟炎终于痊愈了！脚趾不再疼痛。"));
             return;
         }
@@ -3772,9 +3772,9 @@ public interface Pregnant{
                 // 弄脏胖次
                 ItemStack legStack = entity.getItemBySlot(EquipmentSlot.LEGS);
                 if (!legStack.isEmpty() && legStack.getItem() instanceof PantsuItem) {
-                    JRComponents.PantsuState pantsuState = legStack.get(JRComponents.Companion.getPANTSU_STATE());
+                    JRComponents.PantsuState pantsuState = legStack.get(JRComponents.PANTSU_STATE);
                     if (pantsuState == null || pantsuState == JRComponents.PantsuState.CLEAN) {
-                        legStack.set(JRComponents.Companion.getPANTSU_STATE(), JRComponents.PantsuState.SOILED);
+                        legStack.set(JRComponents.PANTSU_STATE, JRComponents.PantsuState.SOILED);
                     }
                 }
                 // 脓液排出稍微减轻病程
@@ -3807,7 +3807,7 @@ public interface Pregnant{
                 entity.setNailRemoved(true);
                 entity.setNailRegrowTime(0);
                 entity.setParonychia(current - 20 * 60 * 20 * 3);
-                org.cneko.justarod.JRUtilKt.spawnItemAtLocation(entity, JRItems.Companion.getMOLE());
+                org.cneko.justarod.JRUtil.spawnItemAtLocation(entity, JRItems.MOLE);
             }
 
             // 感染超过12天有致命风险

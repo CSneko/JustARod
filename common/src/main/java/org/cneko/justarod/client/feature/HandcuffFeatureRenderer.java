@@ -47,8 +47,8 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 //         // 判断玩家是否需要显示
 //         if (player.getHandcuffed() <= 0) return;
 // 
-//         ItemStack ring = new ItemStack(JRItems.Companion.getHANDCUFFES_RING());
-//         ItemStack chain = new ItemStack(JRItems.Companion.getHANDCUFFES_CHAIN());
+//         ItemStack ring = new ItemStack(JRItems.HANDCUFFES_RING);
+//         ItemStack chain = new ItemStack(JRItems.HANDCUFFES_CHAIN);
 // 
 //         // 左手
 //         matrices.pushPose();

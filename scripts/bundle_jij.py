@@ -5,13 +5,11 @@ Minecraft-compatible versions published on Modrinth.
 
 Fabric bundled JAR JiJs:
   - toNeko (Modrinth slug: tonekomod, loader: fabric)
-  - Fabric Language Kotlin (fabric-language-kotlin, loader: fabric)
   - GeckoLib (geckolib, loader: fabric)
   (preserving any existing META-INF/jars/* already inside the Fabric JAR, e.g. teamreborn:energy)
 
 NeoForge bundled JAR JiJs (via META-INF/jarjar/metadata.json):
   - Forgified Fabric API (forgified-fabric-api, loader: neoforge)
-  - Kotlin for Forge (kotlin-for-forge, loader: neoforge)
   - toNeko (tonekomod, loader: neoforge)
   - GeckoLib (geckolib, loader: neoforge)
 """
@@ -31,13 +29,11 @@ USER_AGENT = "CSneko/JustARod-Release-Bundler (https://github.com/CSneko/JustARo
 
 FABRIC_BUNDLES = [
     ("tonekomod", "toNeko (Fabric)"),
-    ("fabric-language-kotlin", "Fabric Language Kotlin"),
     ("geckolib", "GeckoLib (Fabric)"),
 ]
 
 NEOFORGE_BUNDLES = [
     ("forgified-fabric-api", "Forgified Fabric API", "org.sinytra.forgified-fabric-api", "forgified-fabric-api"),
-    ("kotlin-for-forge", "Kotlin for Forge", "thedarkcolour", "kotlinforforge-neoforge"),
     ("tonekomod", "toNeko (NeoForge)", "org.cneko.toneko", "toneko-neoforge"),
     ("geckolib", "GeckoLib (NeoForge)", "com.geckolib", "geckolib-neoforge"),
 ]

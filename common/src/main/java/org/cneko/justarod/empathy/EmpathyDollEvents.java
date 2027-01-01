@@ -120,7 +120,7 @@ public final class EmpathyDollEvents {
         }
         if (kind == EmpathyReaction.END_ROD) {
             // The effect owns the hearts, including when applied by rods, commands or other items.
-            target.addEffect(new MobEffectInstance(JREffects.Companion.getORGASM_EFFECT(), kind.duration, 0));
+            target.addEffect(new MobEffectInstance(JREffects.ORGASM_EFFECT, kind.duration, 0));
         }
         if (kind == EmpathyReaction.TICKLE && target.onGround() && !target.isPassenger()
                 && !target.isInWater() && !target.getAbilities().flying) {

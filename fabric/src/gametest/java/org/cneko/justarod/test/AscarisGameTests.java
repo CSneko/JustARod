@@ -127,7 +127,7 @@ public class AscarisGameTests {
 
             // 4. 举着宝塔糖触发驱虫药恐惧
             ascaris.setPoseState(AscarisPoseState.NORMAL);
-            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getPAGODA_CANDY()));
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.PAGODA_CANDY));
         });
 
         h.runAfterDelay(55, () -> {
@@ -148,7 +148,7 @@ public class AscarisGameTests {
         h.getLevel().addFreshEntity(ascaris);
 
         // 1. 高执念下举起宝塔糖：不再害怕缩团，而是黑化歪头死盯 (yandere_stare + 暗瞳)
-        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getPAGODA_CANDY()));
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.PAGODA_CANDY));
         h.runAfterDelay(10, () -> {
             h.assertTrue(ascaris.getPoseState() == AscarisPoseState.YANDERE_STARE,
                     "High obsession turns dewormer phobia into yandere_stare");
@@ -222,7 +222,7 @@ public class AscarisGameTests {
 
         // 2. 领地意识：吞下野生虫卵胶囊不再安静无视，而是把一条野生小虫直接抽飞弹出体外且不累计感染！
         int beforeCount = h.getLevel().getEntitiesOfClass(AscarisEntity.class, host.getBoundingBox().inflate(6.0)).size();
-        AscarisInfectionController.onFinishConsuming(host, new ItemStack(JRItems.Companion.getASCARIS_EGG_CAPSULE()));
+        AscarisInfectionController.onFinishConsuming(host, new ItemStack(JRItems.ASCARIS_EGG_CAPSULE));
         h.assertTrue(((Pregnant) (Object) host).getAscaris() == 0, "Territorial resident prevents wild infection");
         int afterCount = h.getLevel().getEntitiesOfClass(AscarisEntity.class, host.getBoundingBox().inflate(6.0)).size();
         h.assertTrue(afterCount > beforeCount, "Territorial eviction ejects wild mini-ascaris out of host");
@@ -268,11 +268,11 @@ public class AscarisGameTests {
         h.getLevel().addFreshEntity(ascaris);
 
         // 1. 逆生长剂与生长剂现在直接驱动 player.cute_scale，并自动联动 SCALE / 移速 / 相机距离
-        var revAgent = JRItems.Companion.getREVERSE_GROWTH_AGENT();
+        var revAgent = JRItems.REVERSE_GROWTH_AGENT;
         h.assertTrue(revAgent != null, "Reverse growth agent exists");
         org.cneko.justarod.scale.CuteScaleController.setCuteScaleImmediate(player, 0.40);
         float actualCute = org.cneko.justarod.scale.CuteScaleController.getCuteScale(player);
-        var actualAttr = player.getAttribute(org.cneko.justarod.JRAttributes.Companion.getPLAYER_CUTE_SCALE());
+        var actualAttr = player.getAttribute(org.cneko.justarod.JRAttributes.PLAYER_CUTE_SCALE);
         h.assertTrue(Math.abs(actualCute - 0.40f) < 0.02f,
                 "PLAYER_CUTE_SCALE updates to 0.40 (actual=" + actualCute + ", attr=" + actualAttr + ", scale=" + player.getScale() + ")");
         h.assertTrue(player.getScale() < 0.50f, "Derived SCALE modifier shrinks player smoothly");
@@ -313,16 +313,16 @@ public class AscarisGameTests {
         h.assertTrue(p.getAscaris() == 0, "Player starts uninfected");
 
         // 1. 生存模式吃下唯一 1 粒蛔虫卵胶囊（count 1 -> 0）：必须正常触发 Ⅰ 期感染
-        ItemStack firstCapsule = new ItemStack(JRItems.Companion.getASCARIS_EGG_CAPSULE(), 1);
+        ItemStack firstCapsule = new ItemStack(JRItems.ASCARIS_EGG_CAPSULE, 1);
         firstCapsule.finishUsingItem(h.getLevel(), player);
         h.assertTrue(firstCapsule.isEmpty(), "Single capsule is consumed down to empty in survival");
         h.assertTrue(AscarisInfectionController.stageOf(p.getAscaris()) == 1,
                 "Eating last egg capsule via finishUsingItem infects player to Stage 1");
-        h.assertTrue(player.hasEffect(org.cneko.justarod.effect.JREffects.Companion.getASCARIS_INFECTION_EFFECT()),
+        h.assertTrue(player.hasEffect(org.cneko.justarod.effect.JREffects.ASCARIS_INFECTION_EFFECT),
                 "Ascaris infection effect is applied immediately");
 
         // 2. 再吃 1 粒单颗胶囊 -> 推进到 Ⅱ 期
-        ItemStack secondCapsule = new ItemStack(JRItems.Companion.getASCARIS_EGG_CAPSULE(), 1);
+        ItemStack secondCapsule = new ItemStack(JRItems.ASCARIS_EGG_CAPSULE, 1);
         secondCapsule.finishUsingItem(h.getLevel(), player);
         h.assertTrue(secondCapsule.isEmpty(), "Second single capsule is consumed");
         h.assertTrue(AscarisInfectionController.stageOf(p.getAscaris()) == 2,
@@ -368,23 +368,23 @@ public class AscarisGameTests {
                 "Ecdysis advances molt stage and increases max health");
         var droppedMolts = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
                 ascaris.getBoundingBox().inflate(4.0),
-                it -> it.getItem().is(JRItems.Companion.getASCARIS_MOLT()));
+                it -> it.getItem().is(JRItems.ASCARIS_MOLT));
         h.assertTrue(!droppedMolts.isEmpty(), "Ecdysis sheds a fresh Ascaris Molt item");
 
         // 2. 「粉白虫蜕」右键涂覆耐酸角质护膜：清毒 + 暖腹余温 + 抗性 + 水下呼吸
         owner.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 200, 0));
         owner.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HUNGER, 200, 0));
-        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getASCARIS_MOLT(), 1));
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.ASCARIS_MOLT, 1));
         owner.getMainHandItem().use(h.getLevel(), owner, InteractionHand.MAIN_HAND);
         h.assertTrue(!owner.hasEffect(net.minecraft.world.effect.MobEffects.POISON)
                         && !owner.hasEffect(net.minecraft.world.effect.MobEffects.HUNGER)
-                        && owner.hasEffect(org.cneko.justarod.effect.JREffects.Companion.getWARM_BELLY_EFFECT())
+                        && owner.hasEffect(org.cneko.justarod.effect.JREffects.WARM_BELLY_EFFECT)
                         && owner.hasEffect(net.minecraft.world.effect.MobEffects.RESISTANCE)
                         && owner.hasEffect(net.minecraft.world.effect.MobEffects.WATER_BREATHING),
                 "Ascaris Molt item coats player in acid-resistant cuticle barrier");
 
         // 3. 宝塔糖（哌嗪）抗药性演化：第1次软倒 -> 第2次抗拒蜷缩 -> 第3次完全免疫；而阿苯达唑仍具强效！
-        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getPAGODA_CANDY(), 3));
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.PAGODA_CANDY, 3));
         ascaris.mobInteract(owner, InteractionHand.MAIN_HAND);
         h.assertTrue(ascaris.getPoseState() == AscarisPoseState.COLLAPSE && ascaris.getPiperazineResistance() == 35,
                 "1st Pagoda Candy collapses Ascaris and raises Piperazine resistance to 35%");
@@ -399,7 +399,7 @@ public class AscarisGameTests {
         h.assertTrue(ascaris.getPoseState() != AscarisPoseState.COLLAPSE && ascaris.getObsession() > obsBeforeImmune,
                 "3rd Pagoda Candy triggers full Piperazine immunity and raises obsession");
 
-        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getALBENDAZOLE(), 1));
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.ALBENDAZOLE, 1));
         ascaris.mobInteract(owner, InteractionHand.MAIN_HAND);
         h.assertTrue(ascaris.getPoseState() == AscarisPoseState.COLLAPSE
                         && ascaris.getExpelledStage() == AscarisEntity.EXPELLED_ALBENDAZOLE_CRITICAL,
@@ -663,7 +663,7 @@ public class AscarisGameTests {
         summoned.setAutoEnterCooldown(200);
         summoned.hurtServer(level, summoned.damageSources().generic(), 100.0f);
         h.assertTrue(summoned.isDormantDowned(), "Dormant before Albendazole test");
-        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getALBENDAZOLE(), 1));
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.ALBENDAZOLE, 1));
         summoned.mobInteract(owner, InteractionHand.MAIN_HAND);
         h.assertTrue(!summoned.isDormantDowned()
                         && summoned.getExpelledStage() == AscarisEntity.EXPELLED_ALBENDAZOLE_CRITICAL,

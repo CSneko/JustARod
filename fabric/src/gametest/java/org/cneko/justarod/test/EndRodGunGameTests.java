@@ -21,7 +21,7 @@ import org.cneko.justarod.item.JRItems;
 import java.util.List;
 
 public class EndRodGunGameTests {
-    private EndRodGunItem gun() { return JRItems.Companion.getEND_ROD_GUN(); }
+    private EndRodGunItem gun() { return JRItems.END_ROD_GUN; }
 
     private ServerPlayer player(GameTestHelper h, boolean dual, Mode mode) {
         ServerPlayer player = MockPlayers.serverPlayerInLevel(h);

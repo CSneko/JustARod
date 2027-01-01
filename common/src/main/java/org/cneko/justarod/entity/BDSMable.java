@@ -228,7 +228,7 @@ public interface BDSMable {
             );
             bundled.addEffect(
                     new MobEffectInstance(
-                            JREffects.Companion.getJUMP_NERF_EFFECT(),
+                            JREffects.JUMP_NERF_EFFECT,
                             20,
                             10, // 1秒刷新一次
                             true,
@@ -282,7 +282,7 @@ public interface BDSMable {
         if (shackled.getShackled()>0){
             shackled.addEffect(
                     new MobEffectInstance(
-                            JREffects.Companion.getJUMP_NERF_EFFECT(),
+                            JREffects.JUMP_NERF_EFFECT,
                             20,
                             10, // 1秒刷新一次
                             true,

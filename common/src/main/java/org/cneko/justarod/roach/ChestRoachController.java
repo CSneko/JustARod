@@ -157,7 +157,7 @@ public final class ChestRoachController {
     }
 
     public static boolean isSlipperItem(ItemStack stack) {
-        return stack.is(JRItems.Companion.getBLUE_WHITE_SLIPPER());
+        return stack.is(JRItems.BLUE_WHITE_SLIPPER);
     }
 
     private static boolean hasBaitInContainer(Container container) {

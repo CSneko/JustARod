@@ -48,8 +48,8 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 //         // 判断玩家是否被脚镣束缚
 //         if (player.getShackled() <= 0) return;
 // 
-//         ItemStack ring = new ItemStack(JRItems.Companion.getHANDCUFFES_RING());
-//         ItemStack chain = new ItemStack(JRItems.Companion.getHANDCUFFES_CHAIN());
+//         ItemStack ring = new ItemStack(JRItems.HANDCUFFES_RING);
+//         ItemStack chain = new ItemStack(JRItems.HANDCUFFES_CHAIN);
 // 
 //         // 左脚
 //         matrices.pushPose();

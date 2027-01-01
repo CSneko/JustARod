@@ -135,7 +135,7 @@ public class AscarisClientGameTests implements FabricClientGameTest {
                 body.getBlockState(eggPos).useWithoutItem(body, player,
                         new BlockHitResult(Vec3.atCenterOf(eggPos), Direction.UP, eggPos, false));
                 check(body.getBlockState(eggPos).isAir()
-                                && player.getInventory().countItem(JRItems.Companion.getASCARIS_EGG_CAPSULE()) >= 1,
+                                && player.getInventory().countItem(JRItems.ASCARIS_EGG_CAPSULE) >= 1,
                         "Harvesting uterine egg sac yields egg capsule");
                 check(AscarisBodyInteractions.tryRegenerateUterineEggSac(body, slot)
                                 && body.getBlockState(eggPos).is(JRBlocks.ASCARIS_EGG_SAC),
@@ -220,7 +220,7 @@ public class AscarisClientGameTests implements FabricClientGameTest {
                 BlockPos chestPos = new BlockPos(cx + 5, AscarisAnatomyBuilder.FLOOR_Y + 1, cz);
                 body.setBlockAndUpdate(chestPos, Blocks.CHEST.defaultBlockState());
                 BlockPos ringPos = new BlockPos(cx + AscarisAnatomyBuilder.NERVE_RING_X, AscarisAnatomyBuilder.GUT_FLOOR_Y + 5, cz);
-                ItemStack molt = new ItemStack(JRItems.Companion.getASCARIS_MOLT(), 2);
+                ItemStack molt = new ItemStack(JRItems.ASCARIS_MOLT, 2);
                 check(AscarisBodyInteractions.trySelfHealFromNerveRing(player, ringPos, molt),
                         "Using Ascaris molt on nerve ring triggers organ self-healing");
                 check(body.getBlockState(breakWall).is(JRBlocks.ASCARIS_INTESTINAL_MEMBRANE),
@@ -247,7 +247,7 @@ public class AscarisClientGameTests implements FabricClientGameTest {
                         "Sneak-sleeping on warm cushion inside body succeeds");
                 long morningTod = overworld.getOverworldClockTime() % 24000L;
                 check(morningTod < 12000L, "Warm nook sleep skipped Overworld night to morning (tod=" + morningTod + ")");
-                check(player.hasEffect(JREffects.Companion.getWARM_BELLY_EFFECT()),
+                check(player.hasEffect(JREffects.WARM_BELLY_EFFECT),
                         "Warm nook sleep granted Warm Belly effect");
 
                 // 再轻抚一次围咽神经环 + 咽部喂蜂蜜瓶 -> 执念彻底降到 50% 以下！
@@ -313,7 +313,7 @@ public class AscarisClientGameTests implements FabricClientGameTest {
                 check(AscarisBodyInteractions.tryNaturalExitAtOrifice(player, lipPos)
                                 && player.level().dimension().equals(Level.OVERWORLD),
                         "Natural orifice exit succeeds cleanly once yandere obsession < 50%");
-                check(player.hasEffect(JREffects.Companion.getWARM_BELLY_EFFECT()),
+                check(player.hasEffect(JREffects.WARM_BELLY_EFFECT),
                         "Voluntary exit grants Warm Belly effect");
                 return obs;
             });
@@ -330,7 +330,7 @@ public class AscarisClientGameTests implements FabricClientGameTest {
                 check(a.getObsession() == expectedSyncedObs,
                         "Synced host obsession persisted cleanly onto reloaded Overworld Ascaris (actual="
                                 + a.getObsession() + ", expected=" + expectedSyncedObs + ")");
-                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getBODY_INFILTRATOR()));
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.BODY_INFILTRATOR));
                 check(BodyWorld.enterAscaris(player, a, BodyWorld.ANYWHERE, false)
                                 && player.level().dimension().equals(BodyWorld.DIMENSION),
                         "Body infiltrator re-enters Ascaris-chan cleanly");
@@ -341,7 +341,7 @@ public class AscarisClientGameTests implements FabricClientGameTest {
                 BodyWorld.adjustHostStats(game, player, reVisit, 80, 0, 0);
                 int rcx = BodyRegionData.centerX(reVisit.slot());
                 int rcz = BodyRegionData.centerZ(reVisit.slot());
-                ItemStack pagoda = new ItemStack(JRItems.Companion.getPAGODA_CANDY(), 1);
+                ItemStack pagoda = new ItemStack(JRItems.PAGODA_CANDY, 1);
                 check(AscarisBodyInteractions.tryAdministerDrugInside(player,
                                 new BlockPos(rcx - 32, AscarisAnatomyBuilder.GUT_FLOOR_Y + 1, rcz), pagoda),
                         "Administering pagoda candy inside triggers Piperazine paralysis");
@@ -356,7 +356,7 @@ public class AscarisClientGameTests implements FabricClientGameTest {
                 // 清除麻痹后再次穿入以验证外界宝塔糖反向驱虫排出！
                 pState.drugType = org.cneko.justarod.body.AscarisPhysiologyState.DRUG_NONE;
                 pState.drugTicks = 0;
-                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.Companion.getBODY_INFILTRATOR()));
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(JRItems.BODY_INFILTRATOR));
                 check(BodyWorld.enterAscaris(player, a, BodyWorld.ANYWHERE, false)
                                 && player.level().dimension().equals(BodyWorld.DIMENSION),
                         "Body infiltrator enters again for external dewormer expulsion check");

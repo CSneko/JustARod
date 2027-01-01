@@ -285,7 +285,7 @@ public final class MaggotCulinaryGacha {
                 level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, cx, cy + 0.8, cz, 42, 0.5, 0.6, 0.5, 0.35);
                 level.playSound(null, pos, SoundEvents.TOTEM_USE, SoundSource.BLOCKS, 0.65f, 1.35f);
                 level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 1.0f, 1.25f);
-                dropBonus(level, pos, new ItemStack(JRItems.Companion.getMAGGOT_EGG(), 1));
+                dropBonus(level, pos, new ItemStack(JRItems.MAGGOT_EGG, 1));
                 dropBonus(level, pos, new ItemStack(Items.GOLD_INGOT, 2));
                 broadcastNearby(level, pos, 48.0,
                         "§e✦✦✦ 【出彩啦！】" + chefName(chef) + " 开锅抽出隐藏款 §e§l[UR·绝世蛆皇] §r"
@@ -301,7 +301,7 @@ public final class MaggotCulinaryGacha {
                 level.sendParticles(ParticleTypes.FIREWORK, cx, cy + 0.8, cz, 24, 0.4, 0.4, 0.4, 0.14);
                 level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 0.95f, 1.35f);
                 level.playSound(null, pos, JRSounds.MAGGOT_PURE_CHIME, SoundSource.BLOCKS, 0.9f, 1.2f);
-                dropBonus(level, pos, new ItemStack(JRItems.Companion.getMAGGOT_NUTRIENT_GEL(), 1));
+                dropBonus(level, pos, new ItemStack(JRItems.MAGGOT_NUTRIENT_GEL, 1));
                 dropBonus(level, pos, new ItemStack(Items.GOLD_NUGGET, 5));
                 broadcastNearby(level, pos, 36.0,
                         "§6★ 【出金啦！】" + chefName(chef) + " 开锅抽出 §6§l[SSR·传说珍馐] §r"
@@ -363,7 +363,7 @@ public final class MaggotCulinaryGacha {
                             notes.append("§d嗝！嘴里居然蹦出一只迷你粉白小蛆娘叫你妈妈！");
                         }
                     } else {
-                        ItemStack egg = new ItemStack(JRItems.Companion.getMAGGOT_EGG(), 1);
+                        ItemStack egg = new ItemStack(JRItems.MAGGOT_EGG, 1);
                         if (entity instanceof Player p && p.getInventory().add(egg)) {
                             // added to inventory
                         } else {
@@ -411,7 +411,7 @@ public final class MaggotCulinaryGacha {
                         ally.heal(6.0f);
                         ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1200, 1));
                         ally.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 3600, 1));
-                        ally.addEffect(new MobEffectInstance(JREffects.Companion.getWARM_BELLY_EFFECT(), 4800, 0));
+                        ally.addEffect(new MobEffectInstance(JREffects.WARM_BELLY_EFFECT, 4800, 0));
                         level.sendParticles(ParticleTypes.HEART, ally.getX(), ally.getY() + 1.2, ally.getZ(), 8, 0.4, 0.3, 0.4, 0.03);
                         shared++;
                     }
@@ -458,26 +458,26 @@ public final class MaggotCulinaryGacha {
                     notes.append("§3极速暴食：10 分钟移速/挖掘全开！");
                 }
                 case LILY_AURA -> {
-                    entity.addEffect(new MobEffectInstance(JREffects.Companion.getLILY_PHEROMONE_EFFECT(), 6000, 0));
+                    entity.addEffect(new MobEffectInstance(JREffects.LILY_PHEROMONE_EFFECT, 6000, 0));
                     entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1800, 1));
                     level.sendParticles(ParticleTypes.CHERRY_LEAVES, entity.getX(), entity.getY() + 1.1, entity.getZ(), 24, 0.8, 0.6, 0.8, 0.04);
                     notes.append("§d散发浓郁百合花香（5 分钟）");
                 }
                 case SILKY_GLIDE -> {
-                    entity.addEffect(new MobEffectInstance(JREffects.Companion.getLUBRICATING_EFFECT(), 6000, 0));
+                    entity.addEffect(new MobEffectInstance(JREffects.LUBRICATING_EFFECT, 6000, 0));
                     entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 6000, 1));
                     entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 6000, 0));
                     notes.append("§f全身丝滑润滑，闪避感拉满（5 分钟）");
                 }
                 case FEVER_RUSH -> {
-                    entity.addEffect(new MobEffectInstance(JREffects.Companion.getESTRUS_EFFECT(), 3600, 0));
-                    entity.addEffect(new MobEffectInstance(JREffects.Companion.getSTRONG_EFFECT(), 9600, 1));
+                    entity.addEffect(new MobEffectInstance(JREffects.ESTRUS_EFFECT, 3600, 0));
+                    entity.addEffect(new MobEffectInstance(JREffects.STRONG_EFFECT, 9600, 1));
                     entity.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 9600, 1));
                     level.sendParticles(ParticleTypes.HEART, entity.getX(), entity.getY() + 1.2, entity.getZ(), 14, 0.5, 0.4, 0.5, 0.03);
                     notes.append("§c浑身燥热沸腾，战力暴涨（8 分钟）");
                 }
                 case SAGE_ENLIGHTEN -> {
-                    entity.addEffect(new MobEffectInstance(JREffects.Companion.getKENJA_TIME_EFFECT(), 3600, 0));
+                    entity.addEffect(new MobEffectInstance(JREffects.KENJA_TIME_EFFECT, 3600, 0));
                     entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 12000, 0));
                     entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 6000, 2));
                     ExperienceOrb.award(level, entity.position(), 35);

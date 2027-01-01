@@ -117,8 +117,8 @@ public class JRSyncScreen extends Screen {
         this.editMode = false;
         this.serverValues = new ArrayList<>();
         if (player instanceof Pregnant pregnant) {
-            for (JRProperty<?> prop : JRRegistry.INSTANCE.getPROPERTIES()) {
-                this.serverValues.add(((JRProperty<Object>) prop).getGetter().invoke(pregnant));
+            for (JRProperty<?> prop : JRRegistry.PROPERTIES) {
+                this.serverValues.add(((JRProperty<Object>) prop).getGetter().apply(pregnant));
             }
         }
         ClientPlayNetworking.send(new BodyStatsRequestPayload(-1, false));
@@ -446,7 +446,7 @@ public class JRSyncScreen extends Screen {
         double oldScroll = this.listWidget.getScrollAmount();
         this.listWidget.clearEntries();
 
-        List<JRProperty<?>> allProps = JRRegistry.INSTANCE.getPROPERTIES();
+        List<JRProperty<?>> allProps = JRRegistry.PROPERTIES;
         String query = this.searchQuery.trim().toLowerCase(Locale.ROOT);
         boolean searching = !query.isEmpty();
 
@@ -889,7 +889,7 @@ public class JRSyncScreen extends Screen {
                 guiGraphics.fill(x + 2, y, x + rowWidth - 10, y + getHeight(), COLOR_ROW_HOVER);
             }
 
-            List<JRProperty<?>> allProps = JRRegistry.INSTANCE.getPROPERTIES();
+            List<JRProperty<?>> allProps = JRRegistry.PROPERTIES;
             int abnormalCount = 0;
             int dirtyCount = 0;
             for (int idx : propIndices) {

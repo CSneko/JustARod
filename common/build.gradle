@@ -11,9 +11,6 @@ dependencies {
 
     // 前置：toNeko（使用本地 26.1.2 构建产物）
     compileOnly files("$rootProject.rootDir/libs/toneko-common-2.0.0.jar")
-
-    // Kotlin runtime pieces used by the module
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$rootProject.kotlin_version"
 }
 
 loom {
@@ -33,7 +30,7 @@ tasks.register('verifyMixins', JavaExec) {
     // 用 main 的运行时类路径：里面有 Minecraft，反射兜底才查得到原版类
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.cneko.justarod.debug.MixinTargetVerifier'
-    // 把 main 的所有输出目录都传进去（Java + Kotlin 是两个目录）
+    // 把 main 的所有输出目录都传进去
     args = sourceSets.main.output.classesDirs.files.collect { it.absolutePath } +
             [file('src/main/resources/justarod.mixins.json').absolutePath]
 }

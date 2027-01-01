@@ -31,7 +31,7 @@ import org.cneko.justarod.item.bio.ClonerDevice;
 import org.cneko.justarod.item.electric.AdvancedElectricRodItem;
 import org.cneko.justarod.item.electric.MultiModeSelfUsedElectricRodItem;
 import org.cneko.justarod.item.electric.RemoteControlItem;
-import org.cneko.justarod.item.rod.EndRodItemKt;
+import org.cneko.justarod.item.rod.EndRodItem;
 import org.cneko.toneko.common.mod.entities.INeko;
 
 import java.util.UUID;
@@ -74,8 +74,8 @@ public class ItemInteractionGameTests {
         Sheep sheep = h.spawn(EntityType.SHEEP, new BlockPos(1, 2, 1));
         Insertable sheepIns = (Insertable) sheep;
 
-        InsertionPedestalItem pedestalItem = JRItems.Companion.getINSERTION_PEDESTAL();
-        AdvancedElectricRodItem electricRod = JRItems.Companion.getADVANCED_ELECTRIC_ROD();
+        InsertionPedestalItem pedestalItem = JRItems.INSERTION_PEDESTAL;
+        AdvancedElectricRodItem electricRod = JRItems.ADVANCED_ELECTRIC_ROD;
 
         ItemStack emptyPedestal = new ItemStack(pedestalItem);
         ItemStack offhandRod = new ItemStack(electricRod);
@@ -84,13 +84,13 @@ public class ItemInteractionGameTests {
         // Empty pedestal in main hand suppresses offhand auto self-use.
         player.setItemInHand(InteractionHand.MAIN_HAND, emptyPedestal);
         player.setItemInHand(InteractionHand.OFF_HAND, offhandRod);
-        h.assertFalse(EndRodItemKt.isHeldInOffhand(player, offhandRod),
+        h.assertFalse(EndRodItem.isHeldInOffhand(player, offhandRod),
                 "Offhand self-use must be suppressed while holding an empty pedestal");
 
         // Load rod from offhand into pedestal.
         h.assertTrue(pedestalItem.use(h.getLevel(), player, InteractionHand.MAIN_HAND) == InteractionResult.SUCCESS,
                 "Loading from offhand should succeed");
-        h.assertTrue(emptyPedestal.has(JRComponents.Companion.getROD_INSIDE()), "Pedestal should contain rod");
+        h.assertTrue(emptyPedestal.has(JRComponents.ROD_INSIDE), "Pedestal should contain rod");
         h.assertTrue(pedestalItem.isFoil(emptyPedestal), "Loaded pedestal should show foil");
 
         // Insert into sheep in creative mode — must copy ItemStack rather than share reference.
@@ -98,10 +98,10 @@ public class ItemInteractionGameTests {
                         == InteractionResult.SUCCESS,
                 "Creative insertion should succeed");
         h.assertTrue(sheepIns.hasRodInside(), "Sheep should now have rod inside");
-        h.assertTrue(emptyPedestal.has(JRComponents.Companion.getROD_INSIDE()),
+        h.assertTrue(emptyPedestal.has(JRComponents.ROD_INSIDE),
                 "Creative player pedestal keeps its loaded rod");
         ItemStack sheepRod = sheepIns.getRodInside();
-        ItemStack pedestalRod = emptyPedestal.get(JRComponents.Companion.getROD_INSIDE());
+        ItemStack pedestalRod = emptyPedestal.get(JRComponents.ROD_INSIDE);
         h.assertTrue(sheepRod != pedestalRod, "Inserted rod must be a separate copy from pedestal rod");
 
         long energyBefore = electricRod.getStoredEnergy(sheepRod);
@@ -111,7 +111,7 @@ public class ItemInteractionGameTests {
                 "Inserted electric rod must consume energy on tickInserted");
         h.assertTrue(electricRod.getStoredEnergy(pedestalRod) == pedestalEnergyBefore,
                 "Creative pedestal rod energy must remain untouched");
-        h.assertTrue(sheep.hasEffect(JREffects.Companion.getORGASM_EFFECT()),
+        h.assertTrue(sheep.hasEffect(JREffects.ORGASM_EFFECT),
                 "Inserted electric rod must apply orgasm effect");
 
         // Sneak-use inserts into self (survival player consumes rod from pedestal).
@@ -119,13 +119,13 @@ public class ItemInteractionGameTests {
         ItemStack selfPedestal = new ItemStack(pedestalItem);
         ItemStack selfRod = new ItemStack(electricRod);
         electricRod.setStoredEnergy(selfRod, electricRod.getEnergyCapacity(selfRod));
-        selfPedestal.set(JRComponents.Companion.getROD_INSIDE(), selfRod);
+        selfPedestal.set(JRComponents.ROD_INSIDE, selfRod);
         selfUser.setItemInHand(InteractionHand.MAIN_HAND, selfPedestal);
         selfUser.setShiftKeyDown(true);
         h.assertTrue(pedestalItem.use(h.getLevel(), selfUser, InteractionHand.MAIN_HAND) == InteractionResult.SUCCESS,
                 "Sneak-use with loaded pedestal should insert into self");
         h.assertTrue(((Insertable) selfUser).hasRodInside(), "Player should have rod inside after sneak-use");
-        h.assertFalse(selfPedestal.has(JRComponents.Companion.getROD_INSIDE()),
+        h.assertFalse(selfPedestal.has(JRComponents.ROD_INSIDE),
                 "Survival pedestal should be emptied after inserting into self");
         h.succeed();
     }
@@ -138,8 +138,8 @@ public class ItemInteractionGameTests {
         operator.setPos(sheep.getX(), sheep.getY(), sheep.getZ());
         wearer.setPos(sheep.getX() + 1, sheep.getY(), sheep.getZ());
 
-        AdvancedElectricRodItem electricRod = JRItems.Companion.getADVANCED_ELECTRIC_ROD();
-        RemoteControlItem remoteItem = JRItems.Companion.getREMOTE_CONTROL();
+        AdvancedElectricRodItem electricRod = JRItems.ADVANCED_ELECTRIC_ROD;
+        RemoteControlItem remoteItem = JRItems.REMOTE_CONTROL;
 
         ItemStack insertedRod = new ItemStack(electricRod);
         electricRod.setStoredEnergy(insertedRod, electricRod.getEnergyCapacity(insertedRod));
@@ -153,8 +153,8 @@ public class ItemInteractionGameTests {
 
         // Bind remote and set preset to MODE_OFF.
         ItemStack remote = new ItemStack(remoteItem);
-        remote.set(JRComponents.Companion.getBOUND_ITEM_ID(), BuiltInRegistries.ITEM.getKey(electricRod));
-        remote.set(JRComponents.Companion.getMODE(), MultiModeSelfUsedElectricRodItem.MODE_OFF);
+        remote.set(JRComponents.BOUND_ITEM_ID, BuiltInRegistries.ITEM.getKey(electricRod));
+        remote.set(JRComponents.MODE, MultiModeSelfUsedElectricRodItem.MODE_OFF);
         operator.setItemInHand(InteractionHand.MAIN_HAND, remote);
 
         // Remote trigger syncs both inserted rod on sheep and offhand rod on wearer to MODE_OFF.
@@ -176,7 +176,7 @@ public class ItemInteractionGameTests {
                 "MODE_OFF must stop offhand rod ticking");
 
         // Sync to "quick" resumes ticking.
-        remote.set(JRComponents.Companion.getMODE(), "quick");
+        remote.set(JRComponents.MODE, "quick");
         remoteItem.use(h.getLevel(), operator, InteractionHand.MAIN_HAND);
         h.assertTrue("quick".equals(electricRod.getMode(insertedRod)), "Inserted rod synced to quick");
         h.assertTrue("quick".equals(electricRod.getMode(offhandRod)), "Offhand rod synced to quick");
@@ -192,7 +192,7 @@ public class ItemInteractionGameTests {
         Sheep sheep = h.spawn(EntityType.SHEEP, new BlockPos(1, 2, 1));
         Insertable sheepIns = (Insertable) sheep;
 
-        ItemStack longRod = new ItemStack(JRItems.Companion.getLONG_ROD());
+        ItemStack longRod = new ItemStack(JRItems.LONG_ROD);
         player.setItemInHand(InteractionHand.MAIN_HAND, longRod);
         h.assertTrue(longRod.getItem().interactLivingEntity(longRod, player, sheep, InteractionHand.MAIN_HAND)
                         == InteractionResult.SUCCESS,
@@ -201,18 +201,18 @@ public class ItemInteractionGameTests {
         h.assertTrue(longRod.isEmpty(), "Survival LongRod should be consumed on insert");
 
         // Double insert must fail.
-        ItemStack secondLongRod = new ItemStack(JRItems.Companion.getLONG_ROD());
+        ItemStack secondLongRod = new ItemStack(JRItems.LONG_ROD);
         h.assertTrue(secondLongRod.getItem().interactLivingEntity(secondLongRod, player, sheep, InteractionHand.MAIN_HAND)
                         == InteractionResult.FAIL,
                 "Double insert with LongRod must fail");
 
         // LongerRod attacks and increments USED_TIME_MARK.
-        ItemStack longerRod = new ItemStack(JRItems.Companion.getLONGER_ROD());
-        int usedBefore = longerRod.getOrDefault(JRComponents.Companion.getUSED_TIME_MARK(), 0);
+        ItemStack longerRod = new ItemStack(JRItems.LONGER_ROD);
+        int usedBefore = longerRod.getOrDefault(JRComponents.USED_TIME_MARK, 0);
         h.assertTrue(longerRod.getItem().interactLivingEntity(longerRod, player, sheep, InteractionHand.MAIN_HAND)
                         == InteractionResult.SUCCESS,
                 "LongerRod should attack successfully");
-        h.assertTrue(longerRod.getOrDefault(JRComponents.Companion.getUSED_TIME_MARK(), 0) == usedBefore + 1,
+        h.assertTrue(longerRod.getOrDefault(JRComponents.USED_TIME_MARK, 0) == usedBefore + 1,
                 "LongerRod should increment USED_TIME_MARK on attack");
         h.succeed();
     }
@@ -224,23 +224,23 @@ public class ItemInteractionGameTests {
         pregnant.setMale(true);
         pregnant.setFemale(false);
 
-        ItemStack device = new ItemStack(JRItems.Companion.getSPERM_RETRIEVAL_DEVICE());
-        device.set(JRComponents.Companion.getENTITY_TYPE(), EntityType.SHEEP);
-        device.set(JRComponents.Companion.getCOLLECTED_TIME(), 1000);
+        ItemStack device = new ItemStack(JRItems.SPERM_RETRIEVAL_DEVICE);
+        device.set(JRComponents.ENTITY_TYPE, EntityType.SHEEP);
+        device.set(JRComponents.COLLECTED_TIME, 1000);
         player.setItemInHand(InteractionHand.MAIN_HAND, device);
         player.setShiftKeyDown(false);
         h.assertTrue(device.getItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND) == InteractionResult.PASS,
                 "Non-sneak use with semen must return PASS and not drink");
-        h.assertTrue(device.has(JRComponents.Companion.getENTITY_TYPE()), "Semen must not be consumed");
+        h.assertTrue(device.has(JRComponents.ENTITY_TYPE), "Semen must not be consumed");
 
         // Frozen device sneak-use while empty delegates to MedicalItem.use (not PASS).
-        ItemStack frozenEmpty = new ItemStack(JRItems.Companion.getFROZEN_SPERM_RETRIEVAL_DEVICE());
+        ItemStack frozenEmpty = new ItemStack(JRItems.FROZEN_SPERM_RETRIEVAL_DEVICE);
         player.setItemInHand(InteractionHand.MAIN_HAND, frozenEmpty);
         player.setShiftKeyDown(true);
         InteractionResult frozenRes = frozenEmpty.getItem().use(h.getLevel(), player, InteractionHand.MAIN_HAND);
         h.assertTrue(frozenRes != InteractionResult.PASS,
                 "Sneak-use on empty frozen sperm device should delegate to MedicalItem.use, got " + frozenRes);
-        h.assertTrue(frozenEmpty.has(JRComponents.Companion.getENTITY_TYPE()),
+        h.assertTrue(frozenEmpty.has(JRComponents.ENTITY_TYPE),
                 "Male player should be able to self-collect into frozen sperm device");
         h.succeed();
     }
@@ -252,9 +252,9 @@ public class ItemInteractionGameTests {
         INeko neko = (INeko) player;
         neko.setNekoEnergy(100);
 
-        ItemStack cloner = new ItemStack(JRItems.Companion.getCLONER_DEVICE());
-        cloner.set(JRComponents.Companion.getCLONER_STATE(), ClonerDevice.ClonerState.COLLECTED.name());
-        cloner.set(JRComponents.Companion.getENTITY_TYPE(), EntityType.SHEEP);
+        ItemStack cloner = new ItemStack(JRItems.CLONER_DEVICE);
+        cloner.set(JRComponents.CLONER_STATE, ClonerDevice.ClonerState.COLLECTED.name());
+        cloner.set(JRComponents.ENTITY_TYPE, EntityType.SHEEP);
         player.setItemInHand(InteractionHand.MAIN_HAND, cloner);
 
         h.assertTrue(cloner.getItem().interactLivingEntity(cloner, player, sheep, InteractionHand.MAIN_HAND)
@@ -279,7 +279,7 @@ public class ItemInteractionGameTests {
         double vyA = targetA.getDeltaMovement().y;
         double vyB = targetB.getDeltaMovement().y;
 
-        ItemStack controller = new ItemStack(JRItems.Companion.getELECTRIC_SHOCK_CONTROLLER());
+        ItemStack controller = new ItemStack(JRItems.ELECTRIC_SHOCK_CONTROLLER);
         user.setItemInHand(InteractionHand.MAIN_HAND, controller);
         h.assertTrue(controller.getItem().use(h.getLevel(), user, InteractionHand.MAIN_HAND) == InteractionResult.SUCCESS,
                 "Electric shock controller should succeed when targets are nearby");
@@ -293,7 +293,7 @@ public class ItemInteractionGameTests {
         ServerPlayer player = survivalPlayer(h, "scalpel-user");
         Sheep sheep = h.spawn(EntityType.SHEEP, new BlockPos(1, 2, 1));
 
-        ItemStack scalpel = new ItemStack(JRItems.Companion.getSCALPEL());
+        ItemStack scalpel = new ItemStack(JRItems.SCALPEL);
         Holder<Enchantment> beheading = h.getLevel().registryAccess()
                 .lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(JREnchantments.BEHEADING);
@@ -311,7 +311,7 @@ public class ItemInteractionGameTests {
     @GameTest
     public void syringeRequiresSneakForSelfAndRespectsCreative(GameTestHelper h) {
         ServerPlayer survival = survivalPlayer(h, "syringe-surv");
-        ItemStack stack = new ItemStack(JRItems.Companion.getBREMELANOTIDE(), 2);
+        ItemStack stack = new ItemStack(JRItems.BREMELANOTIDE, 2);
         survival.setItemInHand(InteractionHand.MAIN_HAND, stack);
 
         // Plain right-click air must NOT self-inject.
@@ -319,7 +319,7 @@ public class ItemInteractionGameTests {
         h.assertTrue(stack.getItem().use(h.getLevel(), survival, InteractionHand.MAIN_HAND) == InteractionResult.PASS,
                 "Plain right-click air must return PASS");
         h.assertTrue(stack.getCount() == 2, "Plain right-click must not consume syringe");
-        h.assertFalse(survival.hasEffect(JREffects.Companion.getESTRUS_EFFECT()),
+        h.assertFalse(survival.hasEffect(JREffects.ESTRUS_EFFECT),
                 "Plain right-click must not apply syringe effect");
 
         // Sneak right-click air self-injects and consumes 1 in survival.
@@ -327,12 +327,12 @@ public class ItemInteractionGameTests {
         h.assertTrue(stack.getItem().use(h.getLevel(), survival, InteractionHand.MAIN_HAND) == InteractionResult.SUCCESS,
                 "Sneak right-click air should self-inject");
         h.assertTrue(stack.getCount() == 1, "Survival syringe consumes 1");
-        h.assertTrue(survival.hasEffect(JREffects.Companion.getESTRUS_EFFECT()),
+        h.assertTrue(survival.hasEffect(JREffects.ESTRUS_EFFECT),
                 "Sneak right-click applies syringe effect");
 
         // Creative mode does not consume.
         ServerPlayer creative = creativePlayer(h, "syringe-crea");
-        ItemStack creativeStack = new ItemStack(JRItems.Companion.getBREMELANOTIDE(), 1);
+        ItemStack creativeStack = new ItemStack(JRItems.BREMELANOTIDE, 1);
         creative.setItemInHand(InteractionHand.MAIN_HAND, creativeStack);
         creative.setShiftKeyDown(true);
         h.assertTrue(creativeStack.getItem().use(h.getLevel(), creative, InteractionHand.MAIN_HAND)
@@ -354,8 +354,8 @@ public class ItemInteractionGameTests {
         pregnant.setPregnant(0);
         h.assertTrue(pregnant.canPregnant(), "Test player should be able to get pregnant");
 
-        ItemStack mating = new ItemStack(JRItems.Companion.getFREE_MATING());
-        ItemStack byt = new ItemStack(JRItems.Companion.getBYT(), 2);
+        ItemStack mating = new ItemStack(JRItems.FREE_MATING);
+        ItemStack byt = new ItemStack(JRItems.BYT, 2);
         player.setItemInHand(InteractionHand.MAIN_HAND, mating);
         player.setItemInHand(InteractionHand.OFF_HAND, byt);
 

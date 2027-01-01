@@ -530,8 +530,8 @@ public final class RoachCommand {
     }
 
     private static int giveKit(ServerPlayer player) {
-        player.addItem(new ItemStack(JRItems.Companion.getBLUE_WHITE_SLIPPER()));
-        player.addItem(new ItemStack(JRItems.Companion.getINSECTICIDE_SPRAY()));
+        player.addItem(new ItemStack(JRItems.BLUE_WHITE_SLIPPER));
+        player.addItem(new ItemStack(JRItems.INSECTICIDE_SPRAY));
         player.addItem(new ItemStack(org.cneko.justarod.block.JRBlocks.ROACH_GLUE_TRAP.asItem(), 4));
         player.addItem(new ItemStack(Items.COOKIE, 16));
         player.sendSystemMessage(Component.literal("§e已发放人虫整活三件套（蓝白人字拖 / 杀虫喷雾 / 甜点粘虫板）+ 曲奇！"));

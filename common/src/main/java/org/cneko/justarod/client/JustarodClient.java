@@ -52,11 +52,11 @@ public class JustarodClient {
         EntityRendererRegistry.register(JREntities.THROWN_SLIPPER, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         // 末地烛陷阱：伪装方块渲染
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
-                org.cneko.justarod.block.JRBlockEntities.INSTANCE.getEND_ROD_TRAP(),
+                org.cneko.justarod.block.JRBlockEntities.END_ROD_TRAP,
                 org.cneko.justarod.client.renderer.EndRodTrapRenderer::new);
         // 生物凝胶蓄电舱 3D 动态方块实体渲染与充电界面（温差反应堆直接使用真实活体蛆娘，无需假模型渲染）
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
-                org.cneko.justarod.block.JRBlockEntities.INSTANCE.getMAGGOT_ENERGY_CELL(),
+                org.cneko.justarod.block.JRBlockEntities.MAGGOT_ENERGY_CELL,
                 org.cneko.justarod.client.maggot.MaggotEnergyCellRenderer::new);
         net.minecraft.client.gui.screens.MenuScreens.register(
                 org.cneko.justarod.entity.slime.JRMenus.MAGGOT_ENERGY_CELL_MENU,
@@ -73,8 +73,8 @@ public class JustarodClient {
         org.cneko.justarod.client.disassembly.DisassemblyHud.init();
         org.cneko.justarod.client.pet.PetClient.init();
         org.cneko.justarod.client.event.BodyClientEvents.init();
-        ClientTickEvent.Companion.init();
-        RealClientTickEvent.Companion.init();
+        ClientTickEvent.init();
+        RealClientTickEvent.init();
         JRHudRenderEvent.init();
         // 骑着史莱姆时屏幕右侧的「按 G 吞噬 / 按 B 打开背包」提示
         org.cneko.justarod.client.event.JRSlimeHud.init();

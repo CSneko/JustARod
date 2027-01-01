@@ -582,7 +582,7 @@ public final class AscarisPhysiologyEngine {
                 consumeAnteriorEggSac(bodyLevel, slot);
                 ItemEntity capsule = new ItemEntity(bodyLevel,
                         cx - 16.5, AscarisAnatomyBuilder.FLOOR_Y + 1.3, cz + 0.5,
-                        new ItemStack(JRItems.Companion.getASCARIS_EGG_CAPSULE(), 1));
+                        new ItemStack(JRItems.ASCARIS_EGG_CAPSULE, 1));
                 capsule.setDeltaMovement(-0.08, 0.14, 0.0);
                 bodyLevel.addFreshEntity(capsule);
                 bodyLevel.playSound(null, new BlockPos(cx - 16, AscarisAnatomyBuilder.FLOOR_Y + 2, cz),

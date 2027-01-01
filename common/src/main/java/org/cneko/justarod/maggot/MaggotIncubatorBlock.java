@@ -57,14 +57,14 @@ public class MaggotIncubatorBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new MaggotIncubatorBlockEntity(JRBlockEntities.INSTANCE.getMAGGOT_INCUBATOR(), pos, state);
+        return new MaggotIncubatorBlockEntity(JRBlockEntities.MAGGOT_INCUBATOR, pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide()) return null;
-        return createTickerHelper(type, JRBlockEntities.INSTANCE.getMAGGOT_INCUBATOR(), MaggotIncubatorBlockEntity::serverTick);
+        return createTickerHelper(type, JRBlockEntities.MAGGOT_INCUBATOR, MaggotIncubatorBlockEntity::serverTick);
     }
 
     @Override
@@ -75,7 +75,7 @@ public class MaggotIncubatorBlock extends BaseEntityBlock {
         }
 
         // 1. 放入无菌粉白蛆卵
-        if (stack.is(JRItems.Companion.getMAGGOT_EGG())) {
+        if (stack.is(JRItems.MAGGOT_EGG)) {
             if (!level.isClientSide()) {
                 if (be.insertEgg(player)) {
                     if (!player.getAbilities().instabuild) stack.shrink(1);
@@ -137,7 +137,7 @@ public class MaggotIncubatorBlock extends BaseEntityBlock {
     }
 
     private static int nutrientBoostFor(ItemStack stack) {
-        if (stack.is(JRItems.Companion.getMAGGOT_NUTRIENT_GEL())) return 260;
+        if (stack.is(JRItems.MAGGOT_NUTRIENT_GEL)) return 260;
         if (stack.is(Items.ROTTEN_FLESH)) return 240;
         if (stack.is(Items.HONEY_BOTTLE)) return 220;
         if (stack.is(Items.SUGAR) || stack.is(Items.SWEET_BERRIES) || stack.is(Items.GLOW_BERRIES)) return 140;

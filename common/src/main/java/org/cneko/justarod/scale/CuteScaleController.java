@@ -111,7 +111,7 @@ public final class CuteScaleController {
     public static float getCuteScale(LivingEntity entity) {
         if (entity == null) return 1.0f;
         if (entity instanceof Player) {
-            AttributeInstance attr = entity.getAttribute(JRAttributes.Companion.getPLAYER_CUTE_SCALE());
+            AttributeInstance attr = entity.getAttribute(JRAttributes.PLAYER_CUTE_SCALE);
             if (attr != null) {
                 return Mth.clamp((float) attr.getValue(), MIN_SCALE, MAX_SCALE);
             }
@@ -128,7 +128,7 @@ public final class CuteScaleController {
     /** 供客户端防抖混合器使用：当前实际生效的体型比例 */
     public static float getEffectiveClientScale(Player player) {
         if (player == null) return 1.0f;
-        AttributeInstance attr = player.getAttribute(JRAttributes.Companion.getPLAYER_CUTE_SCALE());
+        AttributeInstance attr = player.getAttribute(JRAttributes.PLAYER_CUTE_SCALE);
         if (attr != null && Math.abs(attr.getValue() - 1.0) > 0.005) {
             return Mth.clamp(player.getScale(), MIN_SCALE, MAX_SCALE);
         }
@@ -149,7 +149,7 @@ public final class CuteScaleController {
                 }
             }
         }
-        AttributeInstance cuteAttr = player.getAttribute(JRAttributes.Companion.getPLAYER_CUTE_SCALE());
+        AttributeInstance cuteAttr = player.getAttribute(JRAttributes.PLAYER_CUTE_SCALE);
         if (cuteAttr == null) return;
 
         float target = Mth.clamp((float) cuteAttr.getValue(), MIN_SCALE, MAX_SCALE);
@@ -177,7 +177,7 @@ public final class CuteScaleController {
 
     /** 立即设置基础值并立刻对齐（供测试与指令使用） */
     public static void setCuteScaleImmediate(Player player, double targetScale) {
-        AttributeInstance cuteAttr = player.getAttribute(JRAttributes.Companion.getPLAYER_CUTE_SCALE());
+        AttributeInstance cuteAttr = player.getAttribute(JRAttributes.PLAYER_CUTE_SCALE);
         if (cuteAttr == null) return;
         float clamped = Mth.clamp((float) targetScale, MIN_SCALE, MAX_SCALE);
         cuteAttr.setBaseValue(clamped);

@@ -141,7 +141,7 @@ public final class AscarisInfectionController {
         ServerLevel level = (ServerLevel) sp.level();
 
         // 1. 吞服蛔虫卵胶囊：若体内已有原住民则触发领地意识直接抽飞一条野生小虫！
-        if (stack.is(JRItems.Companion.getASCARIS_EGG_CAPSULE())) {
+        if (stack.is(JRItems.ASCARIS_EGG_CAPSULE)) {
             if (AscarisHostController.hasHostedAscaris(sp)) {
                 AscarisHostController.handleWildIntrusion(sp, true, "外来虫卵");
                 return;
@@ -159,7 +159,7 @@ public final class AscarisInfectionController {
         // 2. 生肉/生鱼/腐肉/排泄物 概率引发蛔虫感染（「暖腹余温」可温柔隔绝生食野生虫卵！）
         float infectChance = rawFoodInfectionChance(stack);
         if (infectChance > 0f) {
-            if (sp.hasEffect(JREffects.Companion.getWARM_BELLY_EFFECT())) {
+            if (sp.hasEffect(JREffects.WARM_BELLY_EFFECT)) {
                 level.sendParticles(PINK_DUST, sp.getX(), sp.getY() + 1.0, sp.getZ(), 6, 0.25, 0.2, 0.25, 0.02);
                 sp.sendOverlayMessage(Component.literal("§d「暖腹余温」护住了你的肠胃，隔绝了生食里的野生蛔虫卵~♡"));
             } else {
@@ -208,7 +208,7 @@ public final class AscarisInfectionController {
     }
 
     private static float rawFoodInfectionChance(ItemStack stack) {
-        if (stack.is(JRItems.Companion.getEXCREMENT())) return 0.50f;
+        if (stack.is(JRItems.EXCREMENT)) return 0.50f;
         if (stack.is(Items.ROTTEN_FLESH) || stack.is(Items.SPIDER_EYE)) return 0.30f;
         if (stack.is(Items.BEEF) || stack.is(Items.PORKCHOP) || stack.is(Items.MUTTON)
                 || stack.is(Items.CHICKEN) || stack.is(Items.RABBIT)
@@ -227,12 +227,12 @@ public final class AscarisInfectionController {
         }
         Pregnant p = (Pregnant) (Object) player;
         // 「暖腹余温」持续温柔驱散宫寒与疲劳，并轻缓舒缓饥饿
-        if (player.hasEffect(JREffects.Companion.getWARM_BELLY_EFFECT())) {
+        if (player.hasEffect(JREffects.WARM_BELLY_EFFECT)) {
             if (player.tickCount % 40 == 0) {
                 if (p.getUterineCold() > 0) {
                     p.setUterineCold(Math.max(0, p.getUterineCold() - 120));
-                    if (p.getUterineCold() == 0 && player.hasEffect(JREffects.Companion.getUTERINE_COLD_EFFECT())) {
-                        player.removeEffect(JREffects.Companion.getUTERINE_COLD_EFFECT());
+                    if (p.getUterineCold() == 0 && player.hasEffect(JREffects.UTERINE_COLD_EFFECT)) {
+                        player.removeEffect(JREffects.UTERINE_COLD_EFFECT);
                     }
                 }
                 if (p.getFatigue() > 0) {
@@ -245,8 +245,8 @@ public final class AscarisInfectionController {
         }
         int ticks = p.getAscaris();
         if (ticks <= 0) {
-            if (player.hasEffect(JREffects.Companion.getASCARIS_INFECTION_EFFECT())) {
-                player.removeEffect(JREffects.Companion.getASCARIS_INFECTION_EFFECT());
+            if (player.hasEffect(JREffects.ASCARIS_INFECTION_EFFECT)) {
+                player.removeEffect(JREffects.ASCARIS_INFECTION_EFFECT);
             }
             return;
         }
@@ -378,7 +378,7 @@ public final class AscarisInfectionController {
     private static void ensureEffectSynced(ServerPlayer player, int stage) {
         if (stage <= 0) return;
         player.addEffect(new MobEffectInstance(
-                JREffects.Companion.getASCARIS_INFECTION_EFFECT(),
+                JREffects.ASCARIS_INFECTION_EFFECT,
                 100,
                 Math.max(0, stage - 1),
                 false,
@@ -421,7 +421,7 @@ public final class AscarisInfectionController {
         // Ⅰ~Ⅱ期（尚未长成成虫）：直接清除幼虫，不产出成体蛔虫娘
         if (stage < 3) {
             p.setAscaris(0);
-            host.removeEffect(JREffects.Companion.getASCARIS_INFECTION_EFFECT());
+            host.removeEffect(JREffects.ASCARIS_INFECTION_EFFECT);
             BodyAscarisBridge.despawnForHost(level.getServer(), host.getUUID());
             level.playSound(null, host.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.7f, 1.3f);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, host.getX(), host.getY() + 1.0, host.getZ(), 10, 0.4, 0.5, 0.4, 0.04);
@@ -483,7 +483,7 @@ public final class AscarisInfectionController {
     private static void completeExpulsion(ServerLevel level, ServerPlayer host, ExpulsionTask task) {
         Pregnant p = (Pregnant) (Object) host;
         p.setAscaris(0);
-        host.removeEffect(JREffects.Companion.getASCARIS_INFECTION_EFFECT());
+        host.removeEffect(JREffects.ASCARIS_INFECTION_EFFECT);
         BodyAscarisBridge.despawnForHost(level.getServer(), host.getUUID());
 
         ServerPlayNetworking.send(host, new AscarisVisualEventPayload(
@@ -530,7 +530,7 @@ public final class AscarisInfectionController {
     public static void cureCleanly(ServerPlayer player) {
         ACTIVE_EXPULSIONS.remove(player.getUUID());
         ((Pregnant) (Object) player).setAscaris(0);
-        player.removeEffect(JREffects.Companion.getASCARIS_INFECTION_EFFECT());
+        player.removeEffect(JREffects.ASCARIS_INFECTION_EFFECT);
         if (player.level() instanceof ServerLevel sl) {
             BodyAscarisBridge.despawnForHost(sl.getServer(), player.getUUID());
         }

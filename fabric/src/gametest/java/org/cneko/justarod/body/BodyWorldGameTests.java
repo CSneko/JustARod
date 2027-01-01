@@ -233,7 +233,7 @@ public class BodyWorldGameTests {
 
         // 1c. 「暖腹余温」增益可完全阻断生食野生蛔虫感染
         player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                org.cneko.justarod.effect.JREffects.Companion.getWARM_BELLY_EFFECT(), 400, 0));
+                org.cneko.justarod.effect.JREffects.WARM_BELLY_EFFECT, 400, 0));
         ((org.cneko.justarod.entity.Pregnant) (Object) player).setAscaris(0);
         for (int i = 0; i < 20; i++) {
             org.cneko.justarod.ascaris.AscarisInfectionController.onFinishConsuming(
@@ -271,7 +271,7 @@ public class BodyWorldGameTests {
                 net.minecraft.world.phys.Vec3.atCenterOf(eggPos), net.minecraft.core.Direction.UP, eggPos, false);
         level.getBlockState(eggPos).useWithoutItem(level, player, hitEgg);
         h.assertTrue(level.getBlockState(eggPos).isAir(), "Harvesting egg sac consumes block");
-        h.assertTrue(player.getInventory().countItem(org.cneko.justarod.item.JRItems.Companion.getASCARIS_EGG_CAPSULE()) >= 1,
+        h.assertTrue(player.getInventory().countItem(org.cneko.justarod.item.JRItems.ASCARIS_EGG_CAPSULE) >= 1,
                 "Harvesting egg sac yields Ascaris Egg Capsule");
 
         // 4.5 柔暖体腔软垫：右键依偎回血并清除疲劳与宫寒
@@ -575,7 +575,7 @@ public class BodyWorldGameTests {
         h.assertTrue(PlayerBodyUterusTick.getMoisture(slot) >= 60
                         && level.getBlockState(glandPos).getValue(org.cneko.justarod.block.body.SecretionGlandBlock.ACTIVE)
                         && level.getFluidState(fornixFluidPos).is(org.cneko.justarod.block.body.DigestiveFluid.VAGINAL_FLUID)
-                        && host.hasEffect(org.cneko.justarod.effect.JREffects.Companion.getLUBRICATING_EFFECT()),
+                        && host.hasEffect(org.cneko.justarod.effect.JREffects.LUBRICATING_EFFECT),
                 "Active gland secretion raises fluid level live and applies LubricatingEffect to host");
 
         // 持续刺激 G 点推至 100% 触发巅峰律动浪潮：点亮最高充血等级、同步宿主 OrgasmEffect 并自动打开宫颈
@@ -591,7 +591,7 @@ public class BodyWorldGameTests {
                         && level.getFluidState(vaginaFluidPos.above()).is(org.cneko.justarod.block.body.DigestiveFluid.VAGINAL_FLUID)
                         && level.getFluidState(vaginaFluidPos).is(net.minecraft.tags.FluidTags.WATER)
                         && PlayerBodyUterusTick.isCervixOpen(level, slot)
-                        && host.hasEffect(org.cneko.justarod.effect.JREffects.Companion.getORGASM_EFFECT()),
+                        && host.hasEffect(org.cneko.justarod.effect.JREffects.ORGASM_EFFECT),
                 "Reaching 100% arousal triggers climax surge, eye-submerging 2-layer flood, max G-spot glow, cervix dilation, and host OrgasmEffect");
 
         // 4. 宫颈扩张交互 + 子宫内膜轻抚温养驱宫寒

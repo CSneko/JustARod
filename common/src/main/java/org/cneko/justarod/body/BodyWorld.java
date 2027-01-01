@@ -312,8 +312,8 @@ public final class BodyWorld {
             if (!hostPregnant.isFemale()) return entryFailed(visitor, "body.unavailable");
             if (hostPregnant.isImperforateHymen()) return entryFailed(visitor, "body.player.imperforate_hymen");
         }
-        if (route == ANYWHERE && !visitor.getMainHandItem().is(JRItems.Companion.getBODY_INFILTRATOR())
-                && !visitor.getOffhandItem().is(JRItems.Companion.getBODY_INFILTRATOR())) {
+        if (route == ANYWHERE && !visitor.getMainHandItem().is(JRItems.BODY_INFILTRATOR)
+                && !visitor.getOffhandItem().is(JRItems.BODY_INFILTRATOR)) {
             return entryFailed(visitor, "body.item_required");
         }
         MinecraftServer server = ((ServerLevel) visitor.level()).getServer();
@@ -787,7 +787,7 @@ public final class BodyWorld {
             server.overworld().getDataStorage().saveAndJoin();
 
             visitor.addEffect(new MobEffectInstance(
-                    JREffects.Companion.getWARM_BELLY_EFFECT(), 3600, 0, false, true, true));
+                    JREffects.WARM_BELLY_EFFECT, 3600, 0, false, true, true));
             PlayerBodyUterusTick.applyNewbornRebirthRewards(visitor, destination, regressionStage);
 
             destination.playSound(null, visitor.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.9f, 1.08f);
@@ -858,7 +858,7 @@ public final class BodyWorld {
             server.overworld().getDataStorage().saveAndJoin();
 
             visitor.addEffect(new MobEffectInstance(
-                    JREffects.Companion.getWARM_BELLY_EFFECT(), 3600, 0, false, true, true));
+                    JREffects.WARM_BELLY_EFFECT, 3600, 0, false, true, true));
             PlayerBodyUterusTick.applyNewbornRebirthRewards(visitor, destination, regressionStage);
             destination.playSound(null, visitor.blockPosition(), JRSounds.BODY_CERVIX_DILATE, SoundSource.PLAYERS, 0.85f, 1.05f);
             destination.sendParticles(WARM_PEACH, visitor.getX(), visitor.getY() + 0.8, visitor.getZ(),
@@ -1366,8 +1366,8 @@ public final class BodyWorld {
         }
         if (route < MOUTH || route > URETHRA || route == GRAB_VAGINA) return false;
         if (!bypassRequirements && route == ANYWHERE
-                && !visitor.getMainHandItem().is(JRItems.Companion.getBODY_INFILTRATOR())
-                && !visitor.getOffhandItem().is(JRItems.Companion.getBODY_INFILTRATOR())) {
+                && !visitor.getMainHandItem().is(JRItems.BODY_INFILTRATOR)
+                && !visitor.getOffhandItem().is(JRItems.BODY_INFILTRATOR)) {
             return fail(visitor, "body.item_required");
         }
         MinecraftServer server = ((ServerLevel) visitor.level()).getServer();
@@ -1713,7 +1713,7 @@ public final class BodyWorld {
                 } else {
                     // 正常离开她的温暖身体 -> 赋予 3 分钟「暖腹余温」增益！
                     visitor.addEffect(new MobEffectInstance(
-                            JREffects.Companion.getWARM_BELLY_EFFECT(), 3600, 0, false, true, true));
+                            JREffects.WARM_BELLY_EFFECT, 3600, 0, false, true, true));
                     destination.sendParticles(WARM_PEACH, visitor.getX(), visitor.getY() + 0.9, visitor.getZ(),
                             12, 0.4, 0.35, 0.4, 0.02);
                     visitor.sendOverlayMessage(Component.literal("§d带着她暖融融的体温回到了外界，获得了「暖腹余温」~♡"));

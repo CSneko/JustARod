@@ -30,21 +30,21 @@ public class Justarod {
         // 配置文件（config/justarod.json），需在注册前加载
         JRConfig.load();
 
-        NetWorkingRodData.Companion.init();
-        JRItems.Companion.init();
+        NetWorkingRodData.init();
+        JRItems.init();
         org.cneko.justarod.disassembly.DisassemblyItems.init();
         JRBlocks.init();
         // 方块实体必须在方块之后注册
-        org.cneko.justarod.block.JRBlockEntities.INSTANCE.init();
-        JREffects.Companion.init();
-        JRAttributes.Companion.init();
-        JRQuirks.Companion.init();
+        org.cneko.justarod.block.JRBlockEntities.init();
+        JREffects.init();
+        JRAttributes.init();
+        JRQuirks.init();
         EntityAttackEvent.init();
-        MessagingEvent.Companion.init();
+        MessagingEvent.init();
         JREntities.init();
         EndRodGunEvents.init();
         org.cneko.justarod.empathy.EmpathyDollEvents.init();
-        TickEvent.Companion.init();
+        TickEvent.init();
         JRCommands.init();
         JRPackets.init();
         org.cneko.justarod.pet.PetController.init();
@@ -66,9 +66,9 @@ public class Justarod {
         EntityDeathEvent.init();
         EntityRespawnEvent.init();
         SleepEvents.init();
-        GuideBookEvent.Companion.init();
-        LactationInteractionEvents.Companion.init();
-        RodGenetics.INSTANCE.init();
+        GuideBookEvent.init();
+        LactationInteractionEvents.init();
+        RodGenetics.init();
     }
 
 }

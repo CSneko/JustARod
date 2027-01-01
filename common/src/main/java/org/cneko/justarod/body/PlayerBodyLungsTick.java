@@ -628,8 +628,8 @@ public final class PlayerBodyLungsTick {
         if (host.isSprinting()) bpm += 9;
         if (host.isSwimming()) bpm += 6;
         if (host.getHealth() < host.getMaxHealth() * 0.5f) bpm += 5;
-        if (host.hasEffect(JREffects.Companion.getESTRUS_EFFECT())
-                || host.hasEffect(JREffects.Companion.getORGASM_EFFECT())) {
+        if (host.hasEffect(JREffects.ESTRUS_EFFECT)
+                || host.hasEffect(JREffects.ORGASM_EFFECT)) {
             bpm += 7;
         }
         if (host.isOnFire()) bpm += 6;
@@ -643,8 +643,8 @@ public final class PlayerBodyLungsTick {
         int hr = 72;
         if (host.isSprinting()) hr += 32;
         if (host.getHealth() < host.getMaxHealth() * 0.5f) hr += 18;
-        if (host.hasEffect(JREffects.Companion.getESTRUS_EFFECT())
-                || host.hasEffect(JREffects.Companion.getORGASM_EFFECT())) {
+        if (host.hasEffect(JREffects.ESTRUS_EFFECT)
+                || host.hasEffect(JREffects.ORGASM_EFFECT)) {
             hr += 24;
         }
         return Mth.clamp(Math.round(1200.0f / hr), 9, 20);

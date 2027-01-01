@@ -202,14 +202,14 @@ public class MaggotDishItem extends Item {
                 entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, Math.round(baseRegen * 1.4f), Math.min(2, ampTier + 1)));
                 entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, Math.round(baseLong * 1.25f), Math.min(3, ampTier + 1)));
                 entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 0));
-                entity.addEffect(new MobEffectInstance(JREffects.Companion.getWARM_BELLY_EFFECT(), Math.round(baseLong * 1.3f), 0));
+                entity.addEffect(new MobEffectInstance(JREffects.WARM_BELLY_EFFECT, Math.round(baseLong * 1.3f), 0));
                 entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, baseLong, ampTier >= 2 ? 1 : 0));
             } else if (METHOD_SKILLET.equals(method)) {
                 // 战斗猛男流：超长力量 + 抗性 + 抗火 + 肾宝强化
                 entity.addEffect(new MobEffectInstance(MobEffects.STRENGTH, baseLong, Math.min(2, ampTier + (stars >= 4 ? 1 : 0))));
                 entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, baseLong, ampTier >= 2 ? 1 : 0));
                 entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, baseLong, 0));
-                entity.addEffect(new MobEffectInstance(JREffects.Companion.getSTRONG_EFFECT(), baseLong, Math.min(2, ampTier + 1)));
+                entity.addEffect(new MobEffectInstance(JREffects.STRONG_EFFECT, baseLong, Math.min(2, ampTier + 1)));
                 entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, baseRegen, ampTier >= 2 ? 1 : 0));
             } else if (METHOD_SASHIMI.equals(method)) {
                 // 探索机动流：超长速度 II + 急迫 II + 跳跃 + 幸运 + 夜视
@@ -226,7 +226,7 @@ public class MaggotDishItem extends Item {
                 }
                 entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, baseRegen, ampTier >= 1 ? 1 : 0));
                 entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, baseLong, Math.min(3, ampTier + (stars >= 4 ? 1 : 0))));
-                entity.addEffect(new MobEffectInstance(JREffects.Companion.getWARM_BELLY_EFFECT(), baseLong, 0));
+                entity.addEffect(new MobEffectInstance(JREffects.WARM_BELLY_EFFECT, baseLong, 0));
                 entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, baseLong, ampTier));
             }
 

@@ -101,6 +101,64 @@ public final class JRSounds {
         }
     }
 
+    // ===== 蟑螂娘精选配音：6 类极简短语气词 + 19 条高光固定台词一对一原声 =====
+    public static final SoundEvent ROACH_COOKIE_GIGGLE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_cookie_giggle"));
+    public static final SoundEvent ROACH_COOKIE_HMPH =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_cookie_hmph"));
+    public static final SoundEvent ROACH_COOKIE_STARTLE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_cookie_startle"));
+    public static final SoundEvent ROACH_RIBBON_HMPH =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_ribbon_hmph"));
+    public static final SoundEvent ROACH_RIBBON_SHY =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_ribbon_shy"));
+    public static final SoundEvent ROACH_RIBBON_STARTLE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_ribbon_startle"));
+
+    public static final SoundEvent ROACH_LINE_COOKIE_TAME =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_cookie_tame"));
+    public static final SoundEvent ROACH_LINE_COOKIE_FAMILY =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_cookie_family"));
+    public static final SoundEvent ROACH_LINE_COOKIE_RESCUE_AFTER =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_cookie_rescue_after"));
+    public static final SoundEvent ROACH_LINE_COOKIE_LAP_START =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_cookie_lap_start"));
+    public static final SoundEvent ROACH_LINE_COOKIE_YANDERE_CHEST =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_cookie_yandere_chest"));
+    public static final SoundEvent ROACH_LINE_COOKIE_SPRAY_IMMUNE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_cookie_spray_immune"));
+    public static final SoundEvent ROACH_LINE_COOKIE_CROSSOVER =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_cookie_crossover"));
+
+    public static final SoundEvent ROACH_LINE_RIBBON_TAME =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_tame"));
+    public static final SoundEvent ROACH_LINE_RIBBON_FAMILY =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_family"));
+    public static final SoundEvent ROACH_LINE_RIBBON_RESCUE_SPRINT =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_rescue_sprint"));
+    public static final SoundEvent ROACH_LINE_RIBBON_RESCUE_LAVA =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_rescue_lava"));
+    public static final SoundEvent ROACH_LINE_RIBBON_RESCUE_AFTER =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_rescue_after"));
+    public static final SoundEvent ROACH_LINE_RIBBON_RESCUE_COMFORT =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_rescue_comfort"));
+    public static final SoundEvent ROACH_LINE_RIBBON_LAP_START =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_lap_start"));
+    public static final SoundEvent ROACH_LINE_RIBBON_YANDERE_LOCK =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_yandere_lock"));
+    public static final SoundEvent ROACH_LINE_RIBBON_YANDERE_MELT =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_yandere_melt"));
+    public static final SoundEvent ROACH_LINE_RIBBON_SPRAY_IMMUNE =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_spray_immune"));
+    public static final SoundEvent ROACH_LINE_RIBBON_CROSSOVER =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_crossover"));
+    public static final SoundEvent ROACH_LINE_RIBBON_SKY_DROP_LIFT =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_sky_drop_lift"));
+    public static final SoundEvent ROACH_LINE_RIBBON_SKY_DROP_CATCH =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_sky_drop_catch"));
+    public static final SoundEvent ROACH_LINE_RIBBON_SKY_DROP_SORRY =
+            SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "roach_line_ribbon_sky_drop_sorry"));
+
     // ===== 玩家体内生殖道 / 子宫 ASMR 氛围音效 =====
     public static final SoundEvent BODY_WOMB_AMBIENCE =
             SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Justarod.MODID, "body_womb_ambience"));

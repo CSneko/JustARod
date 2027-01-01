@@ -57,6 +57,7 @@ public class ItemStackMixin {
         if (!consumedSnapshot.isEmpty()) {
             try {
                 org.cneko.justarod.ascaris.AscarisInfectionController.onFinishConsuming(player, consumedSnapshot);
+                org.cneko.justarod.roach.RoachFamilyController.onPlayerFinishedEating(player, consumedSnapshot);
                 if (player instanceof ServerPlayer host
                         && consumedSnapshot.has(DataComponents.FOOD)
                         && consumedSnapshot.has(DataComponents.CONSUMABLE)) {

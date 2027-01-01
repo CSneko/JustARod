@@ -1,11 +1,14 @@
 package org.cneko.justarod.roach;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,33 +23,118 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import org.cneko.justarod.entity.JREntities;
 import org.cneko.justarod.item.JRItems;
 import org.cneko.justarod.packet.CockroachVisualEventPayload;
+import org.cneko.justarod.sound.JRSounds;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * 「箱缝露触角 ↔ 蟑螂娘」服务端事件与暗箱自然滋生控制器。
  */
 public final class ChestRoachController {
 
+    private static final DustParticleOptions YANDERE_AMBUSH_DUST = new DustParticleOptions(0xB8184A, 0.95f);
     private static int spawnTickCounter = 0;
+    private static final Map<ResourceKey<Level>, Set<BlockPos>> occupiedChests = new HashMap<>();
 
     private ChestRoachController() {
     }
 
     public static void init() {
         UseBlockCallback.EVENT.register(ChestRoachController::onUseBlock);
+        PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
+            if (world instanceof ServerLevel sl) {
+                Set<BlockPos> set = occupiedChests.get(sl.dimension());
+                if (set != null) {
+                    set.remove(pos);
+                }
+            }
+        });
         ServerTickEvents.END_SERVER_TICK.register(ChestRoachController::onServerTick);
+    }
+
+    /** 标记箱子（及其大箱子另一半）已被蟑螂娘占有，后续不再在其中刷出新的野生蟑螂娘。 */
+    public static void markChestOccupied(ServerLevel level, BlockPos pos) {
+        if (pos == null) return;
+        Set<BlockPos> set = occupiedChests.computeIfAbsent(level.dimension(), k -> new HashSet<>());
+        set.add(pos.immutable());
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ChestBlock && state.hasProperty(ChestBlock.TYPE)
+                && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            set.add(ChestBlock.getConnectedBlockPos(pos, state).immutable());
+        }
+    }
+
+    /** 判断箱子是否已被驯服蟑螂娘占有/绑定为家或猫窝。 */
+    public static boolean isChestClaimedByTamed(Level level, BlockPos pos) {
+        List<BlockPos> targets = new ArrayList<>(2);
+        targets.add(pos.immutable());
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof ChestBlock && state.hasProperty(ChestBlock.TYPE)
+                && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            targets.add(ChestBlock.getConnectedBlockPos(pos, state).immutable());
+        }
+        List<CockroachEntity> nearby = level.getEntitiesOfClass(CockroachEntity.class,
+                new AABB(pos).inflate(48.0),
+                e -> e.isAlive() && e.isTame());
+        for (CockroachEntity r : nearby) {
+            for (BlockPos t : targets) {
+                if (t.equals(r.getChestPos()) || t.equals(r.getClaimedChestPos()) || t.equals(r.getHomePos())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** 判断箱子是否曾经被占有或当前仍被蟑螂娘（野生或驯服）关联。 */
+    public static boolean isChestOccupiedOrClaimed(ServerLevel level, BlockPos pos, BlockState state) {
+        List<BlockPos> targets = new ArrayList<>(2);
+        targets.add(pos.immutable());
+        if (state.getBlock() instanceof ChestBlock && state.hasProperty(ChestBlock.TYPE)
+                && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            targets.add(ChestBlock.getConnectedBlockPos(pos, state).immutable());
+        }
+        Set<BlockPos> set = occupiedChests.get(level.dimension());
+        if (set != null) {
+            for (BlockPos t : targets) {
+                if (set.contains(t)) {
+                    return true;
+                }
+            }
+        }
+        if (!findRoachesInChest(level, pos).isEmpty()) {
+            return true;
+        }
+        List<CockroachEntity> nearby = level.getEntitiesOfClass(CockroachEntity.class,
+                new AABB(pos).inflate(48.0),
+                CockroachEntity::isAlive);
+        for (CockroachEntity r : nearby) {
+            for (BlockPos t : targets) {
+                if (t.equals(r.getChestPos()) || t.equals(r.getClaimedChestPos())
+                        || t.equals(r.getHomePos()) || t.equals(r.getLastChestPos())) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public static boolean isSweetTreat(ItemStack stack) {
@@ -77,6 +165,19 @@ public final class ChestRoachController {
             ItemStack s = container.getItem(i);
             if (s.isEmpty()) continue;
             if (isSweetTreat(s) || s.is(Items.BREAD) || s.is(Items.PAPER) || s.is(Items.BOOK)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasBaitInChest(Level level, BlockPos pos, BlockState state) {
+        if (level.getBlockEntity(pos) instanceof ChestBlockEntity cbe && hasBaitInContainer(cbe)) {
+            return true;
+        }
+        if (state.hasProperty(ChestBlock.TYPE) && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            BlockPos other = ChestBlock.getConnectedBlockPos(pos, state);
+            if (level.getBlockEntity(other) instanceof ChestBlockEntity otherCbe && hasBaitInContainer(otherCbe)) {
                 return true;
             }
         }
@@ -115,15 +216,88 @@ public final class ChestRoachController {
         }
         List<CockroachEntity> residents = findRoachesInChest(level, pos);
         if (residents.isEmpty()) {
+            // 潜行空手右键空箱子：主动邀请附近站立的已驯服蟑螂娘钻进去当猫窝！
+            if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()) {
+                CockroachEntity candidate = level.getEntitiesOfClass(CockroachEntity.class,
+                                new AABB(pos).inflate(4.5),
+                                e -> e.isAlive() && e.isTame() && e.isOwnedBy(player)
+                                        && !e.isOrderedToSit() && !e.isBusyLocked())
+                        .stream()
+                        .min(Comparator.comparingDouble(e -> e.distanceToSqr(Vec3.atCenterOf(pos))))
+                        .orElse(null);
+                if (candidate != null) {
+                    if (!level.isClientSide()) {
+                        Direction facing = state.hasProperty(ChestBlock.FACING) ? state.getValue(ChestBlock.FACING) : Direction.SOUTH;
+                        candidate.enterChest(pos, facing);
+                        candidate.say(RoachDialogue.pick(candidate,
+                                RoachDialogue.CHEST_ENTER_CATBED_COOKIE,
+                                RoachDialogue.CHEST_ENTER_CATBED_RIBBON));
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+            }
+            // 「每个箱子都是她」：高醋意 / 满羁绊病娇态下普通开空箱子触发瞬移贴脸伏击！
+            if (!player.isShiftKeyDown() && level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
+                CockroachEntity stalker = sl.getEntitiesOfClass(CockroachEntity.class,
+                                new AABB(pos).inflate(64.0),
+                                e -> e.isAlive() && e.isTame() && e.isOwnedBy(sp)
+                                        && !e.isBusyLocked() && e.canChestStalk()
+                                        && (e.getJealousy() >= 50 || (e.isFamily() && e.isJealous())))
+                        .stream()
+                        .min(Comparator.comparingInt(CockroachEntity::getVariant)
+                                .thenComparingDouble(e -> e.distanceToSqr(Vec3.atCenterOf(pos))))
+                        .orElse(null);
+                if (stalker != null) {
+                    Direction facing = state.hasProperty(ChestBlock.FACING) ? state.getValue(ChestBlock.FACING) : Direction.SOUTH;
+                    stalker.setOrderedToSit(false);
+                    stalker.getNavigation().stop();
+                    stalker.setPos(
+                            pos.getX() + 0.5 + facing.getStepX() * 0.78,
+                            pos.getY() + 0.25,
+                            pos.getZ() + 0.5 + facing.getStepZ() * 0.78);
+                    float yaw = (float) (Math.atan2(-(sp.getX() - stalker.getX()), sp.getZ() - stalker.getZ()) * (180.0 / Math.PI));
+                    stalker.setYRot(yaw);
+                    stalker.yRotO = yaw;
+                    stalker.setYBodyRot(yaw);
+                    stalker.setYHeadRot(yaw);
+                    stalker.setDeltaMovement(facing.getStepX() * 0.16, 0.22, facing.getStepZ() * 0.16);
+                    stalker.setExpressionOverride(CockroachExpression.YANDERE, 70);
+                    stalker.triggerYanderePounce(22);
+                    stalker.consumeChestStalkCooldown(400);
+                    stalker.say(RoachDialogue.pick(stalker,
+                            RoachDialogue.YANDERE_CHEST_AMBUSH_COOKIE,
+                            RoachDialogue.YANDERE_CHEST_AMBUSH_RIBBON), 95);
+                    sl.sendParticles(YANDERE_AMBUSH_DUST, stalker.getX(), stalker.getY() + 0.85, stalker.getZ(),
+                            14, 0.3, 0.25, 0.3, 0.03);
+                    sl.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 1.0f, 1.25f);
+                    sl.playSound(null, pos, JRSounds.ASCARIS_HEARTBEAT, SoundSource.NEUTRAL, 0.90f, 1.06f);
+                    broadcastChestEvent(sl, pos, CockroachVisualEventPayload.EVENT_CHEST_BURST, stalker.getId(), 20);
+                    ServerPlayNetworking.send(sp, new CockroachVisualEventPayload(
+                            CockroachVisualEventPayload.EVENT_YANDERE_PULSE, stalker.getId(),
+                            pos.getX(), pos.getY(), pos.getZ(), 24));
+                    return InteractionResult.SUCCESS;
+                }
+            }
             return InteractionResult.PASS;
         }
 
         boolean hasWild = residents.stream().anyMatch(e -> !e.isTame());
         if (!hasWild) {
-            // 已驯服：轻盈跳到箱盖上方坐好，允许正常打开箱子 GUI
+            // 已驯服：轻盈跳到箱盖上方坐好，允许正常打开箱子 GUI（满羁绊偶发甜蜜微病娇小惊喜）
             if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
+                CockroachEntity surprise = null;
+                ServerPlayer sp = player instanceof ServerPlayer s ? s : null;
                 for (CockroachEntity r : residents) {
-                    r.popOutFromChest(player instanceof ServerPlayer sp ? sp : null, CockroachEntity.PopReason.TAMED_HOP_OUT);
+                    r.popOutFromChest(sp, CockroachEntity.PopReason.TAMED_HOP_OUT);
+                    if (surprise == null && sp != null && r.isFamily() && r.isOwnedBy(sp)
+                            && (r.isJealous() || serverLevel.getRandom().nextFloat() < 0.35f)) {
+                        surprise = r;
+                    }
+                }
+                if (surprise != null) {
+                    surprise.say(RoachDialogue.pick(surprise,
+                            RoachDialogue.CHEST_TAMED_SURPRISE_COOKIE,
+                            RoachDialogue.CHEST_TAMED_SURPRISE_RIBBON));
                 }
                 broadcastChestEvent(serverLevel, pos, CockroachVisualEventPayload.EVENT_CHEST_BURST, residents.getFirst().getId(), 18);
             }
@@ -146,16 +320,19 @@ public final class ChestRoachController {
 
         // 手持蓝白人字拖点露触角箱子：首次被里面一只手死死按回盖紧并剧烈抖动！
         if (holdingSlipper) {
-            boolean locked = false;
+            CockroachEntity lockedRoach = null;
             for (CockroachEntity r : residents) {
                 if (!r.isTame() && r.consumeChestSlipperLock()) {
-                    locked = true;
+                    if (lockedRoach == null) lockedRoach = r;
                 }
             }
-            if (locked) {
+            if (lockedRoach != null) {
                 broadcastChestEvent(serverLevel, pos, CockroachVisualEventPayload.EVENT_CHEST_SHIVER, residents.getFirst().getId(), 14);
                 serverLevel.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 1.0f, 0.72f);
-                sp.sendSystemMessage(Component.literal("§c箱盖只弹开一条缝就被里面一只手死死按回去了！（再硬点一次试试？）"));
+                lockedRoach.say(RoachDialogue.pick(lockedRoach,
+                        RoachDialogue.CHEST_SLIPPER_LOCK_COOKIE,
+                        RoachDialogue.CHEST_SLIPPER_LOCK_RIBBON));
+                lockedRoach.playCue(lockedRoach.isRibbon() ? JRSounds.ROACH_RIBBON_HMPH : JRSounds.ROACH_COOKIE_HMPH, 36);
                 return InteractionResult.SUCCESS;
             }
         }
@@ -242,7 +419,108 @@ public final class ChestRoachController {
         Direction facing = state.hasProperty(ChestBlock.FACING) ? state.getValue(ChestBlock.FACING) : Direction.SOUTH;
         roach.enterChest(chestPos, facing);
         level.addFreshEntity(roach);
+        markChestOccupied(level, chestPos);
         return roach;
+    }
+
+    /**
+     * 扫描玩家周围 3×3 已加载区块中的真实箱子方块实体（避免随机盲抽漏箱），
+     * 在暗箱（亮度 <= 7）中自然滋生蟑螂娘；大箱子两侧都会检查甜食诱饵并支持双人同时入住。
+     */
+    public static boolean tryNaturalSpawnNear(ServerLevel level, ServerPlayer player, boolean forceRoll) {
+        return tryNaturalSpawnNear(level, player, forceRoll, 16);
+    }
+
+    public static boolean tryNaturalSpawnNear(ServerLevel level, ServerPlayer player, boolean forceRoll, int horizontalRange) {
+        if (!forceRoll) {
+            int nearbyRoaches = level.getEntitiesOfClass(CockroachEntity.class, player.getBoundingBox().inflate(28.0)).size();
+            if (nearbyRoaches >= 4) {
+                return false;
+            }
+        }
+        BlockPos center = player.blockPosition();
+        int centerChunkX = center.getX() >> 4;
+        int centerChunkZ = center.getZ() >> 4;
+
+        Set<BlockPos> visited = new HashSet<>();
+        List<BlockPos> baited = new ArrayList<>();
+        List<BlockPos> unbaited = new ArrayList<>();
+
+        for (int cx = centerChunkX - 1; cx <= centerChunkX + 1; cx++) {
+            for (int cz = centerChunkZ - 1; cz <= centerChunkZ + 1; cz++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) continue;
+                for (BlockEntity be : chunk.getBlockEntities().values()) {
+                    if (!(be instanceof ChestBlockEntity cbe)) continue;
+                    BlockPos pos = cbe.getBlockPos().immutable();
+                    if (Math.abs(pos.getX() - center.getX()) > horizontalRange
+                            || Math.abs(pos.getZ() - center.getZ()) > horizontalRange
+                            || Math.abs(pos.getY() - center.getY()) > 6) {
+                        continue;
+                    }
+                    if (!visited.add(pos)) continue;
+                    BlockState state = level.getBlockState(pos);
+                    if (!(state.getBlock() instanceof ChestBlock)) continue;
+
+                    boolean isDouble = state.hasProperty(ChestBlock.TYPE) && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE;
+                    BlockPos other = isDouble ? ChestBlock.getConnectedBlockPos(pos, state).immutable() : null;
+                    if (other != null) {
+                        visited.add(other);
+                    }
+
+                    if (level.getMaxLocalRawBrightness(pos.above()) > 7) continue;
+                    if (ChestBlock.isChestBlockedAt(level, pos)) continue;
+                    if (!cbe.getEntitiesWithContainerOpen().isEmpty()) continue;
+                    if (isChestOccupiedOrClaimed(level, pos, state)) continue;
+
+                    if (other != null) {
+                        if (ChestBlock.isChestBlockedAt(level, other)) continue;
+                        if (level.getBlockEntity(other) instanceof ChestBlockEntity otherCbe
+                                && !otherCbe.getEntitiesWithContainerOpen().isEmpty()) {
+                            continue;
+                        }
+                    }
+
+                    if (hasBaitInChest(level, pos, state)) {
+                        baited.add(pos);
+                    } else {
+                        unbaited.add(pos);
+                    }
+                }
+            }
+        }
+
+        List<BlockPos> pool = !baited.isEmpty() ? baited : unbaited;
+        if (pool.isEmpty()) {
+            return false;
+        }
+        float chance = !baited.isEmpty() ? 0.35f : 0.08f;
+        if (!forceRoll && level.getRandom().nextFloat() >= chance) {
+            return false;
+        }
+
+        BlockPos pos = pool.get(level.getRandom().nextInt(pool.size()));
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof ChestBlock)) {
+            return false;
+        }
+
+        CockroachEntity spawned;
+        if (state.hasProperty(ChestBlock.TYPE) && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE
+                && (forceRoll || level.getRandom().nextFloat() < 0.55f)) {
+            BlockPos other = ChestBlock.getConnectedBlockPos(pos, state);
+            spawned = hideInChest(level, pos, CockroachEntity.VARIANT_COOKIE, false, null);
+            hideInChest(level, other, CockroachEntity.VARIANT_RIBBON, false, null);
+        } else {
+            int variant = level.getRandom().nextFloat() < 0.30f ? CockroachEntity.VARIANT_RIBBON : CockroachEntity.VARIANT_COOKIE;
+            spawned = hideInChest(level, pos, variant, false, null);
+        }
+        if (spawned == null) {
+            return false;
+        }
+        broadcastChestEvent(level, pos, CockroachVisualEventPayload.EVENT_CHEST_SHIVER, spawned.getId(), 14);
+        level.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 0.25f, 1.45f);
+        return true;
     }
 
     private static void onServerTick(MinecraftServer server) {
@@ -255,40 +533,7 @@ public final class ChestRoachController {
             if (!(player.level() instanceof ServerLevel level)) {
                 continue;
             }
-            int nearbyRoaches = level.getEntitiesOfClass(CockroachEntity.class, player.getBoundingBox().inflate(28.0)).size();
-            if (nearbyRoaches >= 4) {
-                continue;
-            }
-            BlockPos center = player.blockPosition();
-            for (int attempt = 0; attempt < 24; attempt++) {
-                int dx = level.getRandom().nextInt(29) - 14;
-                int dy = level.getRandom().nextInt(9) - 4;
-                int dz = level.getRandom().nextInt(29) - 14;
-                BlockPos pos = center.offset(dx, dy, dz);
-                if (!level.isLoaded(pos)) continue;
-                BlockState state = level.getBlockState(pos);
-                if (!(state.getBlock() instanceof ChestBlock)) continue;
-                if (level.getMaxLocalRawBrightness(pos.above()) > 3) continue;
-                if (ChestBlock.isChestBlockedAt(level, pos)) continue;
-                if (!(level.getBlockEntity(pos) instanceof ChestBlockEntity cbe)) continue;
-                if (!cbe.getEntitiesWithContainerOpen().isEmpty()) continue;
-                if (!findRoachesInChest(level, pos).isEmpty()) continue;
-
-                float chance = hasBaitInContainer(cbe) ? 0.22f : 0.06f;
-                if (level.getRandom().nextFloat() >= chance) continue;
-
-                if (state.hasProperty(ChestBlock.TYPE) && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE
-                        && level.getRandom().nextFloat() < 0.45f) {
-                    // 双箱 45% 概率姐妹俩一起挤里面开茶话会！
-                    BlockPos other = ChestBlock.getConnectedBlockPos(pos, state);
-                    hideInChest(level, pos, CockroachEntity.VARIANT_COOKIE, false, null);
-                    hideInChest(level, other, CockroachEntity.VARIANT_RIBBON, false, null);
-                } else {
-                    int variant = level.getRandom().nextFloat() < 0.30f ? CockroachEntity.VARIANT_RIBBON : CockroachEntity.VARIANT_COOKIE;
-                    hideInChest(level, pos, variant, false, null);
-                }
-                break;
-            }
+            tryNaturalSpawnNear(level, player, false);
         }
     }
 }

@@ -421,5 +421,261 @@
         "stream": false
       }
     ]
+  },
+  "roach_cookie_giggle": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_cue_giggle",
+    "sounds": [
+      "justarod:roach/cookie/giggle_0",
+      "justarod:roach/cookie/giggle_1"
+    ]
+  },
+  "roach_cookie_hmph": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_cue_hmph",
+    "sounds": [
+      "justarod:roach/cookie/hmph_0",
+      "justarod:roach/cookie/hmph_1"
+    ]
+  },
+  "roach_cookie_startle": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_cue_startle",
+    "sounds": [
+      "justarod:roach/cookie/startle_0"
+    ]
+  },
+  "roach_ribbon_hmph": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_cue_hmph",
+    "sounds": [
+      "justarod:roach/ribbon/hmph_0",
+      "justarod:roach/ribbon/hmph_1"
+    ]
+  },
+  "roach_ribbon_shy": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_cue_shy",
+    "sounds": [
+      "justarod:roach/ribbon/shy_0",
+      "justarod:roach/ribbon/shy_1"
+    ]
+  },
+  "roach_ribbon_startle": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_cue_startle",
+    "sounds": [
+      "justarod:roach/ribbon/startle_0"
+    ]
+  },
+  "roach_line_cookie_tame": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_cookie",
+    "sounds": [
+      {
+        "name": "justarod:roach/cookie/line_tame",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_cookie_family": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_cookie",
+    "sounds": [
+      {
+        "name": "justarod:roach/cookie/line_family",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_cookie_rescue_after": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_cookie",
+    "sounds": [
+      {
+        "name": "justarod:roach/cookie/line_rescue_after",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_cookie_lap_start": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_cookie",
+    "sounds": [
+      {
+        "name": "justarod:roach/cookie/line_lap_start",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_cookie_yandere_chest": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_cookie",
+    "sounds": [
+      {
+        "name": "justarod:roach/cookie/line_yandere_chest",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_cookie_spray_immune": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_cookie",
+    "sounds": [
+      {
+        "name": "justarod:roach/cookie/line_spray_immune",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_cookie_crossover": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_cookie",
+    "sounds": [
+      {
+        "name": "justarod:roach/cookie/line_crossover",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_tame": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_tame",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_family": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_family",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_rescue_sprint": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_rescue_sprint",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_rescue_lava": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_rescue_lava",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_rescue_after": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_rescue_after",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_rescue_comfort": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_rescue_comfort",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_lap_start": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_lap_start",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_yandere_lock": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_yandere_lock",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_yandere_melt": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_yandere_melt",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_spray_immune": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_spray_immune",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_crossover": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_crossover",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_sky_drop_lift": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_sky_drop_lift",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_sky_drop_catch": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_sky_drop_catch",
+        "stream": false
+      }
+    ]
+  },
+  "roach_line_ribbon_sky_drop_sorry": {
+    "category": "voice",
+    "subtitle": "subtitles.justarod.roach_line_ribbon",
+    "sounds": [
+      {
+        "name": "justarod:roach/ribbon/line_sky_drop_sorry",
+        "stream": false
+      }
+    ]
   }
 }

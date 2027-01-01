@@ -792,5 +792,11 @@
   "item.justarod.insecticide_spray.hint": "喷洒毒雾呛出箱中蟑螂娘；多次使用会进化出抗药性直至免疫",
   "item.justarod.amber_chitin_plate": "琥珀甲片",
   "block.justarod.roach_glue_trap": "甜点粘虫板",
-  "block.justarod.roach_glue_trap.hint": "放上甜食引诱野生蟑螂娘粘住；小心绯缎飞来撕板救妹妹！"
+  "block.justarod.roach_glue_trap.hint": "放上甜食引诱野生蟑螂娘粘住；小心绯缎飞来撕板救妹妹！",
+  "subtitles.justarod.roach_cue_giggle": "曲奇开心地轻笑",
+  "subtitles.justarod.roach_cue_hmph": "蟑螂娘轻哼",
+  "subtitles.justarod.roach_cue_shy": "绯缎害羞地低语",
+  "subtitles.justarod.roach_cue_startle": "蟑螂娘受惊轻呼",
+  "subtitles.justarod.roach_line_cookie": "曲奇轻声说话",
+  "subtitles.justarod.roach_line_ribbon": "绯缎轻声说话"
 }

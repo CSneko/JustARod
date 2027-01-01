@@ -792,5 +792,11 @@
   "item.justarod.insecticide_spray.hint": "Sprays roaches out of chests; repeated exposure evolves full immunity.",
   "item.justarod.amber_chitin_plate": "Amber Chitin Plate",
   "block.justarod.roach_glue_trap": "Dessert Glue Trap",
-  "block.justarod.roach_glue_trap.hint": "Bait with sweets to trap wild roaches; Ribbon may swoop down to tear it open!"
+  "block.justarod.roach_glue_trap.hint": "Bait with sweets to trap wild roaches; Ribbon may swoop down to tear it open!",
+  "subtitles.justarod.roach_cue_giggle": "Cookie giggles",
+  "subtitles.justarod.roach_cue_hmph": "Cockroach-chan huffs",
+  "subtitles.justarod.roach_cue_shy": "Ribbon whispers shyly",
+  "subtitles.justarod.roach_cue_startle": "Cockroach-chan yelps",
+  "subtitles.justarod.roach_line_cookie": "Cookie speaks",
+  "subtitles.justarod.roach_line_ribbon": "Ribbon speaks"
 }

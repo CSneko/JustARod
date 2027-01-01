@@ -57,6 +57,34 @@ public abstract class PlayerRendererMixin {
             state.bodyRot = player.getYRot();
             state.yRot = 0;
         }
+        if (player.getVehicle() instanceof org.cneko.justarod.roach.CockroachEntity roach && roach.isLapPillowActive()) {
+            org.cneko.justarod.client.roach.CockroachClientState.clearCookieLapHost(player.getId());
+            org.cneko.justarod.client.roach.CockroachClientState.setLapPillow(player.getId(), roach.yBodyRot, roach.getVisualScale());
+            state.isPassenger = false;
+            state.isCrouching = false;
+            state.isFallFlying = false;
+            state.pose = net.minecraft.world.entity.Pose.STANDING;
+            state.swimAmount = 0;
+            state.walkAnimationSpeed = 0;
+            state.bodyRot = 0.0f;
+            state.yRot = 0.0f;
+            state.xRot = 0.0f;
+        } else if (player.getVehicle() instanceof org.cneko.justarod.roach.CockroachEntity roach && roach.isRestingOnOwnerLap()) {
+            org.cneko.justarod.client.roach.CockroachClientState.clearLapPillow(player.getId());
+            org.cneko.justarod.client.roach.CockroachClientState.setCookieLapHost(player.getId(), roach.yBodyRot, roach.getLapPetTicks() > 0);
+            state.isPassenger = false;
+            state.isCrouching = false;
+            state.isFallFlying = false;
+            state.pose = net.minecraft.world.entity.Pose.STANDING;
+            state.swimAmount = 0;
+            state.walkAnimationSpeed = 0;
+            state.bodyRot = roach.yBodyRot;
+            state.yRot = 0.0f;
+            state.xRot = 24.0f;
+        } else {
+            org.cneko.justarod.client.roach.CockroachClientState.clearLapPillow(player.getId());
+            org.cneko.justarod.client.roach.CockroachClientState.clearCookieLapHost(player.getId());
+        }
         BallMouthRenderStateCache.remove(state);
         if (player instanceof BDSMable bdsm && bdsm.getBallMouth() > 0) {
             ItemStackRenderState itemState = new ItemStackRenderState();

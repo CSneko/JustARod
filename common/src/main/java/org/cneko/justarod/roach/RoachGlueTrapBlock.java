@@ -58,7 +58,7 @@ public class RoachGlueTrapBlock extends Block {
                 sl.playSound(null, pos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 0.7f, 1.3f);
                 sl.sendParticles(CRUMB_DUST, pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5,
                         8, 0.22, 0.08, 0.22, 0.02);
-                player.sendSystemMessage(Component.literal("§e已在粘虫板上放好甜点诱饵！"));
+                player.sendOverlayMessage(Component.literal("§e已在粘虫板上放好甜点诱饵！"));
             }
             return InteractionResult.SUCCESS;
         }

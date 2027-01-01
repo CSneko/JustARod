@@ -50,6 +50,8 @@ public class ServerPlayNetworkHandlerMixin {
         ServerGamePacketListenerImpl handler = (ServerGamePacketListenerImpl) (Object) this;
         if (handler.player.getVehicle() instanceof org.cneko.justarod.entity.slime.TamedSlimeEntity slime
                 && slime.isCaptive(handler.player)) return true;
+        if (handler.player.getVehicle() instanceof org.cneko.justarod.roach.CockroachEntity roach
+                && roach.isYandereSkyDropAscending()) return true;
         return ((org.cneko.justarod.entity.BDSMable) (Object) handler.player).getHandcuffed() > 0;
     }
 }

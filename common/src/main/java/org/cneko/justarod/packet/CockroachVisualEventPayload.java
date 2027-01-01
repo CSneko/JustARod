@@ -11,7 +11,9 @@ import org.cneko.justarod.Justarod;
  * <ul>
  *   <li>{@link #EVENT_WING_JUMPSCARE}: 绯缎开箱展翅跳脸（相机短震 + 边缘暗金羽翼残影）；</li>
  *   <li>{@link #EVENT_CHEST_BURST}: 箱盖猛弹回落曲线；</li>
- *   <li>{@link #EVENT_CHEST_SHIVER}: 箱内啃食/缩回/拉盖轻微抖动。</li>
+ *   <li>{@link #EVENT_CHEST_SHIVER}: 箱内啃食/缩回/拉盖轻微抖动；</li>
+ *   <li>{@link #EVENT_YANDERE_PULSE}: 病娇心跳重击脉冲 + 柔和视线牵引；</li>
+ *   <li>{@link #EVENT_YANDERE_MELT}: 温柔哄好后暗红融化为暖粉甜光。</li>
  * </ul>
  */
 public record CockroachVisualEventPayload(int eventType, int entityId, int x, int y, int z, int param)
@@ -19,6 +21,8 @@ public record CockroachVisualEventPayload(int eventType, int entityId, int x, in
     public static final int EVENT_WING_JUMPSCARE = 0;
     public static final int EVENT_CHEST_BURST = 1;
     public static final int EVENT_CHEST_SHIVER = 2;
+    public static final int EVENT_YANDERE_PULSE = 3;
+    public static final int EVENT_YANDERE_MELT = 4;
 
     public static final Type<CockroachVisualEventPayload> ID =
             new Type<>(Identifier.fromNamespaceAndPath(Justarod.MODID, "cockroach_visual_event"));
